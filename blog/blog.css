@@ -91,6 +91,7 @@ td strong{font-weight:700}
 .pcard .pnote{font-size:12.5px;color:var(--sub);line-height:1.5}
 .pcard .go{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--accent);align-self:flex-start}
 .pcard.toolcard .tag2{color:var(--gold)}
+.pcard.bundlecard{border-color:var(--accent);box-shadow:0 8px 22px rgba(50,48,44,.07)}
 .tag2{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .toolline{margin-top:16px;font-size:13px;color:var(--sub);line-height:1.8}
 .toolline a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
