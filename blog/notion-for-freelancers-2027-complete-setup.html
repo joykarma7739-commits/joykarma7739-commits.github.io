@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion for Freelancers: The 2027 Complete Setup Guide — Dusk &amp; Day Studio</title>
+<meta name="description" content="Build a complete freelance workspace in Notion in one evening — the four databases, the relations that carry everything, three dashboards, and the maintenance habit that keeps it alive all year.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dusk &amp; Day Studio">
+<meta property="og:title" content="Notion for Freelancers: The 2027 Complete Setup Guide">
+<meta property="og:description" content="Build a complete freelance workspace in Notion in one evening — the four databases, the relations that carry everything, three dashboards, and the maintenance habit that keeps it alive all year.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2332302C'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23F7F2EA' text-anchor='middle'%3ED%26D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Notion for Freelancers: The 2027 Complete Setup Guide", "description": "Build a complete freelance workspace in Notion in one evening — the four databases, the relations that carry everything, three dashboards, and the maintenance habit that keeps it alive all year.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "Dusk & Day Studio"}, "publisher": {"@type": "Organization", "name": "Dusk & Day Studio"}, "isPartOf": {"@type": "Blog", "name": "The Dusk & Day Journal"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many databases does a freelance Notion setup need?","acceptedAnswer":{"@type":"Answer","text":"Four: Clients, Projects, Invoices and a Money log — connected by three relations and one rollup. Build more only after this core survives a month of real use."}},
+{"@type":"Question","name":"Is the free Notion plan enough for freelancers?","acceptedAnswer":{"@type":"Answer","text":"Yes — unlimited rows and the four-database core fit the personal free plan; paid tiers matter when you hire, need permissions, or want automations you actually use."}},
+{"@type":"Question","name":"What should the daily freelance dashboard show?","acceptedAnswer":{"@type":"Answer","text":"Paid vs. target this month, overdue invoices sorted by days overdue, next deadlines, and clients silent for 30+ days."}},
+{"@type":"Question","name":"How do I keep a Notion system maintained?","acceptedAnswer":{"@type":"Answer","text":"A weekly 10-minute Friday ritual: mark paid invoices, update statuses and pipeline, touch cold clients, export the money log to CSV."}},
+{"@type":"Question","name":"When should a freelancer outgrow Notion?","acceptedAnswer":{"@type":"Answer","text":"When hiring brings permissions and payroll, invoice volume passes ~20/month, or accounting requires double-entry books — the four-database core survives all three."}}]}</script>
+</head>
+<body>
+<nav><div class="navin">
+  <div class="brand"><a href="../index.html"><b>Dusk</b> &amp; Day</a></div>
+  <div class="navlinks">
+    <a href="../index.html#shop">Planners</a><a href="../index.html#tools">Free Tools</a><a href="./index.html">Blog</a><a href="https://duskanddaystudio.gumroad.com">Shop</a>
+  </div>
+  <button class="theme" id="themeBtn" aria-label="Toggle day / dusk theme">&#9790; Dusk</button>
+</div></nav>
+<main class="wrap article">
+  <p class="crumb"><a href="./index.html">Blog</a> <span>/</span> Freelance</p>
+  <p class="eyebrow">Freelance · 8 MIN READ</p>
+  <h1>Notion for Freelancers: The 2027 Complete Setup Guide</h1>
+  <p class="dateline">Dusk &amp; Day Studio · 15 December 2026 · Independent guide, no sponsored placement</p>
+  <article class="prose">
+<p>Notion is the most flexible productivity tool on the market, which is exactly why most freelance setups in it fail: with infinite flexibility, people build museums instead of machines. This guide takes the opposite path — a complete freelance workspace you can build in one evening, deliberately small, built around the two moments that matter (Monday morning and tax season), with the maintenance habit that keeps it alive for years. It's the build-it-yourself version of our Freelance OS template; both routes produce the same system.</p>
+<p class="artlinks"><strong>Internal links:</strong> <a href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">Freelance OS 2027</a> · <a href="./notion-client-management-system-freelancers.html">The Freelancer's Client Management System in Notion: A 2027 Setup That Survives Tax Season</a> · <a href="./invoice-tracking-for-freelancers-2027.html">Invoice Tracking for Freelancers: The Complete 2027 Guide</a> · <a href="../tools/freelance-rate-calculator.html">the free freelance rate calculator</a></p>
+<h2>Before Building — the 15-Minute Scoping Rule</h2>
+<p>Write down, on paper, what this workspace must answer. For a solo freelancer it's five questions: <em>Who owes me money? What's due next? What did I earn this month? What did I spend, and is it documented? Who haven't I talked to in a while?</em> Everything you build must serve one of these five. Anything that serves none of them — mood boards, reading lists, life wikis — belongs in a <em>different</em> workspace. Mixing your business system with your life wiki is the most common structural mistake in Notion, and the reason "Notion is overwhelming" is a meme. Two workspaces, two homepages, hard boundary.</p>
+<h2>The Four Databases (Build in This Order)</h2>
+<h3>1. Clients</h3>
+<p>Properties: Name (title), Status (select: Lead / Active / Archived), Rate (number or formula), Payment terms (select: Net 14 / Net 30 / other), Last contact (date). Add a logged comms property or a related Notes database later — start without it.</p>
+<h3>2. Projects</h3>
+<p>Properties: Name (title), Client (relation → Clients), Status (select: Proposal / Active / Delivered / Closed), Deadline (date), Fee type (select: Fixed / Hourly), Amount (number).</p>
+<h3>3. Invoices</h3>
+<p>Properties: Number (title, scheme <code>2027-ACME-001</code>), Project (relation → Projects), Client (rollup from Project), Amount (number), Issued (date), Due (formula: <code>dateAdd(prop("Issued"), 14, "days")</code> — adjust for terms), Status (select: Draft / Sent / Paid / Void), Paid date (date).</p>
+<h3>4. Money log</h3>
+<p>Properties: Date (date), Type (select: Income / Expense), Amount (number), Category (select — mirror your tax form's lines), Invoice (relation → Invoices), Receipt (files &amp; media), Tax flag (select: Deductible / Partial / Personal).</p>
+<p>Three relations and one rollup carry the whole structure. If you find yourself building a fifth database, stop and re-read the scoping list.</p>
+<h2>The Formulas That Do the Real Work</h2>
+<pre><code>Invoice overdue days:
+  if(prop("Status") == "Sent", dateBetween(now(), prop("Due"), "days"), 0)
+
+Client lifetime revenue (rollup on Clients):
+  rollup → related Invoices → Amount → Sum (filter: Status is Paid)
+
+Monthly target gap (dashboard callout):
+  round((this month paid sum − monthly target) / monthly target × 100) &amp; "%"</code></pre>
+<p>Keep formulas in this range. The gallery of "creative" Notion formulas (nested ifs computing your taxes inside a client row) is where maintainability goes to die — heavy computation belongs in the spreadsheet layer (<a href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">Tax Time OS 2027</a>), not in a workspace you'll want to read at 9 a.m.</p>
+<h2>The Three Dashboards</h2>
+<h3>1. "Today / Monday" (the one you open daily)</h3>
+<p>Sections: this month's paid vs. target; overdue invoices (the filtered view, sorted by days overdue); next 5 deadlines (projects); clients with 30+ days of silence (comms-log view). Four blocks. Open it with coffee; it replaces the Monday scatter.</p>
+<h3>2. "Pipeline."</h3>
+<p>Leads and proposals by status, with a follow-up date column sorted ascending. The rule that makes this dashboard matter: <em>income is a lagging indicator of pipeline</em>. The week your pipeline view is empty is 6–10 weeks before the week your invoices are empty — the only warning system freelancers get.</p>
+<h3>3. "Year."</h3>
+<p>Monthly income bars (gallery or chart widget), total paid, total outstanding, deductible expenses logged YTD. Open monthly, not daily — it's a steering instrument, not a dashboard toy.</p>
+<h2>Templates and Buttons (Small Automations, Big Adherence)</h2>
+<ul><li><strong>Invoice template inside the database:</strong> a saved template row with your standard line items and payment details prefilled — new invoice = duplicate, change client and amounts.</li><li><strong>New-project button:</strong> creates a Project row <em>and</em> drafts the kickoff comms entry — two clicks instead of five, and the difference between "I'll log it later" and "it's logged."</li><li><strong>Weekly review recurring task:</strong> a self-duplicating task or recurring calendar reminder pointing at the Monday dashboard. The system doesn't maintain itself; the ritual does, and the ritual needs a trigger.</li></ul>
+<p>Notion's automations (paid tier) can auto-set <code>Due</code> and send reminder emails; on the free tier the filtered views do the same job with one extra click. Don't pay for automation you haven't earned with usage yet.</p>
+<h2>The Maintenance Habit (10 Minutes, Friday)</h2>
+<ol><li>Mark paid invoices with paid dates; reconcile against the bank. (3 min)</li><li>Move status on projects; update pipeline follow-ups. (3 min)</li><li>Clear the comms "last touch" view: one sentence to each cold client. (2 min)</li><li>Export the month's money log to CSV → into your tax spreadsheet. (2 min)</li></ol>
+<p>Ten minutes, weekly, and the system stays alive indefinitely. Skip a month and schedule a 45-minute recovery session without guilt — systems survive interruptions; they don't survive silence about interruptions.</p>
+<h2>When to Outgrow This Setup</h2>
+<p>Move to dedicated tooling when: you hire (permissions, payroll), your invoice volume passes ~20/month (automated reminders earn their fee), or your accountant demands double-entry books (that's the spreadsheet/accounting-software layer's job — Notion remains your CRM either way). The four-database core survives all three transitions intact; that's the point of building small.</p>
+<h2>The Build Order: One Evening, Step by Step</h2>
+<p>The four-database workspace goes from empty to functional in one evening if you build in the right order — the order exists because each step inherits the previous step's properties. Hour one: create the four databases (Clients, Projects, Invoices, Money log) with their core properties; add the three relations (Project to Client, Invoice to Project, Money-log to Invoice) and the client rollup (lifetime revenue from paid invoices). Hour two: build the filtered views — the overdue-invoice view (status Sent, due before today), the pipeline board (lead to proposal to active), the money log's deductible-expense view (tax flag Deductible, grouped by category). Hour three: the Monday dashboard page — four linked views plus the month's paid-vs-target callout — and the two templates (invoice row template, project row template with scope fields prefilled). That is the whole system; resist the fourth hour, because the fourth hour is where scope creep lives. A workspace you can rebuild from memory in an evening is a workspace that survives; a workspace that took a weekend is a workspace you will never maintain.</p>
+<h2>The Five Build Mistakes and Their One-Line Fixes</h2>
+<p>Every experienced Notion freelancer recognizes these five, and each has a cheap fix. One: too many databases — the fix is the five-question scoping test; if a new table serves none of the five daily questions, it is a wiki page, not a database. Two: text where selects belong — free-text status fields become "Active ", "active", "ACT " within a month; selects and their colors are the fix. Three: missing templates — every database that gets new rows weekly needs a row template; un-templated databases drift toward inconsistency because humans copy the last row instead of the standard. Four: dashboard sprawl — one dashboard you open daily beats nine you open never; the fix is deleting, not reorganizing. Five: dates without due-date logic — an invoice with an issue date but no computed due date produces no overdue view and therefore no collections system; the dateAdd formula is three words of prevention. All five mistakes share a signature: they feel like diligence while building and cost clarity while using — which is the tell that separates building a system from decorating one.</p>
+<h2>Mobile and Quick-Capture: The Pocket Half of the System</h2>
+<p>The desktop workspace fails in one predictable place: the thought that arrives at the coffee shop. The mobile half of a freelance system is deliberately tiny — one quick-capture flow, not the whole workspace. The working pattern: a single "Inbox" view on the Notion mobile home (or a native notes shortcut) where every field thought lands as one line — client name, one sentence, done. Processing happens at the daily inbox-clearing slot (five minutes, end of day): client thoughts become comms-log entries, ideas become project rows or are deleted, receipts become photographed expense rows. The discipline that makes mobile work is refusing to <em>organize</em> on mobile — classification on a phone is where sessions die; capture-only, process-at-desk is the rule that keeps both halves fast. Freelancers who skip the mobile half discover their system's blind spot during travel weeks, which is precisely when invoices and follow-ups decide to matter most — the pocket inbox is what keeps the system alive when the desk is unreachable.</p>
+<h2>The Year-End Handoff and Next-Year Rebuild</h2>
+<p>Workspaces, like businesses, have fiscal years, and the December ritual decides whether January starts clean or mid-mud. The handoff takes an hour: export the year's money log and invoice register to CSV (they feed the tax workbook and they <em>are</em> the backup); archive completed projects and inactive clients (status changes, not deletions — the tax years still need them); review the year's dashboards once, and write three sentences about what the numbers say. Then the rebuild decision, which is smaller than it feels: do not rebuild the databases; rebuild only what the year proved wrong — a category list that no longer matches the tax form, a payment-terms option that never got used, a dashboard section nobody opened. The four-database core carries forward untouched; that stability is the reward for building small. Last year's workspace stays as a read-only archive workspace (duplicate it before pruning), so "what did we do with Acme in March 2027" remains a two-minute search for years. New year, same system, one evening of pruning — the rhythm that keeps Notion serving the business instead of being served by it.</p>
+<h2>FAQ</h2>
+<p class="faqq"><strong>Q: Free Notion or paid?</strong></p>
+<p>A: Free is fully sufficient for a solo freelancer's four-database workspace. Pay when you add team members, need permissions granularity, or want automations you actually use.</p>
+<p class="faqq"><strong>Q: How long does this setup take?</strong></p>
+<p>A: One focused evening for the databases and Monday dashboard; the pipeline and year views add 30 minutes. The template route is minutes: <a href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">Freelance OS 2027</a>.</p>
+<p class="faqq"><strong>Q: Notion vs. a dedicated CRM?</strong></p>
+<p>A: Under ~10 active clients, Notion's all-in-one structure wins because clients, invoices and tax evidence live together. Dedicated CRMs win on integrations and automation at scale.</p>
+<p class="faqq"><strong>Q: Should tasks live in the same workspace?</strong></p>
+<p>A: A simple related to-do database is fine; full task management systems tend to bloat freelance setups. Milestones on projects cover most solo workflows.</p>
+<p class="faqq"><strong>Q: How do I back up Notion?</strong></p>
+<p>A: Notion exports workspace to Markdown/CSV. For tax data, the monthly CSV export into your spreadsheet <em>is</em> your backup — do the Friday step 4 and you always hold the data outside Notion.</p>
+  </article>
+
+  <section class="articlefoot">
+    <h2>From the studio</h2>
+    <div class="shopstrip">
+      <a class="pcard" href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">
+        <span class="price">$19</span>
+        <b>Freelance OS 2027</b>
+        <span class="pnote">Notion workspace · 6 linked databases</span>
+        <span class="go">View on Gumroad →</span>
+      </a>
+      <a class="pcard" href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">
+        <span class="price">$19</span>
+        <b>Tax Time OS 2027</b>
+        <span class="pnote">Excel workbook · 6 sheets + 6-week roadmap PDF</span>
+        <span class="go">View on Gumroad →</span>
+      </a>
+      <a class="pcard toolcard" href="../tools/freelance-rate-calculator.html">
+        <span class="tag2">FREE TOOL</span>
+        <b>Freelance Rate Calculator</b>
+        <span class="pnote">Runs in your browser · no sign-up</span>
+        <span class="go">Open the tool →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="more">
+    <h2>Keep reading</h2>
+    <div class="cards3">
+      <a class="rcard" href="./notion-client-management-system-freelancers.html">
+        <span class="tag2">Freelance</span>
+        <b>The Freelancer's Client Management System in Notion: A 2027 Setup That Survives Tax Season</b>
+        <span class="go">Read →</span>
+      </a>
+      <a class="rcard" href="./invoice-tracking-for-freelancers-2027.html">
+        <span class="tag2">Freelance</span>
+        <b>Invoice Tracking for Freelancers: The Complete 2027 Guide</b>
+        <span class="go">Read →</span>
+      </a>
+      <a class="rcard" href="./how-to-price-freelance-work-2027.html">
+        <span class="tag2">Freelance</span>
+        <b>How to Price Freelance Work in 2027: Rate Formulas That Actually Cover Taxes</b>
+        <span class="go">Read →</span>
+      </a>
+
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Dusk &amp; Day</b> — an independent one-person digital studio. Digital download products; personal licence per purchase. The Dopamine Menu and the focus tools are self-care tools, not medical advice; the tax and budget tools are general information, not tax or financial advice.</p>
+  <p style="margin-top:8px">© 2027 Dusk &amp; Day Studio · <a href="https://duskanddaystudio.gumroad.com">Gumroad shop</a> · <a href="./index.html">Blog</a> · <a href="https://www.pinterest.com/duskanddaystudio/">Pinterest</a></p>
+</div></footer>
+<script>
+const btn=document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  btn.textContent = t==="dusk" ? "☀ Day" : "☾ Dusk";
+  try{localStorage.setItem("dd-theme",t)}catch(e){}
+}
+btn.onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dusk"?"day":"dusk");
+let saved=null;try{saved=localStorage.getItem("dd-theme")}catch(e){}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches?"dusk":"day"));
+</script>
+
+</body>
+</html>

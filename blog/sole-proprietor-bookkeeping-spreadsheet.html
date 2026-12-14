@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sole Proprietor Bookkeeping Spreadsheet: The Free Template + 20-Minute Monthly Walkthrough — Dusk &amp; Day Studio</title>
+<meta name="description" content="A complete sole-proprietor bookkeeping spreadsheet system — 8 tabs, the formulas that matter, and a 20-minute monthly close that makes tax season an afternoon instead of a crisis.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dusk &amp; Day Studio">
+<meta property="og:title" content="Sole Proprietor Bookkeeping Spreadsheet: The Free Template + 20-Minute Monthly Walkthrough">
+<meta property="og:description" content="A complete sole-proprietor bookkeeping spreadsheet system — 8 tabs, the formulas that matter, and a 20-minute monthly close that makes tax season an afternoon instead of a crisis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2332302C'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23F7F2EA' text-anchor='middle'%3ED%26D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Sole Proprietor Bookkeeping Spreadsheet: The Free Template + 20-Minute Monthly Walkthrough", "description": "A complete sole-proprietor bookkeeping spreadsheet system — 8 tabs, the formulas that matter, and a 20-minute monthly close that makes tax season an afternoon instead of a crisis.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "Dusk & Day Studio"}, "publisher": {"@type": "Organization", "name": "Dusk & Day Studio"}, "isPartOf": {"@type": "Blog", "name": "The Dusk & Day Journal"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is a spreadsheet enough for sole proprietor bookkeeping?","acceptedAnswer":{"@type":"Answer","text":"Under roughly 300 transactions a year, a structured 8-tab spreadsheet with SUMIFS rollups is free, transparent and sufficient; accounting software earns its cost mainly through bank-feed automation at higher volume."}},
+{"@type":"Question","name":"Should I record gross or net income from platforms?","acceptedAnswer":{"@type":"Answer","text":"Gross — then log platform fees as separate expense rows, because fees are deductible and hiding them in the income column loses the deduction."}},
+{"@type":"Question","name":"What expense categories should I use?","acceptedAnswer":{"@type":"Answer","text":"Categories that mirror your tax return's expense lines (Schedule C in the US), so year-end sorting is automatic instead of a re-classification project."}},
+{"@type":"Question","name":"What does the Korean 3.3% withholding mean?","acceptedAnswer":{"@type":"Answer","text":"It is a prepayment of your annual income tax, credited when you file — not a final tax. Track it per payment and net it against your computed annual liability."}},
+{"@type":"Question","name":"How long is a monthly bookkeeping close?","acceptedAnswer":{"@type":"Answer","text":"About 20 minutes: match deposits, enter expenses with receipts, check profit and tax-reserve figures, file anomalies with notes."}}]}</script>
+</head>
+<body>
+<nav><div class="navin">
+  <div class="brand"><a href="../index.html"><b>Dusk</b> &amp; Day</a></div>
+  <div class="navlinks">
+    <a href="../index.html#shop">Planners</a><a href="../index.html#tools">Free Tools</a><a href="./index.html">Blog</a><a href="https://duskanddaystudio.gumroad.com">Shop</a>
+  </div>
+  <button class="theme" id="themeBtn" aria-label="Toggle day / dusk theme">&#9790; Dusk</button>
+</div></nav>
+<main class="wrap article">
+  <p class="crumb"><a href="./index.html">Blog</a> <span>/</span> Taxes</p>
+  <p class="eyebrow">Taxes · 8 MIN READ</p>
+  <h1>Sole Proprietor Bookkeeping Spreadsheet: The Free Template + 20-Minute Monthly Walkthrough</h1>
+  <p class="dateline">Dusk &amp; Day Studio · 15 December 2026 · Independent guide, no sponsored placement</p>
+  <article class="prose">
+<p>Sole proprietors don't fail at bookkeeping because the accounting is hard — a cash-basis sole prop is genuinely simple. They fail because the <em>system</em> is wrong: receipts in a shoebox, expenses in a personal card, and a heroic reconstruction every April. This article is the blueprint for the opposite: an 8-tab spreadsheet (free to build, or grab our ready-made version) where the monthly close takes 20 minutes and tax season takes an afternoon.</p>
+<p>This is the eight-tab blueprint; our Tax Time OS workbook (<a href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">Tax Time OS 2027</a>) is a six-sheet implementation of the same architecture — Income, Expenses, a 25-item Deduction Checklist, Quarterly Estimated Tax, Mileage and a Dashboard — plus a six-week roadmap PDF. Build it in any spreadsheet app; the formula patterns translate.</p>
+<p class="artlinks"><strong>Internal links:</strong> <a href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">Tax Time OS 2027</a> · <a href="../tools/tax-estimator.html">the free freelancer tax estimator</a> · <a href="./quarterly-estimated-taxes-freelancers-2027.html">Quarterly Estimated Taxes for US Freelancers: The 2027 Deadlines, the 15.3% Math, and the Set-Aside Discipline</a> · <a href="./notion-client-management-system-freelancers.html">The Freelancer's Client Management System in Notion: A 2027 Setup That Survives Tax Season</a></p>
+<h2>The Eight Tabs (Architecture First)</h2>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Tab</th><th>One-line job</th></tr></thead><tbody><tr><td>1</td><td><strong>README / Setup</strong></td><td>How to use it, your fiscal year, your reporting currency, links to rates</td></tr><tr><td>2</td><td><strong>Income</strong></td><td>Every deposit: date, client, gross, platform fees, net</td></tr><tr><td>3</td><td><strong>Expenses</strong></td><td>Every deductible spend: date, payee, category, amount, tax flag, receipt</td></tr><tr><td>4</td><td><strong>Summary</strong></td><td>The P&amp;L: income − expenses = net profit, month by month</td></tr><tr><td>5</td><td><strong>Quarterly Tax</strong></td><td>Net profit per quarter → SE tax + income tax estimate → what to pay</td></tr><tr><td>6</td><td><strong>Deductions &amp; Credits</strong></td><td>Retirement contributions, health insurance, home office, education</td></tr><tr><td>7</td><td><strong>Sales/VAT Ledger</strong></td><td>For VAT/GST/부가세 jurisdictions: output vs. input tax per period</td></tr><tr><td>8</td><td><strong>Dashboard</strong></td><td>The 3 numbers: YTD profit, tax reserve, runway</td></tr></tbody></table></div>
+<p>The order matters: raw data tabs (2–3) feed computed tabs (4–6), and the dashboard (8) reads everything. Never type a number into a computed tab — if you're hand-editing a formula result, the architecture has already failed.</p>
+<h2>Tab 2 — Income: The Three-Column Rule</h2>
+<p>One row per deposit, with the columns that do all the work:</p>
+<pre><code>A Date | B Client | C Gross | D Platform fees | E Net (=C-D) | F Invoice # | G Deposit matched (Y/N)</code></pre>
+<p>The three rules: (1) <strong>gross, not net</strong> — record what the client paid before platform fees, then log fees as an expense row (fees are deductible; burying them in the income column loses the deduction); (2) <strong>the deposit-matched flag</strong> is your reconciliation spine — at month close, every row must be Y against a bank statement line, or explained; (3) <strong>invoice # links</strong> the row to your invoice tracker (<a href="./invoice-tracking-for-freelancers-2027.html">Invoice Tracking for Freelancers: The Complete 2027 Guide</a>) so income-by-client rolls up in one pivot.</p>
+<h2>Tab 3 — Expenses: Categories That Match Your Tax Form</h2>
+<p>The category list should mirror your return's expense lines, not your personal taxonomy. For a US Schedule C, that's roughly: advertising, supplies, software/subscriptions, home office, utilities-share, professional services, education, travel, meals (partial), insurance, bank/fees, other. Each row:</p>
+<pre><code>A Date | B Payee | C Category | D Amount | E Tax flag (deductible/partial/personal) | F Receipt (link/photo) | G Payment method</code></pre>
+<p>Two habits prevent 90% of April pain: <strong>attach the receipt at entry</strong> (phone photo of the paper one, PDF for digital) and <strong>set the tax flag at entry</strong> ("I'll sort it later" is the sentence that turns April into archaeology). The partial flag handles mixed-use items — the phone bill that's 60% business gets 0.6 × amount in a helper column, not a debate in April.</p>
+<h2>Tab 4 — The P&amp;L That Takes Care of Itself</h2>
+<pre><code>Monthly net profit:  =SUMIFS(Income!E:E, Income!A:A, "&gt;="&amp;monthStart, Income!A:A, "&lt;="&amp;monthEnd)
+                    − SUMIFS(Expenses!D:D, Expenses!A:A, "&gt;="&amp;monthStart, Expenses!A:A, "&lt;="&amp;monthEnd, Expenses!E:E, "deductible")
+YTD profit:          =SUM(Q1:Q4 quarterly nets)  (or SUMIFS on the year)</code></pre>
+<p>If those formulas look intimidating, note what they <em>replace</em>: adding numbers by hand and hoping. Learn SUMIFS once; it is the only function this entire workbook really needs beyond arithmetic.</p>
+<h2>Tab 5 — Quarterly Tax (Where the US/Korea Split Lives)</h2>
+<p>The tab computes, per quarter: net profit → (US path) SE base = net × 92.35%, SE tax = base × 15.3%, income tax estimate, sum vs. safe harbor; (KR path) the same net profit feeds the Korean machinery — 사업소득 with 단순경비율/기준경비율 if books are thin, the 8-bracket 종합소득세 ladder, 원천징수 3.3% credited back, and the 부가세 ledger from tab 7. The structure — deposits in, expenses categorized, quarterly rollup — is identical across both; only the rate tables change. (Our Tax Time OS implements the US path; the Korean counterpart is still being built and is not for sale yet.)</p>
+<p>The <strong>3.3% note for Korean readers</strong> (the most-misunderstood number in the KR freelance world): when a Korean client withholds 3.3% (원천징수) and pays you 96.7%, that 3.3% is <strong>not an extra tax</strong> — it is a prepayment of your annual income tax, credited at filing (선납 후 세액공제). New freelancers who treat it as the final tax overpay badly at high incomes and under-set-aside; those who ignore it entirely get a May surprise. The workbook tracks it per-payment and nets it against the computed annual liability. (Details and the full rate ladder: <a href="./quarterly-estimated-taxes-freelancers-2027.html">Quarterly Estimated Taxes for US Freelancers: The 2027 Deadlines, the 15.3% Math, and the Set-Aside Discipline</a> covers the US twin.)</p>
+<h2>Tab 6 — Deductions &amp; Credits: The Money Table</h2>
+<p>One row per eligible item with its rule and cap in a notes column: retirement contributions (US: SEP/Solo 401k; KR: IRP/연금저축 with the 16.5%/13.2% 세액공제 split by income), health insurance (self-employed health deduction in the US), home office (actual vs. simplified), education directly related to the trade. This tab exists so that deduction <em>decisions</em> happen once, with the rule visible, instead of being re-litigated every April from memory.</p>
+<h2>The 20-Minute Monthly Close</h2>
+<ol><li>(5 min) Match bank deposits → income rows; flip the matched flag.</li><li>(5 min) Enter the month's expenses with receipts attached; clear the card-statement queue.</li><li>(5 min) Check Summary: profit this month, YTD; check Dashboard: tax reserve % vs. what quarterly tab says you should hold.</li><li>(5 min) File anything weird (refunds, chargebacks, personal draws) into its row with a note.</li></ol>
+<p>Skip a month and the close becomes an hour; skip a quarter and it becomes the April problem again. The twenty minutes <em>is</em> the system.</p>
+<h2>The SUMIFS Patterns You Will Reuse Forever</h2>
+<p>The entire workbook runs on four formula shapes, and once you can write these four, the 8-tab architecture is yours in any spreadsheet app. Pattern one, the period sum: =SUMIFS(AmountRange, DateRange, "&gt;="&amp;monthStart, DateRange, "&lt;"&amp;nextMonthStart) — note the concatenation of the comparison operator with the date cell, the single detail that makes dates filterable. Pattern two, the category sum: =SUMIFS(Expenses!E:E, Expenses!D:D, "software") — the workhorse behind every category rollup and the year-end tax-pack export. Pattern three, the conditional pair: =SUMIFS(Income!E:E, Income!G:G, "Y") versus its "N" twin — the reconciliation gap between these two numbers is your unbanked-money alarm, and it should read zero at every month close. Pattern four, the guard-rail: =MAX(0, Revenue - Expenses) — everywhere a negative result would be nonsense (taxable base, reserve floors), wrap the arithmetic in MAX so the sheet fails safe instead of producing negative taxes that confuse a future you.</p>
+<p>Two hygiene rules keep the patterns honest. First, never hard-code a date inside a formula — always point at a date cell, because the workbook must survive next year with one changed cell. Second, let ranges run a few hundred rows past your data; refilling ranges mid-year is how broken totals are born.</p>
+<h2>Sharing With Your Accountant: The Year-End Pack</h2>
+<p>The workbook's real payoff arrives as a handoff artifact, and the pack has exactly four exports. One: income summary by client (a pivot of the income tab — client rows, annual gross, platform fees shown separately). Two: deductible expenses by category (the categories deliberately mirror the tax form's lines, so the export <em>is</em> the return's expense schedule in draft form). Three: the quarterly tax tab as computed — it shows your accountant what you already paid and when, which shortens their questions dramatically. Four: the receipts index — a filtered view listing every deductible row with its attached receipt file; anything still flagged "no receipt" appears here as an explicit open item rather than a silent gap.</p>
+<p>Send those four exports with a one-line cover note (fiscal year, accounting basis, any structural changes like a mid-year move or new platform), and the professional conversation shifts from archaeology to judgment calls — the deductions strategy and the edge cases that actually deserve paid expert time. Freelancers who ship this pack report the same experience every year: the accountant's bill shrinks because the hours went into their judgment, not into your shoebox. The pack is also your own safety net — if the workspace dies, the exports are the business's financial memory.</p>
+<h2>The Two-Minute Daily Habit That Keeps It Alive</h2>
+<p>Every spreadsheet system has a survival secret, and this one's is two minutes a day, not twenty minutes a month. The habit: at the end of any work session, capture <em>today's</em> money events while they are fresh — the two invoices sent, the one subscription renewed, the receipt in your pocket photographed into the expense tab. Two minutes, immediately, because the alternative is the month-end session reconstructing thirty events from memory, where the forgotten ones are always the deductible ones. The daily capture has a second, quieter effect: it keeps the Summary tab emotionally current. A freelancer who sees this month's profit tick upward on a Tuesday behaves differently than one who discovers it in April — pricing decisions, a justified day off, the confidence to decline a bad-fit project all draw on a number that is fresh. The weekly close then becomes verification rather than data entry: twenty minutes checking the week's two-minute entries against bank statements instead of reconstructing anything. Systems do not survive on discipline; they survive on the smallest possible recurring action — and two minutes is as small as this one can get.</p>
+<h2>FAQ</h2>
+<p class="faqq"><strong>Q: Spreadsheet vs. accounting software (QuickBooks, Wave)?</strong></p>
+<p>A: Under moderate volume (roughly &lt;300 transactions/year), a structured spreadsheet is free, transparent and sufficient; software earns its subscription on bank-feed automation and integrations. Many freelancers run spreadsheets until volume or an S-corp forces the upgrade.</p>
+<p class="faqq"><strong>Q: Cash or accrual basis?</strong></p>
+<p>A: Most solo freelancers: cash (income when received, expenses when paid). Accrual matters once you carry significant receivables/inventory; keep the invoice paid-dates recorded either way and the switch stays possible.</p>
+<p class="faqq"><strong>Q: What receipts do I actually need to keep, and for how long?</strong></p>
+<p>A: Every deductible expense needs documentation; retention runs ~3–7 years depending on jurisdiction (US commonly 3–6, KR 5). Photograph paper receipts immediately — thermal paper fades.</p>
+<p class="faqq"><strong>Q: Can I pay myself "salary" from the business?</strong></p>
+<p>A: As a sole proprietor you don't pay yourself a salary — you take draws, which are not expenses and not income (the profit is already yours, taxed). The spreadsheet tracks draws separately from expenses so the P&amp;L stays clean.</p>
+<p class="faqq"><strong>Q: How do I handle refunds or chargebacks?</strong></p>
+<p>A: Negative income rows (or a refund column) dated when they occur, linked to the original invoice — never edit history, always append.</p>
+  </article>
+
+  <section class="articlefoot">
+    <h2>From the studio</h2>
+    <div class="shopstrip">
+      <a class="pcard" href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">
+        <span class="price">$19</span>
+        <b>Tax Time OS 2027</b>
+        <span class="pnote">Excel workbook · 6 sheets + 6-week roadmap PDF</span>
+        <span class="go">View on Gumroad →</span>
+      </a>
+      <a class="pcard toolcard" href="../tools/tax-estimator.html">
+        <span class="tag2">FREE TOOL</span>
+        <b>Freelancer Tax Estimator</b>
+        <span class="pnote">Runs in your browser · no sign-up</span>
+        <span class="go">Open the tool →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="more">
+    <h2>Keep reading</h2>
+    <div class="cards3">
+      <a class="rcard" href="./quarterly-estimated-taxes-freelancers-2027.html">
+        <span class="tag2">Taxes</span>
+        <b>Quarterly Estimated Taxes for US Freelancers: The 2027 Deadlines, the 15.3% Math, and the Set-Aside Discipline</b>
+        <span class="go">Read →</span>
+      </a>
+      <a class="rcard" href="./best-hyperlinked-digital-planner-goodnotes-2027.html">
+        <span class="tag2">Planners</span>
+        <b>Best Hyperlinked Digital Planners for GoodNotes in 2027: The Complete Buyer's Guide</b>
+        <span class="go">Read →</span>
+      </a>
+      <a class="rcard" href="./dark-mode-vs-light-mode-digital-planner.html">
+        <span class="tag2">Planners</span>
+        <b>Dark Mode vs Light Mode Digital Planners: Which One Actually Helps You Focus?</b>
+        <span class="go">Read →</span>
+      </a>
+
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Dusk &amp; Day</b> — an independent one-person digital studio. Digital download products; personal licence per purchase. The Dopamine Menu and the focus tools are self-care tools, not medical advice; the tax and budget tools are general information, not tax or financial advice.</p>
+  <p style="margin-top:8px">© 2027 Dusk &amp; Day Studio · <a href="https://duskanddaystudio.gumroad.com">Gumroad shop</a> · <a href="./index.html">Blog</a> · <a href="https://www.pinterest.com/duskanddaystudio/">Pinterest</a></p>
+</div></footer>
+<script>
+const btn=document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  btn.textContent = t==="dusk" ? "☀ Day" : "☾ Dusk";
+  try{localStorage.setItem("dd-theme",t)}catch(e){}
+}
+btn.onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dusk"?"day":"dusk");
+let saved=null;try{saved=localStorage.getItem("dd-theme")}catch(e){}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches?"dusk":"day"));
+</script>
+
+</body>
+</html>

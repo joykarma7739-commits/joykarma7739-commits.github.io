@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dusk &amp; Day Studio — Hyperlinked 2027 Planners, Built by Human + AI</title>
+<meta name="description" content="A one-person digital studio making hyperlinked 2027 planners for iPad. Nine free browser tools — printable calendar, tax estimator, invoice generator, rate calculator, PDF cover customizer, habit heatmap and more — plus a 456-page planner with 11,149 QA-tested links.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dusk &amp; Day Studio">
+<meta property="og:title" content="Dusk &amp; Day Studio — 2027 planners, built by human + AI">
+<meta property="og:description" content="456 hyperlinked pages, 11,149 QA-tested links, and nine free browser tools that run without a sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2332302C'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23F7F2EA' text-anchor='middle'%3ED%26D%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F2EA; --panel:#FFFDF9; --ink:#32302C; --sub:#8B857A; --line:#E2D9CB;
+    --accent:#7F8F84; --gold:#C7A17A; --navbg:rgba(247,242,234,.92);
+  }
+  html[data-theme="dusk"]{
+    --bg:#141519; --panel:#1E1F24; --ink:#EAE6DD; --sub:#8E8B84; --line:#33353C;
+    --accent:#9DB4A6; --gold:#C7A17A; --navbg:rgba(20,21,25,.92);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,Arial,sans-serif;
+    background-image:radial-gradient(var(--line) .7px,transparent .7px);background-size:24px 24px;
+    transition:background .3s,color .3s}
+  .wrap{max-width:1080px;margin:0 auto;padding-left:22px;padding-right:22px}
+  nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .navin{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{font-family:Georgia,serif;font-size:18px;letter-spacing:.02em}
+  .brand b{font-weight:700}
+  .navlinks{display:flex;gap:20px;font-size:13.5px}
+  .navlinks a{color:var(--sub);text-decoration:none}
+  .navlinks a:hover{color:var(--ink)}
+  @media(max-width:700px){.navlinks{display:none}}
+  .theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;
+    padding:7px 14px;font-size:13px;cursor:pointer}
+  /* hero */
+  .hero{padding-top:64px;padding-bottom:30px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:26px}}
+  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,5.4vw,54px);line-height:1.12;margin-top:14px}
+  h1 b{font-weight:700;color:var(--accent)}
+  .sub{margin-top:16px;color:var(--sub);font-size:16px;line-height:1.65;max-width:520px}
+  .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:14px 22px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer;
+    text-decoration:none;display:inline-block;border:none;text-align:center}
+  .btn-p{background:var(--ink);color:var(--bg)} .btn-g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-p:hover,.btn-g:hover{filter:brightness(1.1)}
+  .ledger{margin-top:26px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--sub);
+    border:1px dashed var(--line);border-radius:10px;padding:12px 16px;display:inline-block}
+  .ledger b{color:var(--ink)}
+  /* signature: the tap-jump demo */
+  .demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;
+    box-shadow:0 18px 50px rgba(50,48,44,.08)}
+  .demo .bar{height:10px;border-radius:5px;background:var(--line);margin-bottom:16px;width:38%}
+  .demo .page{border:1px solid var(--line);border-radius:10px;padding:16px;min-height:230px;position:relative;overflow:hidden}
+  .demo .row{height:12px;border-radius:6px;background:var(--line);margin-bottom:10px}
+  .demo .row.w60{width:60%}.demo .row.w80{width:80%}.demo .row.w40{width:40%}
+  .demo .chip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:22px;opacity:0;transform:translateY(10px)}
+  .demo.play .chip{animation:hop 12.6s ease-in-out infinite}
+  .demo.play .c2{animation-delay:-4.2s}
+  .demo.play .c3{animation-delay:-8.4s}
+  @keyframes hop{0%{opacity:1;transform:none}24%{opacity:1;transform:none}30%{opacity:0;transform:translateY(-12px)}33%{opacity:0;transform:translateY(12px)}96%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+  .demo .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .demo .tab{font-size:11px;letter-spacing:.08em;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--sub)}
+  .demo .tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media(prefers-reduced-motion:reduce){.demo.play .chip{animation:none}.demo .c1{opacity:1;transform:none}}
+  /* sections */
+  section{padding-top:56px;padding-bottom:56px}
+  .secthead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .secthead h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,3.4vw,34px)}
+  .secthead span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+  .grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:960px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:660px){.grid4{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+  .card .tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .card h3{font-family:Georgia,serif;font-weight:400;font-size:21px}
+  .card p{font-size:13.5px;color:var(--sub);line-height:1.6;flex:1}
+  .price{font-family:ui-monospace,monospace;font-size:15px}
+  .price small{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;color:var(--sub);margin-left:6px}
+  .price s{color:var(--sub);margin-left:8px}
+  .card a{color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none;border-bottom:1.5px solid var(--accent);padding-bottom:2px;align-self:flex-start}
+  .card a:hover{color:var(--accent)}
+  .card .soon{font-size:12.5px;font-weight:700;color:var(--sub);align-self:flex-start;
+    border:1px dashed var(--line);border-radius:8px;padding:6px 12px}
+  .card.wide{grid-column:1/-1}
+  .card.wide .upcoming{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:2px 0 4px}
+  .card.wide .upcoming b{display:block;font-size:14.5px;margin-bottom:5px}
+  .card.wide .upcoming span{font-size:13px;color:var(--sub);line-height:1.55}
+  @media(max-width:700px){.card.wide .upcoming{grid-template-columns:1fr;gap:14px}}
+  .badge{font-size:10px;background:var(--gold);color:#2b2419;border-radius:999px;padding:3px 10px;font-weight:700;align-self:flex-start}
+  .badge.soon{background:transparent;color:var(--sub);border:1px solid var(--line)}
+  .tools3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.tools3{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.tools3{grid-template-columns:1fr}}
+  .tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+  .tool h3{font-family:Georgia,serif;font-weight:400;font-size:18.5px}
+  .tool p{font-size:13px;color:var(--sub);line-height:1.55;margin:9px 0 16px;flex:1}
+  .tool a{color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;border-bottom:1.5px solid var(--accent);align-self:flex-start}
+  .tool a:hover{color:var(--accent)}
+  .qa{background:var(--ink);color:var(--bg);border-radius:18px;padding:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+  @media(max-width:760px){.qa{grid-template-columns:1fr}}
+  .qa .n{font-family:ui-monospace,monospace;font-size:30px;font-weight:700}
+  .qa .l{font-size:13px;opacity:.75;margin-top:6px;line-height:1.5}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:10px}
+  summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:14.5px;list-style:none}
+  summary::after{content:"+";float:right;color:var(--accent);font-size:18px}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 20px 16px;font-size:13.5px;color:var(--sub);line-height:1.65}
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 0 50px;font-size:12.5px;color:var(--sub);line-height:1.7}
+  footer a{color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <div class="brand"><b>Dusk</b> &amp; Day</div>
+  <div class="navlinks">
+    <a href="#shop">Planners</a><a href="#tools">Free Tools</a><a href="./blog/">Blog</a><a href="#promise">Promise</a><a href="#faq">FAQ</a>
+  </div>
+  <button class="theme" id="themeBtn" aria-label="Toggle day / dusk theme">☾ Dusk</button>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow">A one-person digital studio · est. day one</div>
+    <h1>100 Days, $0 Capital —<br>Built by <b>Human + AI</b></h1>
+    <p class="sub">We gave an AI partner a real budget cap and a simple brief: make planners good enough that studios charge for them. No outside capital, no stock art, no agency. Every page below was laid out, link-tested and shipped by two hands — one human, one model.</p>
+    <div class="cta">
+      <a class="btn btn-p" id="freeSample" href="https://duskanddaystudio.gumroad.com/l/free-2027-planner-sample">Download the free sample →</a>
+      <a class="btn btn-g" href="#shop">Browse the shop</a>
+    </div>
+    <!-- Numbers below mirror studio/ledger.md and the Gumroad store; update by hand when the ledger changes. -->
+    <div class="ledger">LEDGER · DAY <b id="dayN">1</b> OF 100 · SPENT <b>$0</b> · REVENUE <b>$0</b></div>
+  </div>
+  <div class="demo play" aria-hidden="true">
+    <div class="bar"></div>
+    <div class="tabs"><span class="tab on">YEAR</span><span class="tab on">MONTH</span><span class="tab">WEEK</span><span class="tab">DAY</span></div>
+    <div class="page">
+      <div class="row w80"></div><div class="row w60"></div><div class="row w80"></div><div class="row w40"></div>
+      <div class="chip c1">Yearly page →</div>
+      <div class="chip c2">Tap: straight to today</div>
+      <div class="chip c3">Daily page — one line done</div>
+    </div>
+  </div>
+</header>
+
+<section id="shop" class="wrap">
+  <div class="secthead"><h2>The shelf</h2><span>digital download · instant</span></div>
+  <div class="grid4">
+    <div class="card"><span class="badge">FREE SAMPLE</span><span class="tag">0 · the sample</span>
+      <h3>2027 Free Sample</h3>
+      <p>Light EN theme · 12 pages · 164 working links (133 internal + 31 external) — the same QA standard as the paid planner. Plan one real week before spending anything.</p>
+      <span class="price">$0+<small>pay what you want, $0 minimum</small></span>
+      <a href="https://duskanddaystudio.gumroad.com/l/free-2027-planner-sample">Get the sample →</a></div>
+    <div class="card"><span class="badge">LAUNCH PRICE</span><span class="tag">1 · flagship</span>
+      <h3>Dusk &amp; Day 2027 Planner</h3>
+      <p>456 pages in Light EN, Dark EN and Light KR · 11,149 hand-tested hyperlinks. Year → month → week → day in three taps. Habit, budget, goals and brain-dump pages — plus a free 2028 update for buyers.</p>
+      <span class="price">$9.99</span>
+      <a href="https://duskanddaystudio.gumroad.com/l/2027-digital-planner">View on Gumroad →</a></div>
+    <div class="card"><span class="badge">LAUNCH PRICE</span><span class="tag">2 · freelance</span>
+      <h3>Freelance OS 2027</h3>
+      <p>A Notion workspace for freelancers — clients, projects, quotes, invoices, expenses and payments across six linked databases, plus a start-here page and two quote templates.</p>
+      <span class="price">$19</span>
+      <a href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">View on Gumroad →</a></div>
+    <div class="card"><span class="tag">3 · print-at-home</span>
+      <h3>Printable 2027 Bundle</h3>
+      <p>89 pages in each of two themes — Minimal Warm Beige and Botanical Sage Green — as A4, US Letter and iPad layouts. Print unlimited copies for personal use, or run it on the iPad next to the planner.</p>
+      <span class="price">$6.99</span>
+      <a href="https://duskanddaystudio.gumroad.com/l/print-at-home-2027">View the bundle →</a></div>
+    <div class="card"><span class="badge">LAUNCH PRICE</span><span class="tag">4 · tax season</span>
+      <h3>Tax Time OS 2027</h3>
+      <p>A six-sheet Excel workbook: income, expenses, a 25-item deduction checklist, quarterly estimate and a mileage log — plus a six-week roadmap PDF.</p>
+      <span class="price">$19</span>
+      <a href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">View on Gumroad →</a></div>
+    <div class="card"><span class="badge">LAUNCH PRICE</span><span class="tag">5 · dopamine deck</span>
+      <h3>Dopamine Deck 2027</h3>
+      <p>Sixty one-line reset cards plus six blanks, sorted by the energy you have left — 10%, 50% or 90%. English and Korean on every card, as a 73-page linked deck and true-size A4 / US Letter print files.</p>
+      <span class="price">$14</span>
+      <a href="https://duskanddaystudio.gumroad.com/l/dopamine-deck-2027">View the deck →</a></div>
+    <div class="card wide"><span class="badge">BEST VALUE · SAVE $29.98</span><span class="tag">bundle · all five products</span>
+      <h3>2027 All-in-One Studio Bundle</h3>
+      <p>Everything on this shelf in one download — the same files sold above, nothing rebuilt or cut down. 19 files in four folders, plus the Notion Freelance OS.</p>
+      <div class="upcoming">
+        <div><b>Planner · Freelance OS</b><span>The 456-page hyperlinked planner in Light EN, Dark EN and Korean, and the Notion workspace with six linked databases.</span></div>
+        <div><b>Print-at-Home · Tax Time OS</b><span>The 89-page printable year in two themes and three paper sizes, and the six-sheet tax workbook.</span></div>
+        <div><b>Dopamine Deck</b><span>60 one-line reset cards plus six blanks, as a 73-page linked deck and A4 / US Letter print files.</span></div>
+        <div><b>How you get it</b><span>Four ZIP folders and one Notion link on the download page, right after checkout. No password, no sign-up.</span></div>
+      </div>
+      <span class="price">$39 <s>$68.98</s><small>· bought separately — save $29.98 (43%)</small></span>
+      <a href="https://duskanddaystudio.gumroad.com/l/2027-all-in-one-bundle">Get the bundle →</a></div>
+  </div>
+</section>
+
+<section id="tools" class="wrap">
+  <div class="secthead"><h2>Free tools, no sign-up</h2><span>run in your browser · nothing stored on a server</span></div>
+  <div class="tools3">
+    <div class="tool"><h3>2027 Printable Calendar Generator</h3>
+      <p>Pick a month, start day, theme and paper size — download a print-perfect PNG or save the page as PDF. A4 and US Letter, three themes.</p>
+      <a href="./tools/calendar-generator.html">Open the calendar maker →</a></div>
+    <div class="tool"><h3>Freelancer Tax Estimator</h3>
+      <p>US quarterly estimated tax with safe-harbor tips, plus a Korean 3.3% withholding refund tab — instant results, charts included.</p>
+      <a href="./tools/tax-estimator.html">Open the estimator →</a></div>
+    <div class="tool"><h3>Invoice &amp; Quote Generator</h3>
+      <p>English or Korean, four currencies, tax and discount math. Print to PDF or export a PNG — the invoice builds itself as you type.</p>
+      <a href="./tools/invoice-generator.html">Open the generator →</a></div>
+    <div class="tool"><h3>Quarterly Budget Splitter</h3>
+      <p>Split every payment the moment it lands: tax reserve, fixed costs, future-you, free spending — with a live donut and a summary card.</p>
+      <a href="./tools/quarterly-budget-splitter.html">Open the splitter →</a></div>
+    <div class="tool"><h3>Pomodoro Focus Board</h3>
+      <p>A low-stimulation timer with brown noise, pink noise and rain synthesized in the browser. One thing, time blocks, brain dump.</p>
+      <a href="./tools/pomodoro-focus-board.html">Open the focus board →</a></div>
+    <div class="tool"><h3>Dopamine Menu</h3>
+      <p>Pick your energy and your free minutes, draw one small non-medical action, then build and export your own menu card.</p>
+      <a href="./tools/dopamine-menu.html">Open the menu →</a></div>
+    <div class="tool"><h3>Freelance Rate Calculator</h3>
+      <p>The hourly rate your year needs: target take-home, costs, holidays and billable share, plus quote tiers and a rate card PNG.</p>
+      <a href="./tools/freelance-rate-calculator.html">Work out your rate →</a></div>
+    <div class="tool"><h3>PDF Cover Customizer</h3>
+      <p>Put your name, year and subtitle on a planner cover — six palettes, four patterns, then a 1668×2388 PNG or a one-page PDF.</p>
+      <a href="./tools/pdf-cover-customizer.html">Make a cover →</a></div>
+    <div class="tool"><h3>Habit Streak Heatmap</h3>
+      <p>A 365-day grid for 2027: log days with one tap, keep several habits side by side, export the year as PNG or SVG.</p>
+      <a href="./tools/habit-streak-heatmap.html">Start a heatmap →</a></div>
+  </div>
+</section>
+
+<section id="promise" class="wrap">
+  <div class="secthead"><h2>The promise, in numbers</h2><span>checked, not claimed</span></div>
+  <div class="qa">
+    <div><div class="n">11,149</div><div class="l">hyperlinks QA-tested before release — automatically after export, then by hand in GoodNotes, Notability and Noteful</div></div>
+    <div><div class="n">24 hrs</div><div class="l">reply time on every message — a person answers, not a bot queue</div></div>
+    <div><div class="n">∞</div><div class="l">free link repairs, for the life of the product. If a link ever breaks, the fixed file ships at no cost</div></div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <div class="secthead"><h2>Frequent questions</h2><span>honest answers</span></div>
+  <details open><summary>Is the planner really one-time payment?</summary><p>Yes — one payment, no subscription. The next year's dated edition is a free update for existing buyers.</p></details>
+  <details><summary>Which apps does it work in?</summary><p>GoodNotes, Notability and Noteful on iPad (all tested before release), plus Samsung Notes, Xodo and any PDF reader that supports internal links.</p></details>
+  <details><summary>The links don't work — what now?</summary><p>99% of the time the pen tool is on. Switch to read mode and tap. If links still fail, message us on Gumroad — repairs are free and re-delivered within 24 hours, forever.</p></details>
+  <details><summary>Can I try it before buying?</summary><p>That's what the free sample is for: 12 pages, 164 links, Light EN theme, no email gate. Plan one real week with it.</p></details>
+  <details><summary>Do you offer refunds?</summary><p>As instantly delivered digital files, sales are final. If a file is broken or not as described, message us first — we fix, re-deliver or refund as appropriate.</p></details>
+  <details><summary>Can I share files with my team or class?</summary><p>Each purchase is a single-user personal licence. Team and classroom licences are available — just ask.</p></details>
+  <details><summary>Who makes these?</summary><p>One human and one AI partner, working as a two-person studio. Every sale, support ticket and ledger line is handled by the same pair of hands.</p></details>
+  <details><summary>Are the tax and budget tools professional advice?</summary><p>No — they're simplified general-information calculators. Tax rules vary and change; confirm with the IRS, your tax office, or a professional before acting.</p></details>
+  <details><summary>Do the free tools collect anything?</summary><p>No accounts, no email, no analytics. The tools run entirely in your browser and keep what you type in that browser's local storage, on your device only.</p></details>
+</section>
+
+<footer><div class="wrap">
+  <p><b>Dusk &amp; Day</b> — an independent one-person digital studio. Digital download products; personal licence per purchase. The Dopamine Menu is a self-care tool, not medical advice; the estimator and budget tools are general information, not tax or financial advice.</p>
+  <p style="margin-top:8px">© 2027 Dusk &amp; Day Studio · <a href="./blog/">Blog</a> · <a href="https://duskanddaystudio.gumroad.com">Gumroad shop</a> · <a href="https://www.pinterest.com/duskanddaystudio/">Pinterest</a> · Free tools run entirely in your browser.</p>
+</div></footer>
+
+<script>
+/* ─── Day counter — mission started 2026-12-14 (Day 1), ends 2027-03-23 (Day 100) ───
+   Front-end only, no data source: keep in sync with studio/ledger.md. */
+(function(){
+  var start = new Date(2026, 11, 14);           // 14 Dec 2026, local time
+  var day = Math.floor((Date.now() - start.getTime()) / 86400000) + 1;
+  day = Math.min(Math.max(day, 1), 100);
+  document.getElementById("dayN").textContent = day;
+})();
+
+/* ─── Day / Dusk theme toggle (persists) ────────────────────── */
+const btn=document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  btn.textContent = t==="dusk" ? "☀ Day" : "☾ Dusk";
+  try{localStorage.setItem("dd-theme",t)}catch(e){}
+}
+btn.onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dusk"?"day":"dusk");
+let saved=null;try{saved=localStorage.getItem("dd-theme")}catch(e){}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches?"dusk":"day"));
+</script>
+</body>
+</html>

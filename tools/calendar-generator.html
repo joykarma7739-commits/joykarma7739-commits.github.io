@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Custom Printable Calendar — Dusk & Day Studio</title>
+<style>
+  :root{
+    --bg:#F7F2EA; --panel:#FFFDF9; --ink:#32302C; --sub:#8B857A;
+    --line:#E2D9CB; --accent:#7F8F84; --dark-panel:#1B1C21; --dark-ink:#EAE6DD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,Arial,sans-serif;
+       background-image:radial-gradient(#E2D9CB 0.8px, transparent 0.8px);background-size:22px 22px;}
+  header{max-width:1060px;margin:0 auto;padding:34px 20px 10px}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-family:Georgia,serif;font-size:clamp(26px,4vw,40px);font-weight:400;margin-top:8px;line-height:1.15}
+  h1 b{font-weight:700}
+  .lede{color:var(--sub);margin-top:10px;max-width:560px;font-size:15px;line-height:1.55}
+  main{max-width:1060px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:start}
+  @media(max-width:860px){main{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .panel h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin:18px 0 8px}
+  .panel h2:first-child{margin-top:0}
+  label.opt{display:block;font-size:13px;margin-bottom:5px;color:var(--ink);font-weight:600}
+  select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;
+         background:#fff;color:var(--ink);margin-bottom:14px}
+  .seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:70px;padding:9px 6px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;font-size:13px;cursor:pointer;color:var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .swatches{display:flex;gap:10px;margin-bottom:14px}
+  .sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+  .sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel) inset}
+  .actions{display:grid;gap:10px;margin-top:4px}
+  .btn{padding:13px 16px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;border:none;text-align:center}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn:hover{filter:brightness(1.08)}
+  .note{font-size:12px;color:var(--sub);line-height:1.5;margin-top:12px}
+  .preview{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .preview canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+  .caption{font-size:12px;color:var(--sub);margin-top:10px;text-align:center}
+  .promo{max-width:1060px;margin:0 auto;padding:0 20px 40px}
+  .promo .inner{background:var(--dark-panel);color:var(--dark-ink);border-radius:14px;padding:26px 30px;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .promo h3{font-family:Georgia,serif;font-weight:400;font-size:20px}
+  .promo p{color:#9A968D;font-size:13px;margin-top:6px;max-width:520px;line-height:1.5}
+  .promo a{background:var(--dark-ink);color:var(--dark-panel);padding:12px 20px;border-radius:10px;
+    text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+  footer{max-width:1060px;margin:0 auto;padding:0 20px 46px;font-size:11px;color:var(--sub);line-height:1.6}
+  footer a{color:var(--ink)}
+  /* shared studio nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .navin{max-width:1060px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:Georgia,serif;font-size:17px;text-decoration:none;color:var(--ink)}
+  .brand b{font-weight:700}
+  .navback{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink);text-decoration:none}
+  .navback:hover{border-color:var(--accent);color:var(--accent)}
+  @media print{
+    body{background:#fff}
+    nav,header,.panel,.promo,footer,.caption{display:none!important}
+    main{display:block;padding:0;max-width:none}
+    .preview{border:none;border-radius:0;padding:0}
+    .preview canvas{width:100%;border:none;border-radius:0}
+  }
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
+  <a class="navback" href="../index.html#tools">← All free tools</a>
+</div></nav>
+<header>
+  <div class="eyebrow">Dusk &amp; Day Studio · Free Tool</div>
+  <h1>2027 Custom <b>Printable Calendar</b> Generator</h1>
+  <p class="lede">Pick a month, a start day, and a theme — get a print-ready page for A4 or US Letter, generated right here in your browser. No sign-up, no email.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Calendar options">
+    <h2>Month</h2>
+    <select id="month" aria-label="Month"></select>
+
+    <h2>Week starts on</h2>
+    <div class="seg" role="group" aria-label="Week start">
+      <button id="startSun" aria-pressed="true">Sunday</button>
+      <button id="startMon" aria-pressed="false">Monday</button>
+    </div>
+
+    <h2>Theme</h2>
+    <div class="swatches" role="group" aria-label="Theme">
+      <button class="sw" id="thDay"  style="background:#F7F2EA" aria-pressed="true"  title="Day (light)"></button>
+      <button class="sw" id="thDusk" style="background:#1B1C21" aria-pressed="false" title="Dusk (dark)"></button>
+      <button class="sw" id="thSage" style="background:#EDF2EC" aria-pressed="false" title="Sage"></button>
+    </div>
+    <span class="note" id="themeName">Day — warm ivory</span>
+
+    <h2>Paper size</h2>
+    <div class="seg" role="group" aria-label="Paper size">
+      <button id="szA4" aria-pressed="true">A4</button>
+      <button id="szLetter" aria-pressed="false">US Letter</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="dl">Download high-res PNG</button>
+      <button class="btn btn-ghost" id="pr">Print / Save as PDF</button>
+    </div>
+    <p class="note">Printing? In the print dialog choose <b>Save as PDF</b>, scale <b>100%</b>, margins <b>None</b>. Free for personal use — the footer credits Dusk &amp; Day Studio.</p>
+  </section>
+
+  <section class="preview" aria-label="Preview">
+    <canvas id="cv" width="1240" height="1754"></canvas>
+    <p class="caption">Live preview — updates as you change options</p>
+  </section>
+</main>
+
+<div class="promo">
+  <div class="inner">
+    <div>
+      <h3>Like this page? The full 2027 planner has 455 more.</h3>
+      <p>Dusk &amp; Day — 456 hyperlinked pages in Light EN, Dark EN and Light KR, GoodNotes / Notability / Noteful. Every link QA-tested; free link repair for life. $9.99 during launch.</p>
+    </div>
+    <a id="shopLink" href="https://duskanddaystudio.gumroad.com/l/2027-digital-planner" rel="noopener">See the full planner →</a>
+  </div>
+</div>
+
+<footer>
+  © 2027 Dusk &amp; Day Studio. This page is a free tool, not medical, tax, or legal advice.
+  <br><a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" rel="noopener">Gumroad shop</a>
+</footer>
+
+<script>
+/* ── State ────────────────────────────────────────────────── */
+const MONTHS=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+const THEMES={
+  day :{name:"Day — warm ivory",  bg:"#F7F2EA",panel:"#FFFDF9",ink:"#32302C",sub:"#97907F",accent:"#7F8F84",faint:"#CFC7B8",line:"#E2D9CB"},
+  dusk:{name:"Dusk — soft charcoal",bg:"#1B1C21",panel:"#26272E",ink:"#EAE6DD",sub:"#8E8B84",accent:"#9DB4A6",faint:"#5A5C64",line:"#3B3D46"},
+  sage:{name:"Sage — botanical", bg:"#EDF2EC",panel:"#FBFCFA",ink:"#2F3A32",sub:"#7C8B80",accent:"#6B8F7A",faint:"#C2CFC4",line:"#D8E2D8"}
+};
+const SIZES={a4:{w:1240,h:1754},letter:{w:1275,h:1650}};
+const state={month:0,startSun:true,theme:"day",size:"a4"};
+
+/* populate months */
+const sel=document.getElementById("month");
+MONTHS.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m+" 2027";sel.appendChild(o);});
+sel.value=state.month; sel.onchange=()=>{state.month=+sel.value;draw();};
+
+/* controls */
+function press(id,on){document.getElementById(id).setAttribute("aria-pressed",on?"true":"false");}
+document.getElementById("startSun").onclick=()=>{state.startSun=true;press("startSun",1);press("startMon",0);draw();};
+document.getElementById("startMon").onclick=()=>{state.startSun=false;press("startSun",0);press("startMon",1);draw();};
+document.getElementById("thDay").onclick =()=>{state.theme="day"; press("thDay",1);press("thDusk",0);press("thSage",0);draw();};
+document.getElementById("thDusk").onclick=()=>{state.theme="dusk";press("thDay",0);press("thDusk",1);press("thSage",0);draw();};
+document.getElementById("thSage").onclick=()=>{state.theme="sage";press("thDay",0);press("thDusk",0);press("thSage",1);draw();};
+document.getElementById("szA4").onclick   =()=>{state.size="a4";press("szA4",1);press("szLetter",0);resize();};
+document.getElementById("szLetter").onclick=()=>{state.size="letter";press("szA4",0);press("szLetter",1);resize();};
+
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+function resize(){const s=SIZES[state.size];cv.width=s.w;cv.height=s.h;draw();}
+
+function themeName(){document.getElementById("themeName").textContent=THEMES[state.theme].name;}
+
+function draw(){
+  const t=THEMES[state.theme];themeName();
+  const W=cv.width,H=cv.height,s=W/1000;               // design in 1000-wide space
+  ctx.save();ctx.scale(W/1000,W/1000);
+  const w=1000,h=H/(W/1000);
+  ctx.fillStyle=t.bg;ctx.fillRect(0,0,w,h);
+
+  /* header */
+  ctx.fillStyle=t.ink;ctx.font="700 54px Georgia,serif";
+  ctx.fillText(MONTHS[state.month],60,110);
+  ctx.fillStyle=t.accent;ctx.font="400 26px Georgia,serif";
+  ctx.textAlign="right";ctx.fillText("2027",w-60,106);ctx.textAlign="left";
+  ctx.fillStyle=t.sub;ctx.font="11px Arial";
+  ctx.fillText("MONTHLY SPREAD · " + (state.startSun?"SUN":"MON") + " START · PRINT AT 100% SCALE",60,138);
+
+  /* mini month nav */
+  const abbr=MONTHS.map(m=>m.slice(0,3));
+  abbr.forEach((m,i)=>{
+    const x=60+(w-120)*(i+0.5)/12;
+    if(i===state.month){ctx.fillStyle=t.accent;ctx.beginPath();ctx.arc(x,168,13,0,7);ctx.fill();
+      ctx.fillStyle=t.bg;ctx.font="700 10px Arial";ctx.textAlign="center";ctx.fillText(m,x,172);}
+    else{ctx.fillStyle=t.sub;ctx.font="10px Arial";ctx.textAlign="center";ctx.fillText(m,x,172);}
+  });ctx.textAlign="left";
+
+  /* weekday row */
+  let days=state.startSun?["SUN","MON","TUE","WED","THU","FRI","SAT"]:["MON","TUE","WED","THU","FRI","SAT","SUN"];
+  const gx=60,gw=w-120,cw=gw/7;
+  const top=228, bottom=h-190, rows=6, gap=10, ch=(bottom-top-(rows-1)*gap)/rows;
+  days.forEach((d,i)=>{
+    ctx.fillStyle=t.accent;ctx.font="700 12px Arial";
+    ctx.fillText(d,gx+i*cw+10,top-14);
+  });
+
+  /* date grid */
+  const year=2027,m=state.month+1;
+  const first=new Date(year,m-1,1), startIdx=(first.getDay()+(state.startSun?0:6))%7;
+  const total=new Date(year,m,0).getDate();
+  const prev=new Date(year,m-1,0).getDate();
+  let cell=1-startIdx, next=1;
+  for(let r=0;r<rows;r++){
+    const y1=top+r*(ch+gap);
+    for(let c=0;c<7;c++){
+      const x=gx+c*cw;
+      ctx.fillStyle=t.panel;ctx.strokeStyle=t.line;ctx.lineWidth=1;
+      ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y1,cw-6,ch,8):ctx.rect(x,y1,cw-6,ch);ctx.fill();ctx.stroke();
+      const isWeekend=(state.startSun?(c===0||c===6):(c===5||c===6));
+      if(cell<0){ ctx.fillStyle=t.faint;ctx.font="600 13px Arial";ctx.fillText(prev+cell+1,x+12,y1+26);}
+      else if(cell>total){ctx.fillStyle=t.faint;ctx.font="600 13px Arial";ctx.fillText(next++,x+12,y1+26);}
+      else if(cell>0){ctx.fillStyle=isWeekend?t.sub:t.ink;ctx.font="600 14px Arial";ctx.fillText(cell,x+12,y1+26);}
+      cell++;
+    }
+  }
+
+  /* notes panel */
+  const px=gx, pw=gw, py=bottom+18, ph=h-46-py;
+  ctx.fillStyle=t.panel;ctx.strokeStyle=t.line;
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(px,py,pw,ph,10):ctx.rect(px,py,pw,ph);ctx.fill();ctx.stroke();
+  ctx.fillStyle=t.accent;ctx.font="700 12px Arial";ctx.fillText("NOTES",px+18,py+30);
+  ctx.strokeStyle=t.line;
+  for(let k=1;k<=3;k++){ctx.beginPath();ctx.moveTo(px+18,py+52+k*28);ctx.lineTo(px+pw-18,py+52+k*28);ctx.stroke();}
+
+  /* watermark + link */
+  ctx.fillStyle=t.sub;ctx.font="10px Arial";
+  ctx.fillText("DUSK & DAY STUDIO",px,py+ph-16);
+  ctx.textAlign="right";
+  ctx.fillStyle=t.accent;ctx.font="700 10px Arial";
+  ctx.fillText("Full 2027 planner → duskanddaystudio.gumroad.com",px+pw,py+ph-16);
+  ctx.textAlign="left";
+  ctx.restore();
+}
+
+/* export */
+document.getElementById("dl").onclick=()=>{
+  const a=document.createElement("a");
+  a.download=`DuskAndDay_2027_${MONTHS[state.month]}_${state.size}.png`;
+  a.href=cv.toDataURL("image/png");a.click();
+};
+document.getElementById("pr").onclick=()=>window.print();
+
+resize();
+</script>
+</body>
+</html>

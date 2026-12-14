@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Promo Asset Maker — Studio Tool · Dusk &amp; Day</title>
+<meta name="description" content="Studio-only tool: render launch banners, Pinterest pins, Product Hunt gallery images and Instagram cards on HTML5 Canvas — 4 platform presets, 3 themes, one-click high-res PNG.">
+<style>
+:root{
+  --bg:#FBF8F2; --panel:#FFFFFF; --ink:#1F1E1C; --sub:#8B857A; --line:#E6DFD3;
+  --accent:#5F7161; --terra:#C66B44; --navbg:rgba(251,248,242,.92);
+}
+html[data-theme="dusk"]{
+  --bg:#15161A; --panel:#1E1F24; --ink:#EAE6DD; --sub:#8E8B84; --line:#33353C;
+  --accent:#9DB4A6; --terra:#D98555; --navbg:rgba(21,22,26,.92);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,Arial,sans-serif;line-height:1.5}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+nav{border-bottom:1px solid var(--line);background:var(--navbg)}
+.navin{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:Georgia,serif;font-size:18px;text-decoration:none;color:var(--ink)}.brand b{font-weight:700}
+.theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px;display:grid;grid-template-columns:360px 1fr;gap:26px}
+@media(max-width:920px){.wrap{grid-template-columns:1fr}}
+header{max-width:1180px;margin:0 auto;padding:34px 22px 0}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);font-weight:700}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,38px);margin-top:10px}
+h1 b{color:var(--accent)}
+.sub{margin-top:8px;color:var(--sub);font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.fl{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);font-weight:700;margin:14px 0 7px}
+.fl:first-child{margin-top:0}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:14px;font-family:inherit}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sizeopt{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;background:transparent;color:var(--ink);text-align:left;font-size:12.5px}
+.sizeopt b{display:block;font-size:13px}
+.sizeopt[aria-pressed="true"]{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 8%,transparent)}
+.themes{display:flex;gap:8px}
+.thopt{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:9px;cursor:pointer;background:transparent;color:var(--ink);font-size:13px;font-weight:700}
+.thopt[aria-pressed="true"]{border-color:var(--terra);color:var(--terra)}
+.btn{padding:12px 20px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;border:none}
+.btn-t{background:var(--terra);color:#fff}
+.btn-g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:hover{filter:brightness(1.07)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.preview{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px}
+#pv{max-width:100%;height:auto;display:block;box-shadow:0 14px 40px rgba(31,30,28,.12)}
+.dimtag{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--sub);text-align:center;margin-top:10px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:0 22px 40px}
+.internalnote{margin:14px 0 0;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;
+  font-size:13px;color:var(--sub);max-width:760px}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day <span style="font-size:12px;color:var(--sub);font-family:inherit">· studio tool</span></a>
+  <div style="display:flex;gap:9px">
+    <button class="theme" id="themeBtn">🌙 Dusk</button>
+    <a class="theme" href="../index.html#tools">← All free tools</a>
+  </div>
+</div></nav>
+
+<header>
+  <span class="eyebrow">Internal tool · renders locally on canvas</span>
+  <h1>Promo <b>Asset Maker</b></h1>
+  <p class="sub">Store covers, pins, gallery shots and card news — one typographic system, four platform sizes, three themes. Nothing leaves the browser.</p>
+  <p class="internalnote">Internal studio tool. Not linked from the public site and marked <code>noindex</code> — delete this file from the deploy folder if you would rather not host it at all.</p>
+</header>
+
+<div class="wrap">
+<div class="panel">
+  <span class="fl">Size preset</span>
+  <div class="sizes" id="sizes" role="group" aria-label="Canvas size">
+    <button class="sizeopt" data-w="1280" data-h="720" data-name="gumroad" aria-pressed="true"><b>Gumroad cover</b>1280 × 720</button>
+    <button class="sizeopt" data-w="1000" data-h="1500" data-name="pin" aria-pressed="false"><b>Pinterest pin</b>1000 × 1500</button>
+    <button class="sizeopt" data-w="1270" data-h="760" data-name="ph" aria-pressed="false"><b>Product Hunt gallery</b>1270 × 760</button>
+    <button class="sizeopt" data-w="1080" data-h="1350" data-name="ig" aria-pressed="false"><b>Instagram card news</b>1080 × 1350</button>
+  </div>
+
+  <span class="fl">Badge (top pill)</span>
+  <input id="badge" value="LAUNCH PRICE · DAY 1" maxlength="40">
+
+  <span class="fl">Title</span>
+  <textarea id="title" rows="2" maxlength="90">2027 Hyperlinked Planner</textarea>
+
+  <span class="fl">Subtitle</span>
+  <textarea id="subtitle" rows="2" maxlength="140">Year → month → week → day in one tap. Every link tested.</textarea>
+
+  <span class="fl">Key number (big stat)</span>
+  <input id="stat" value="11,149 links · QA tested" maxlength="40">
+
+  <span class="fl">Footer</span>
+  <input id="footer" value="DUSK & DAY STUDIO · FREE SAMPLE INSIDE" maxlength="60">
+
+  <span class="fl">Theme</span>
+  <div class="themes" role="group" aria-label="Theme">
+    <button class="thopt" data-t="day" aria-pressed="true">Day</button>
+    <button class="thopt" data-t="dusk" aria-pressed="false">Dusk</button>
+    <button class="thopt" data-t="sage" aria-pressed="false">Sage</button>
+  </div>
+
+  <div class="btnrow">
+    <button class="btn btn-t" id="dl">⬇ Download PNG (2×)</button>
+    <button class="btn btn-g" id="reroll">↻ Nudge layout</button>
+  </div>
+</div>
+
+<div>
+  <div class="preview"><canvas id="pv"></canvas></div>
+  <div class="dimtag" id="dim"></div>
+</div>
+</div>
+
+<footer>Studio-internal tool — renders on your device only. Dusk &amp; Day Studio, 100-day build.</footer>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var THEMES={
+  day:{bg:"#FBF8F2",ink:"#1F1E1C",sub:"#8B857A",accent:"#C66B44",sage:"#5F7161",dot:"#E6DFD3"},
+  dusk:{bg:"#1F1E1C",ink:"#F5F1E8",sub:"#A9A297",accent:"#D98555",sage:"#9DB4A6",dot:"#3A3B40"},
+  sage:{bg:"#5F7161",ink:"#F7F4EC",sub:"#D8DDD4",accent:"#E8A87C",sage:"#F7F4EC",dot:"#77897B"}
+};
+var state={w:1280,h:720,theme:"day",variant:0};
+var TH=THEMES[state.theme];
+
+/* theme buttons for UI chrome */
+$("themeBtn").addEventListener("click",function(){
+  var t=document.documentElement.getAttribute("data-theme")==="dusk"?"day":"dusk";
+  document.documentElement.setAttribute("data-theme",t);
+  $("themeBtn").textContent=t==="dusk"?"☀ Day":"🌙 Dusk";
+});
+/* size presets */
+document.querySelectorAll(".sizeopt").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".sizeopt").forEach(function(o){o.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");
+    state.w=+b.dataset.w; state.h=+b.dataset.h;
+    render();
+  });
+});
+/* themes */
+document.querySelectorAll(".thopt").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".thopt").forEach(function(o){o.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");
+    state.theme=b.dataset.t; render();
+  });
+});
+$("reroll").addEventListener("click",function(){ state.variant=(state.variant+1)%3; render(); });
+
+function wrap(ctx,text,x,y,maxW,lh){
+  var words=text.split(/\s+/), line="";
+  words.forEach(function(w){
+    var t=line?line+" "+w:w;
+    if(ctx.measureText(t).width>maxW&&line){ ctx.fillText(line,x,y); y+=lh; line=w; }
+    else line=t;
+  });
+  if(line){ ctx.fillText(line,x,y); y+=lh; }
+  return y;
+}
+
+function draw(cv,scale){
+  var W=state.w,H=state.h;
+  cv.width=W*scale; cv.height=H*scale;
+  var x=cv.getContext("2d"); x.scale(scale,scale);
+  TH=THEMES[state.theme];
+  var v=state.variant;
+  /* background + dot grid */
+  x.fillStyle=TH.bg; x.fillRect(0,0,W,H);
+  var gap=Math.max(22,W/48);
+  x.fillStyle=TH.dot;
+  for(var py=gap;py<H;py+=gap)for(var px=gap;px<W;px+=gap){
+    x.beginPath(); x.arc(px,py,Math.max(1,W/900),0,7); x.fill();
+  }
+  /* sage field block (variant-dependent geometry) */
+  if(v===0){ x.fillStyle=TH.sage; x.globalAlpha=0.12; x.beginPath(); x.arc(W*0.88,H*0.2,Math.min(W,H)*0.28,0,7); x.fill(); x.globalAlpha=1; }
+  if(v===1){ x.fillStyle=TH.sage; x.globalAlpha=0.10; x.fillRect(0,H*0.72,W,H*0.28); x.globalAlpha=1; }
+  if(v===2){ x.fillStyle=TH.sage; x.globalAlpha=0.10; x.beginPath(); x.arc(W*0.12,H*0.85,Math.min(W,H)*0.3,0,7); x.fill(); x.globalAlpha=1; }
+  var M=Math.max(46,W*0.055);
+  var y=M+Math.max(20,H*0.028);
+  /* badge pill */
+  var badge=$("badge").value.trim();
+  if(badge){
+    x.font="700 "+Math.max(13,W*0.0125)+"px Arial";
+    var tw=x.measureText(badge).width, ph=Math.max(30,W*0.032), pw=tw+ph*0.9;
+    x.strokeStyle=TH.accent; x.lineWidth=2;
+    roundRect(x,M,y,pw,ph,ph/2); x.stroke();
+    x.fillStyle=TH.accent; x.fillText(badge,M+ph*0.45,y+ph*0.66);
+    y+=ph+Math.max(26,H*0.045);
+  }
+  /* accent bar */
+  x.fillStyle=TH.accent; x.fillRect(M,y,Math.max(46,W*0.05),Math.max(6,H*0.011));
+  y+=Math.max(6,H*0.011)+Math.max(34,H*0.075);
+  /* title */
+  var tsize=Math.max(40,W*0.062);
+  x.fillStyle=TH.ink; x.font="400 "+tsize+"px Georgia, serif";
+  var maxW=W-M*2;
+  y=wrap(x,$("title").value.trim()||"Title",M,y,maxW,tsize*1.12);
+  /* subtitle */
+  y+=Math.max(8,H*0.02);
+  x.fillStyle=TH.sub; x.font="400 "+Math.max(16,W*0.02)+"px Arial";
+  y=wrap(x,$("subtitle").value.trim(),M,y,maxW,Math.max(16,W*0.02)*1.45);
+  /* key number — bottom band */
+  var stat=$("stat").value.trim();
+  if(stat){
+    var bh=Math.max(64,H*0.115), by=H-M-bh;
+    x.fillStyle=TH.ink; x.globalAlpha=0.06; x.fillRect(0,by,W,bh); x.globalAlpha=1;
+    x.fillStyle=TH.ink; x.fillRect(0,by,W,3);
+    x.font="700 "+Math.max(22,W*0.024)+"px Arial";
+    x.fillStyle=TH.accent;
+    x.fillText(stat,M,by+bh*0.62);
+  }
+  /* footer */
+  x.fillStyle=TH.sub; x.font="700 "+Math.max(11,W*0.0095)+"px Arial";
+  x.fillText(($("footer").value.trim()||"DUSK & DAY STUDIO").toUpperCase(),M,H-M*0.55);
+}
+function roundRect(x,px,py,w,h,r){
+  x.beginPath();
+  x.moveTo(px+r,py); x.arcTo(px+w,py,px+w,py+h,r); x.arcTo(px+w,py+h,px,py+h,r);
+  x.arcTo(px,py+h,px,py,r); x.arcTo(px,py,px+w,py,r); x.closePath();
+}
+function render(){
+  var pv=$("pv");
+  draw(pv,Math.min(2,window.devicePixelRatio||1));
+  $("dim").textContent=state.w+" × "+state.h+" px · theme "+state.theme+" · layout v"+(state.variant+1);
+}
+["badge","title","subtitle","stat","footer"].forEach(function(id){
+  $(id).addEventListener("input",render);
+});
+$("dl").addEventListener("click",function(){
+  var c=document.createElement("canvas");
+  draw(c,2);
+  var a=document.createElement("a");
+  var name=$("badge").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,24)||"promo";
+  a.download=name+"-"+state.w+"x"+state.h+".png";
+  a.href=c.toDataURL("image/png");
+  a.click();
+});
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Cover Customizer — Dusk &amp; Day Studio</title>
+<meta name="description" content="Make a matching cover for your digital planner in the browser: name, year and subtitle, six palettes, four patterns, then download a 1668×2388 PNG or a one-page PDF. Nothing is uploaded.">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --bg:#FBF8F2; --ink:#1F1E1C; --panel:#FFFFFF; --line:#E7E0D4;
+    --sage:#5F7161; --terra:#C66B44; --gold:#C7A17A; --muted:#8B857A;
+    --card-shadow:0 10px 30px rgba(31,30,28,.08);
+  }
+  html[data-theme="dusk"]{
+    --bg:#191A1E; --ink:#F2EDE3; --panel:#212328; --line:#35383F;
+    --sage:#8FA795; --terra:#D8835C; --gold:#D6B98F; --muted:#9B958A;
+    --card-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="sage"]{
+    --bg:#EEF2EC; --ink:#2A332C; --panel:#FFFFFF; --line:#D5DED2;
+    --sage:#4C6150; --terra:#B65F3C; --gold:#A98C5F; --muted:#6E7A6E;
+    --card-shadow:0 10px 30px rgba(76,97,80,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',-apple-system,'Apple SD Gothic Neo',Arial,sans-serif;min-height:100vh;transition:background .3s,color .3s}
+  .wrap{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:600;letter-spacing:.2px}
+  .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .theme-switch{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .theme-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .theme-switch button.on{background:var(--ink);color:var(--bg)}
+  .layout{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
+  @media(max-width:960px){.layout{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--card-shadow)}
+  .panel h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:14px;font-weight:700}
+  label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 13px;font-size:14px;outline:none}
+  input[type=text]:focus{border-color:var(--sage)}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+  .sw{height:44px;border-radius:10px;cursor:pointer;border:2px solid transparent;position:relative}
+  .sw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+  .pats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .pat{border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;padding:8px 4px;text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
+  .pat.on{border-color:var(--terra);color:var(--ink);box-shadow:inset 0 0 0 1px var(--terra)}
+  .pat i{display:block;height:26px;border-radius:6px;margin-bottom:5px}
+  .btnrow{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .btn{flex:1;min-width:150px;border:0;border-radius:12px;padding:14px 18px;font-size:14px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--terra);color:#fff}
+  .btn.dark{background:var(--ink);color:var(--bg)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .previewwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;align-items:center;gap:16px}
+  .previewmeta{display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--muted);font-weight:600}
+  canvas#cover{width:100%;max-width:430px;height:auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.18);display:block}
+  footer{max-width:1240px;margin:34px auto 0;padding:0 20px 50px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:var(--sage);text-decoration:none;font-weight:600}
+  /* shared studio nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  html[data-theme="dusk"] nav{background:rgba(20,21,25,.92)}
+  html[data-theme="sage"] nav{background:rgba(238,242,236,.92)}
+  .navin{max-width:1240px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:Georgia,serif;font-size:17px;text-decoration:none;color:var(--ink)}
+  .brand b{font-weight:700}
+  .navback{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink);text-decoration:none}
+  .navback:hover{border-color:var(--sage);color:var(--sage)}
+  @media print{nav,footer,.theme-switch,.btnrow{display:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
+  <a class="navback" href="../index.html#tools">← All free tools</a>
+</div></nav>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>PDF Cover Customizer</h1>
+      <div class="sub">Dusk &amp; Day Studio · 1668 × 2388 px · iPad-portrait cover · works fully offline</div>
+    </div>
+    <div class="theme-switch" id="tsw">
+      <button data-t="day" class="on">Day</button>
+      <button data-t="dusk">Dusk</button>
+      <button data-t="sage">Sage</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Cover details</h2>
+      <label for="fName">Name (centre of the cover)</label>
+      <input type="text" id="fName" maxlength="40" placeholder="e.g. JIHYO KIM" value="JIHYO KIM">
+      <label for="fYear">Year</label>
+      <input type="text" id="fYear" maxlength="8" placeholder="e.g. 2027" value="2027">
+      <label for="fSub">Subtitle</label>
+      <input type="text" id="fSub" maxlength="80" placeholder="e.g. A quieter year, on purpose" value="A quieter year, on purpose">
+      <label>Colour (6)</label>
+      <div class="swatches" id="swatches"></div>
+      <label>Pattern (4)</label>
+      <div class="pats" id="pats"></div>
+      <div class="btnrow">
+        <button class="btn primary" id="dlPng">PNG · 1668×2388</button>
+        <button class="btn dark" id="dlPdf">PDF · 1 page</button>
+      </div>
+      <div class="hint">
+        · The PNG is a high-resolution first page for GoodNotes or Notability; the PDF is for print or for sharing a preview.<br>
+        · What you type is saved in this browser only (localStorage) — no account, no upload.<br>
+        · Nothing here is sent to a server, so the cover leaves your device only if you download it.
+      </div>
+    </section>
+
+    <section class="previewwrap">
+      <div class="previewmeta"><span>Live preview</span><span id="metaInfo">1668 × 2388 px</span></div>
+      <canvas id="cover" width="1668" height="2388"></canvas>
+    </section>
+  </div>
+</div>
+<footer>
+  <a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" rel="noopener">Gumroad shop</a><br>
+  Free tool — general use, no sign-up, nothing stored on a server.
+</footer>
+
+<script>
+(function(){
+"use strict";
+var PALETTES=[
+  {id:"terra",bg:"#C66B44",ink:"#FBF3EA",acc:"#F3E2D3"},
+  {id:"sage", bg:"#5F7161",ink:"#F2F5EF",acc:"#DCE4D9"},
+  {id:"ink",  bg:"#1F1E1C",ink:"#F2EDE3",acc:"#4A4843"},
+  {id:"gold", bg:"#C7A17A",ink:"#2E2417",acc:"#EEDFC9"},
+  {id:"plum", bg:"#6E4A5B",ink:"#F6EFF2",acc:"#E0C9D2"},
+  {id:"navy", bg:"#2C3440",ink:"#E9EDF2",acc:"#46505E"}
+];
+var PATTERNS=[
+  {id:"dots", label:"Dots"},
+  {id:"lines",label:"Lines"},
+  {id:"arch", label:"Arch"},
+  {id:"grid", label:"Grid"}
+];
+var state={name:"JIHYO KIM",year:"2027",sub:"A quieter year, on purpose",pal:0,pat:0};
+try{
+  var saved=JSON.parse(localStorage.getItem("dd_cover")||"null");
+  if(saved&&typeof saved==="object"){for(var k in state){if(saved[k]!==undefined)state[k]=saved[k];}}
+}catch(e){}
+function save(){try{localStorage.setItem("dd_cover",JSON.stringify(state));}catch(e){}}
+
+/* theme switch */
+var tsw=document.getElementById("tsw");
+tsw.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  document.documentElement.setAttribute("data-theme",b.dataset.t);
+  Array.prototype.forEach.call(tsw.children,function(c){c.classList.toggle("on",c===b);});
+});
+
+/* swatch + pattern UI */
+var swWrap=document.getElementById("swatches");
+PALETTES.forEach(function(p,i){
+  var d=document.createElement("div"); d.className="sw"; d.style.background=p.bg; d.title=p.id;
+  if(i===state.pal)d.classList.add("on");
+  d.addEventListener("click",function(){state.pal=i;refresh();});
+  swWrap.appendChild(d);
+});
+var patWrap=document.getElementById("pats");
+var PATICONS={dots:"radial-gradient(circle at 25% 25%, currentColor 2px, transparent 2.5px)",lines:"repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 7px)",arch:"linear-gradient(currentColor,currentColor) center/60% 45% no-repeat radial-gradient(circle at 50% 100%, currentColor 45%, transparent 46%)",grid:"repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 8px),repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px)"};
+PATTERNS.forEach(function(p,i){
+  var d=document.createElement("button"); d.className="pat"+(i===state.pat?" on":""); d.type="button";
+  d.innerHTML='<i style="background:'+PATICONS[p.id]+';color:var(--muted)"></i>'+p.label;
+  d.addEventListener("click",function(){state.pat=i;refresh();});
+  patWrap.appendChild(d);
+});
+
+var inputs={name:document.getElementById("fName"),year:document.getElementById("fYear"),sub:document.getElementById("fSub")};
+inputs.name.addEventListener("input",function(){state.name=this.value;refresh();});
+inputs.year.addEventListener("input",function(){state.year=this.value;refresh();});
+inputs.sub.addEventListener("input",function(){state.sub=this.value;refresh();});
+inputs.name.value=state.name; inputs.year.value=state.year; inputs.sub.value=state.sub;
+
+/* ===== canvas rendering (1668×2388) ===== */
+var cv=document.getElementById("cover"), ctx=cv.getContext("2d");
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawPattern(p,W,H){
+  ctx.save();
+  if(p.id==="dots"){
+    var gap=56,off=gap/2;
+    for(var y=off;y<H;y+=gap)for(var x=off;x<W;x+=gap){ctx.beginPath();ctx.arc(x,y,3.2,0,Math.PI*2);ctx.fillStyle=p.acc;ctx.globalAlpha=.5;ctx.fill();}
+  }else if(p.id==="lines"){
+    ctx.strokeStyle=p.acc;ctx.globalAlpha=.45;ctx.lineWidth=4;
+    for(var i=-H;i<W+H;i+=46){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+H,H);ctx.stroke();}
+  }else if(p.id==="arch"){
+    ctx.globalAlpha=.28;ctx.fillStyle=p.acc;
+    ctx.beginPath();ctx.arc(W/2,H*0.66,W*0.46,Math.PI,0);ctx.lineTo(W/2+W*0.46,H*0.66);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.arc(W/2,H*0.66,W*0.30,Math.PI,0);ctx.lineTo(W/2+W*0.30,H*0.66);ctx.closePath();ctx.fill();
+  }else{
+    ctx.strokeStyle=p.acc;ctx.globalAlpha=.4;ctx.lineWidth=2.5;
+    for(var gx=0;gx<=W;gx+=84){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+    for(var gy=0;gy<=H;gy+=84){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+  }
+  ctx.restore();
+}
+function render(){
+  var W=cv.width,H=cv.height,p=PALETTES[state.pal],pat=PATTERNS[state.pat];
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle=p.bg; ctx.fillRect(0,0,W,H);
+  drawPattern(pat,W,H);
+  /* outer frame */
+  ctx.strokeStyle=p.ink; ctx.globalAlpha=.9; ctx.lineWidth=3;
+  ctx.strokeRect(90,90,W-180,H-180);
+  ctx.globalAlpha=1;
+  /* badge */
+  ctx.fillStyle=p.ink; ctx.globalAlpha=.85;
+  rr(W/2-330,210,660,86,43); ctx.fill(); ctx.globalAlpha=1;
+  ctx.fillStyle=p.bg; ctx.font="600 34px 'Segoe UI',Arial,sans-serif";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("2027 HYPERLINKED PLANNER",W/2,254);
+  /* year */
+  ctx.fillStyle=p.ink; ctx.font="700 400px Georgia,'Times New Roman',serif";
+  ctx.fillText(String(state.year||"2027"),W/2,H*0.40);
+  /* name */
+  ctx.font="600 118px 'Segoe UI',Arial,sans-serif";
+  ctx.fillText((state.name||"YOUR NAME").toUpperCase(),W/2,H*0.55);
+  /* divider bar */
+  ctx.fillStyle=p.acc; rr(W/2-90,H*0.60,180,10,5); ctx.fill();
+  /* subtitle */
+  ctx.fillStyle=p.ink; ctx.globalAlpha=.88;
+  ctx.font="italic 400 52px Georgia,'Times New Roman',serif";
+  ctx.fillText(state.sub||"",W/2,H*0.645);
+  ctx.globalAlpha=1;
+  /* bottom band */
+  ctx.fillStyle=p.ink; ctx.globalAlpha=.14; ctx.fillRect(0,H-210,W,120); ctx.globalAlpha=1;
+  ctx.fillStyle=p.ink;
+  ctx.font="600 30px 'Segoe UI',Arial,sans-serif";
+  ctx.fillText("DUSK & DAY STUDIO · FREE SAMPLE INSIDE",W/2,H-150);
+}
+function refresh(){
+  inputs.name.value=state.name; inputs.year.value=state.year; inputs.sub.value=state.sub;
+  Array.prototype.forEach.call(swWrap.children,function(c,i){c.classList.toggle("on",i===state.pal);});
+  Array.prototype.forEach.call(patWrap.children,function(c,i){c.classList.toggle("on",i===state.pat);});
+  render(); save();
+}
+
+/* ===== PNG export ===== */
+document.getElementById("dlPng").addEventListener("click",function(){
+  cv.toBlob(function(blob){
+    if(!blob)return;
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="DuskDay_2027_cover_"+(state.name||"you").replace(/\s+/g,"_").toLowerCase()+".png";
+    a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  },"image/png");
+});
+
+/* ===== PDF export (one page, JPEG XObject, no external library) ===== */
+function bytes(str){var a=new Uint8Array(str.length);for(var i=0;i<str.length;i++)a[i]=str.charCodeAt(i)&0xff;return a;}
+function concat(arrs){var len=0;arrs.forEach(function(a){len+=a.length;});var o=new Uint8Array(len),p=0;arrs.forEach(function(a){o.set(a,p);p+=a.length;});return o;}
+function makePdf(cv){
+  var W=cv.width,H=cv.height;
+  var jpgB64=cv.toDataURL("image/jpeg",0.95).split(",")[1];
+  var bin=atob(jpgB64), jpg=bytes(bin);
+  var objs=[];
+  objs[1]="1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+  objs[2]="2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+  objs[3]="3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> >> >>\nendobj\n";
+  var stream="q "+W+" 0 0 "+H+" 0 0 cm /Im0 Do Q";
+  objs[4]="4 0 obj\n<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream\nendobj\n";
+  var head="5 0 obj\n<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n";
+  var tail="\nendstream\nendobj\n";
+  var out=[bytes("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n")];
+  var offsets=[0]; var pos=out[0].length;
+  for(var i=1;i<=4;i++){out.push(bytes(objs[i]));offsets[i]=pos;pos+=objs[i].length;}
+  out.push(bytes(head)); offsets[5]=pos; pos+=head.length;
+  out.push(jpg); pos+=jpg.length;
+  out.push(bytes(tail)); pos+=tail.length;
+  var xref="xref\n0 6\n0000000000 65535 f \n";
+  for(var j=1;j<=5;j++){xref+=("0000000000"+offsets[j]).slice(-10)+" 00000 n \n";}
+  xref+="trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+pos+"\n%%EOF";
+  out.push(bytes(xref));
+  return new Blob([concat(out)],{type:"application/pdf"});
+}
+document.getElementById("dlPdf").addEventListener("click",function(){
+  var blob=makePdf(cv);
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="DuskDay_2027_cover_"+(state.name||"you").replace(/\s+/g,"_").toLowerCase()+".pdf";
+  a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+});
+
+refresh();
+})();
+</script>
+</body>
+</html>

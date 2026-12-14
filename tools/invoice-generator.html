@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Invoice Generator — Freelancers · Dusk &amp; Day Studio</title>
+<meta name="description" content="Free invoice & quote generator for freelancers. English/Korean, USD/KRW/EUR/JPY, tax & discount math, A4/Letter print-to-PDF, PNG export, auto-saved in your browser. No sign-up.">
+<style>
+:root{
+  --bg:#FBF8F2; --panel:#FFFFFF; --ink:#1F1E1C; --sub:#8B857A; --line:#E6DFD3;
+  --accent:#5F7161; --terra:#C66B44; --navbg:rgba(251,248,242,.92);
+}
+html[data-theme="dusk"]{
+  --bg:#15161A; --panel:#1E1F24; --ink:#EAE6DD; --sub:#8E8B84; --line:#33353C;
+  --accent:#9DB4A6; --terra:#D98555; --navbg:rgba(21,22,26,.92);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,Arial,sans-serif;
+  background-image:radial-gradient(var(--line) .7px,transparent .7px);background-size:24px 24px;line-height:1.5}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navin{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:Georgia,serif;font-size:18px;text-decoration:none;color:var(--ink)}.brand b{font-weight:700}
+.theme,.langbtn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px;display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:26px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+header{max-width:1180px;margin:0 auto;padding:36px 22px 0}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);font-weight:700}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,40px);margin-top:10px}
+h1 b{color:var(--accent)}
+.sub{margin-top:10px;color:var(--sub);font-size:15px;max-width:620px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 14px 40px rgba(31,30,28,.06)}
+.flabel{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);font-weight:700;margin:14px 0 7px}
+.flabel:first-child{margin-top:0}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:14px;font-family:inherit}
+input::placeholder,textarea::placeholder{color:var(--sub)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr 34px;gap:8px;margin-bottom:8px;align-items:center}
+.itemhead{font-size:11px;color:var(--sub);display:grid;grid-template-columns:2fr 1fr 1fr 34px;gap:8px;margin-bottom:5px}
+.del{border:none;background:none;color:var(--sub);cursor:pointer;font-size:17px}
+.del:hover{color:var(--terra)}
+.btn{padding:11px 18px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;border:none}
+.btn-p{background:var(--ink);color:var(--bg)}.btn-t{background:var(--terra);color:#fff}
+.btn-g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-s{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+/* preview */
+.doc{background:#fff;color:#1F1E1C;border:1px solid var(--line);border-radius:12px;padding:46px 50px;min-height:640px}
+html[data-theme="dusk"] .doc{background:#FDFCF9}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid #1F1E1C;padding-bottom:18px}
+.logo{font-family:Georgia,serif;font-size:24px;font-weight:700;color:#5F7161}
+.docmeta{text-align:right;font-size:13px;line-height:1.7;color:#555}
+.doctitle{font-family:Georgia,serif;font-size:30px;margin:22px 0 4px}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:13.5px;margin-bottom:18px}
+.parties b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8B857A;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:#8B857A;border-bottom:2px solid #1F1E1C;padding:8px 6px}
+td{border-bottom:1px solid #E6DFD3;padding:9px 6px;vertical-align:top}
+.tnum{text-align:right;font-variant-numeric:tabular-nums}
+.totline{display:flex;justify-content:flex-end;font-size:14px;margin-top:6px}
+.totline span:first-child{margin-right:26px;color:#555}
+.grand{border-top:2.5px solid #1F1E1C;margin-top:8px;padding-top:9px;font-weight:800;font-size:17px}
+.notes{margin-top:24px;font-size:13px;color:#555;white-space:pre-wrap}
+.sigrow{display:flex;justify-content:space-between;gap:40px;margin-top:56px;font-size:13px}
+.sig{flex:1;border-top:1px solid #1F1E1C;padding-top:6px;color:#555}
+.brandfoot{margin-top:34px;font-size:11px;color:#8B857A;letter-spacing:.08em}
+/* print */
+@page{margin:0}
+@media print{
+  nav,header,.formcol,.noprint{display:none!important}
+  body{background:#fff}
+  .wrap{display:block;max-width:none;padding:0}
+  .doc{border:none;border-radius:0;padding:18mm 16mm;min-height:auto}
+  body.printA4 .doc{width:210mm}
+  body.printLetter .doc{width:216mm}
+}
+/* toasts */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:0 22px 40px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
+  <div style="display:flex;gap:9px">
+    <button class="langbtn" id="langBtn">한국어</button>
+    <button class="langbtn" id="sizeBtn">Letter</button>
+    <button class="theme" id="themeBtn">🌙 Dusk</button>
+    <a class="langbtn" href="../index.html#tools">← All free tools</a>
+  </div>
+</div></nav>
+
+<header>
+  <span class="eyebrow" id="t_eyebrow">Free tool · no sign-up · nothing tracked</span>
+  <h1 id="t_h1">Invoice &amp; <b>Quote</b> Generator</h1>
+  <p class="sub" id="t_sub">Fill the form, watch the invoice build itself. Print to PDF or export a PNG. Everything auto-saves in your browser only.</p>
+</header>
+
+<div class="wrap">
+<div class="formcol panel">
+  <div class="flabel" id="t_type">Document type</div>
+  <select id="docType"><option value="INVOICE">INVOICE</option><option value="QUOTE">QUOTE</option><option value="견적서">견적서 (KR)</option><option value="請求書">請求書 (JP)</option></select>
+
+  <div class="flabel" id="t_currency">Currency</div>
+  <select id="currency">
+    <option value="USD" data-s="$" data-d="2">USD $</option>
+    <option value="KRW" data-s="₩" data-d="0">KRW ₩</option>
+    <option value="EUR" data-s="€" data-d="2">EUR €</option>
+    <option value="JPY" data-s="¥" data-d="0">JPY ¥</option>
+  </select>
+
+  <div class="flabel" id="t_from">From (you)</div>
+  <input id="fromName" placeholder="Dusk & Day Studio">
+  <div style="height:8px"></div>
+  <textarea id="fromDetails" rows="2" placeholder="Address · Email · VAT/Tax ID"></textarea>
+
+  <div class="flabel" id="t_to">Bill to</div>
+  <input id="toName" placeholder="Client name / company">
+  <div style="height:8px"></div>
+  <textarea id="toDetails" rows="2" placeholder="Address · Email"></textarea>
+
+  <div class="row">
+    <div><div class="flabel" id="t_no">Number</div><input id="invNo" placeholder="2027-001"></div>
+    <div><div class="flabel" id="t_date">Date</div><input id="invDate" type="date"></div>
+  </div>
+  <div class="row">
+    <div><div class="flabel" id="t_due">Due date</div><input id="dueDate" type="date"></div>
+    <div><div class="flabel" id="t_terms">Payment terms</div><input id="terms" placeholder="Net 14"></div>
+  </div>
+
+  <div class="flabel" id="t_items">Items</div>
+  <div class="itemhead"><span id="t_desc">Description</span><span style="text-align:right" id="t_qty">Qty</span><span style="text-align:right" id="t_rate">Rate</span><span></span></div>
+  <div id="itemsBox"></div>
+  <button class="btn btn-s" id="addItem" style="margin-top:4px">＋ <span id="t_additem">Add item</span></button>
+
+  <div class="row" style="margin-top:14px">
+    <div><div class="flabel" id="t_tax">Tax rate (%)</div><input id="taxRate" type="number" min="0" step="0.1" value="0"></div>
+    <div><div class="flabel" id="t_disc">Discount (amount)</div><input id="discount" type="number" min="0" step="0.01" value="0"></div>
+  </div>
+
+  <div class="flabel" id="t_notes">Notes / payment info</div>
+  <textarea id="notes" rows="2" placeholder="Bank details · PayPal · thank-you line"></textarea>
+  <div class="row">
+    <div><div class="flabel" id="t_sig1">Signature label 1</div><input id="sig1" placeholder="Signed / 날인"></div>
+    <div><div class="flabel" id="t_sig2">Signature label 2</div><input id="sig2" placeholder="Accepted by / 확인"></div>
+  </div>
+</div>
+
+<div>
+  <div class="doc" id="doc">
+    <div class="dhead">
+      <div class="logo" id="d_logo">Dusk &amp; Day Studio</div>
+      <div class="docmeta" id="d_meta"></div>
+    </div>
+    <div class="doctitle" id="d_title">INVOICE</div>
+    <div class="parties"><div><b id="t_from2">FROM</b><div id="d_from"></div></div><div><b id="t_to2">BILL TO</b><div id="d_to"></div></div></div>
+    <table><thead><tr><th id="t_th1">Description</th><th class="tnum" id="t_th2">Qty</th><th class="tnum" id="t_th3">Rate</th><th class="tnum" id="t_th4">Amount</th></tr></thead><tbody id="d_items"></tbody></table>
+    <div id="d_totals"></div>
+    <div class="notes" id="d_notes"></div>
+    <div class="sigrow"><div class="sig" id="d_sig1"></div><div class="sig" id="d_sig2"></div></div>
+    <div class="brandfoot" id="d_foot">MADE WITH THE FREE DUSK &amp; DAY INVOICE GENERATOR · DUSK &amp; DAY STUDIO</div>
+  </div>
+  <div class="btnrow noprint">
+    <button class="btn btn-t" id="printBtn">🖨 <span id="t_pdf">Print / Save as PDF</span></button>
+    <button class="btn btn-p" id="pngBtn">⬇ <span id="t_png">Export PNG</span></button>
+    <button class="btn btn-s" id="resetBtn"><span id="t_reset">Clear form</span></button>
+  </div>
+</div>
+</div>
+
+<footer>Runs entirely in your browser — data stays in this device's localStorage. Part of the Dusk &amp; Day Studio 100-day build. <a href="../index.html#tools">← More free tools</a> · <a href="https://duskanddaystudio.gumroad.com">Gumroad shop</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var toast=function(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2000)};
+
+/* ── i18n ── */
+var I18N={
+ en:{eyebrow:"Free tool · no sign-up · nothing tracked",h1:'Invoice & <b>Quote</b> Generator',
+  sub:"Fill the form, watch the invoice build itself. Print to PDF or export a PNG. Everything auto-saves in your browser only.",
+  type:"Document type",currency:"Currency",from:"From (you)",to:"Bill to",no:"Number",date:"Date",due:"Due date",terms:"Payment terms",
+  items:"Items",desc:"Description",qty:"Qty",rate:"Rate",additem:"Add item",tax:"Tax rate (%)",disc:"Discount (amount)",
+  notes:"Notes / payment info",sig1:"Signature label 1",sig2:"Signature label 2",pdf:"Print / Save as PDF",png:"Export PNG",reset:"Clear form",
+  from2:"FROM",to2:"BILL TO",th1:"Description",th2:"Qty",th3:"Rate",th4:"Amount",subtotal:"Subtotal",taxl:"Tax",discl:"Discount",grand:"TOTAL",
+  lang:"한국어",empty:"No items yet — add your first line."},
+ ko:{eyebrow:"무료 도구 · 가입 없음 · 추적 없음",h1:'청구서 · <b>견적서</b> 생성기',
+  sub:"양식을 채우면 청구서가 완성됩니다. PDF 인쇄 또는 PNG 내보내기. 모든 입력은 브라우저에만 자동 저장됩니다.",
+  type:"문서 종류",currency:"통화",from:"보내는 사람(나)",to:"받는 사람",no:"문서 번호",date:"발행일",due:"지급 기한",terms:"지급 조건",
+  items:"항목",desc:"내용",qty:"수량",rate:"단가",additem:"항목 추가",tax:"세율 (%)",disc:"할인 (금액)",
+  notes:"비고 / 결제 정보",sig1:"서명란 1",sig2:"서명란 2",pdf:"인쇄 / PDF 저장",png:"PNG 내보내기",reset:"양식 비우기",
+  from2:"보낸 사람",to2:"받는 사람",th1:"내용",th2:"수량",th3:"단가",th4:"금액",subtotal:"소계",taxl:"세금",discl:"할인",grand:"합계",
+  lang:"English",empty:"항목이 없습니다 — 첫 줄을 추가하세요."}};
+var lang="en";
+function T(){return I18N[lang]}
+function applyLang(){
+  var t=T();
+  $("t_eyebrow").textContent=t.eyebrow; $("t_h1").innerHTML=t.h1; $("t_sub").textContent=t.sub;
+  $("t_type").textContent=t.type; $("t_currency").textContent=t.currency; $("t_from").textContent=t.from;
+  $("t_to").textContent=t.to; $("t_no").textContent=t.no; $("t_date").textContent=t.date; $("t_due").textContent=t.due;
+  $("t_terms").textContent=t.terms; $("t_items").textContent=t.items; $("t_desc").textContent=t.desc;
+  $("t_qty").textContent=t.qty; $("t_rate").textContent=t.rate; $("t_additem").textContent=t.additem;
+  $("t_tax").textContent=t.tax; $("t_disc").textContent=t.disc; $("t_notes").textContent=t.notes;
+  $("t_sig1").textContent=t.sig1; $("t_sig2").textContent=t.sig2; $("t_pdf").textContent=t.pdf; $("t_png").textContent=t.png;
+  $("t_reset").textContent=t.reset; $("t_from2").textContent=t.from2; $("t_to2").textContent=t.to2;
+  $("t_th1").textContent=t.th1; $("t_th2").textContent=t.th2; $("t_th3").textContent=t.th3; $("t_th4").textContent=t.th4;
+  $("langBtn").textContent=t.lang; render();
+}
+
+/* ── state ── */
+var KEY="dd-invoice-v1";
+var st={lang:"en",size:"A4",theme:"day",items:[{d:"",q:1,r:0}]};
+try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+if(!st.items||!st.items.length) st.items=[{d:"",q:1,r:0}];
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function toastS(){toast(lang==="ko"?"저장됨 · Saved":"Saved · 저장됨")}
+
+/* theme / size / lang buttons */
+$("themeBtn").addEventListener("click",function(){
+  st.theme=st.theme==="dusk"?"day":"dusk";
+  document.documentElement.setAttribute("data-theme",st.theme);
+  $("themeBtn").textContent=st.theme==="dusk"?"☀ Day":"🌙 Dusk";
+  save();drawPNGPreviewNone();
+});
+$("langBtn").addEventListener("click",function(){ st.lang=st.lang==="en"?"ko":"en"; lang=st.lang; save(); applyLang(); toastS(); });
+$("sizeBtn").addEventListener("click",function(){ st.size=st.size==="A4"?"Letter":"A4"; $("sizeBtn").textContent=st.size; document.body.className="print"+st.size; save(); });
+
+/* items */
+function itemRow(it,i){
+  var div=document.createElement("div"); div.className="row3";
+  var d=document.createElement("input"); d.placeholder=T().desc; d.value=it.d;
+  d.addEventListener("input",function(){it.d=d.value;render();save()});
+  var q=document.createElement("input"); q.type="number"; q.min="0"; q.step="any"; q.value=it.q; q.setAttribute("aria-label",T().qty);
+  q.addEventListener("input",function(){it.q=+q.value||0;render();save()});
+  var r=document.createElement("input"); r.type="number"; r.min="0"; r.step="any"; r.value=it.r; r.setAttribute("aria-label",T().rate);
+  r.addEventListener("input",function(){it.r=+r.value||0;render();save()});
+  var x=document.createElement("button"); x.className="del"; x.textContent="✕"; x.setAttribute("aria-label","delete");
+  x.addEventListener("click",function(){ st.items.splice(i,1); if(!st.items.length)st.items=[{d:"",q:1,r:0}]; buildItems(); render(); save(); });
+  div.appendChild(d);div.appendChild(q);div.appendChild(r);div.appendChild(x);
+  return div;
+}
+function buildItems(){
+  var box=$("itemsBox"); box.innerHTML="";
+  st.items.forEach(function(it,i){ box.appendChild(itemRow(it,i)); });
+}
+$("addItem").addEventListener("click",function(){ st.items.push({d:"",q:1,r:0}); buildItems(); save(); });
+
+/* formatting */
+function fmt(n){
+  var c=$("currency").selectedOptions[0], s=c.dataset.s, d=+c.dataset.d;
+  var v=(+n||0).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return s+v;
+}
+/* render */
+function render(){
+  var t=T();
+  $("d_logo").textContent=$("fromName").value||"Your Studio";
+  $("d_title").textContent=$("docType").value;
+  var meta=[]; if($("invNo").value)meta.push($("invNo").value);
+  if($("invDate").value)meta.push(t.date+": "+$("invDate").value);
+  if($("dueDate").value)meta.push(t.due+": "+$("dueDate").value);
+  if($("terms").value)meta.push($("terms").value);
+  $("d_meta").innerHTML=meta.join("<br>")||"&nbsp;";
+  $("d_from").innerHTML=$("fromName").value?("<b>"+esc($("fromName").value)+"</b><br>"+esc($("fromDetails").value).replace(/\n/g,"<br>")):"";
+  $("d_to").innerHTML=$("toName").value?("<b>"+esc($("toName").value)+"</b><br>"+esc($("toDetails").value).replace(/\n/g,"<br>")):"";
+  var tb=$("d_items"); tb.innerHTML="";
+  var sub=0;
+  st.items.forEach(function(it){
+    if(!it.d&&!it.q&&!it.r)return;
+    var amt=(+it.q||0)*(+it.r||0); sub+=amt;
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+esc(it.d)+"</td><td class='tnum'>"+it.q+"</td><td class='tnum'>"+fmt(it.r)+"</td><td class='tnum'>"+fmt(amt)+"</td>";
+    tb.appendChild(tr);
+  });
+  if(!tb.children.length){var tr=document.createElement("tr");tr.innerHTML="<td colspan='4' style='color:#8B857A'>"+t.empty+"</td>";tb.appendChild(tr);}
+  var tax=sub*(+$("taxRate").value||0)/100, disc=+$("discount").value||0, grand=Math.max(0,sub+tax-disc);
+  var h="";
+  h+="<div class='totline'><span>"+t.subtotal+"</span><span class='tnum'>"+fmt(sub)+"</span></div>";
+  if(tax)h+="<div class='totline'><span>"+t.taxl+" ("+$("taxRate").value+"%)</span><span class='tnum'>"+fmt(tax)+"</span></div>";
+  if(disc)h+="<div class='totline'><span>"+t.discl+"</span><span class='tnum'>−"+fmt(disc)+"</span></div>";
+  h+="<div class='totline grand'><span>"+t.grand+"</span><span class='tnum'>"+fmt(grand)+"</span></div>";
+  $("d_totals").innerHTML=h;
+  $("d_notes").textContent=$("notes").value||"";
+  $("d_sig1").textContent=$("sig1").value; $("d_sig2").textContent=$("sig2").value;
+}
+function esc(s){var d=document.createElement("div");d.textContent=s||"";return d.innerHTML}
+
+/* autosave all fields */
+["docType","currency","fromName","fromDetails","toName","toDetails","invNo","invDate","dueDate","terms","taxRate","discount","notes","sig1","sig2"].forEach(function(id){
+  $(id).addEventListener("input",function(){ /* fields re-filled from st on load via FORMKEY */ 
+    var fk=JSON.parse(localStorage.getItem(KEY+"-form")||"{}"); fk[id]=$(id).value;
+    localStorage.setItem(KEY+"-form",JSON.stringify(fk)); render();
+  });
+});
+/* print / png / reset */
+$("printBtn").addEventListener("click",function(){window.print()});
+$("resetBtn").addEventListener("click",function(){
+  if(!confirm(lang==="ko"?"양식을 모두 비울까요?":"Clear the whole form?"))return;
+  st.items=[{d:"",q:1,r:0}]; localStorage.removeItem(KEY+"-form");
+  buildItems(); ["fromName","fromDetails","toName","toDetails","invNo","dueDate","terms","notes","discount"].forEach(function(id){$(id).value=""});
+  $("taxRate").value=0; render(); save(); toast(lang==="ko"?"비움":"Cleared");
+});
+function drawPNGPreviewNone(){/* theme-only hook */}
+
+/* PNG export — canvas redraw of the invoice */
+$("pngBtn").addEventListener("click",function(){
+  var c=document.createElement("canvas"); c.width=1240; c.height=1754; var x=c.getContext("2d");
+  x.fillStyle="#FDFCF9"; x.fillRect(0,0,1240,1754);
+  var L=90,R=1150,y=110;
+  x.fillStyle="#5F7161"; x.font="700 40px Georgia"; x.textBaseline="alphabetic";
+  x.fillText($("fromName").value||"Your Studio",L,y);
+  x.fillStyle="#555"; x.font="15px Arial"; var t=T();
+  var meta=[ $("invNo").value, $("invDate").value?("Date: "+$("invDate").value):"", $("dueDate").value?("Due: "+$("dueDate").value):"", $("terms").value ].filter(Boolean);
+  var yy=y-8; meta.forEach(function(m){ x.textAlign="right"; x.fillText(m,R,yy); yy+=22; }); x.textAlign="left";
+  x.fillStyle="#1F1E1C"; x.fillRect(L,y+34,R-L,4);
+  y+=110; x.font="800 52px Georgia"; x.fillText($("docType").value,L,y);
+  y+=50; x.font="13px Arial"; x.fillStyle="#8B857A";
+  x.fillText((t.from2+": "+($("fromName").value||"")),L,y); x.fillText(t.to2+": "+($("toName").value||""),650,y);
+  y+=40; x.fillStyle="#1F1E1C"; x.font="700 13px Arial";
+  x.fillText(t.th1.toUpperCase(),L,y); x.fillText(t.th2.toUpperCase(),820,y); x.fillText(t.th3.toUpperCase(),940,y); x.fillText(t.th4.toUpperCase(),1080,y);
+  x.fillRect(L,y+8,R-L,2); y+=48; x.font="15px Arial";
+  var sub=0;
+  st.items.forEach(function(it){ if(!it.d&&!it.q&&!it.r)return;
+    var amt=(+it.q||0)*(+it.r||0); sub+=amt;
+    x.fillStyle="#1F1E1C"; x.fillText(it.d.slice(0,52),L,y);
+    x.fillText(String(it.q),820,y); x.fillText(fmt(it.r),940,y); x.fillText(fmt(amt),1080,y);
+    x.strokeStyle="#E6DFD3"; x.beginPath(); x.moveTo(L,y+12); x.lineTo(R,y+12); x.stroke(); y+=38;
+  });
+  var tax=sub*(+$("taxRate").value||0)/100, disc=+$("discount").value||0, grand=Math.max(0,sub+tax-disc);
+  y+=10; x.font="16px Arial"; x.fillStyle="#555"; x.textAlign="right";
+  x.fillText(t.subtotal+"   "+fmt(sub),R,y); y+=30;
+  if(tax){x.fillText(t.taxl+" ("+$("taxRate").value+"%)   "+fmt(tax),R,y);y+=30}
+  if(disc){x.fillText(t.discl+"   −"+fmt(disc),R,y);y+=30}
+  x.fillStyle="#1F1E1C"; x.font="800 24px Arial"; x.fillText(t.grand+"   "+fmt(grand),R,y); x.textAlign="left";
+  y+=70; x.fillStyle="#555"; x.font="14px Arial";
+  var notes=$("notes").value||""; notes.split("\n").forEach(function(n){ x.fillText(n.slice(0,90),L,y); y+=22; });
+  x.fillStyle="#8B857A"; x.font="11px Arial"; x.fillText("MADE WITH THE FREE DUSK & DAY INVOICE GENERATOR",L,1700);
+  var a=document.createElement("a"); a.download=($("invNo").value||"invoice")+".png"; a.href=c.toDataURL("image/png"); a.click();
+  toast(lang==="ko"?"PNG 저장됨":"PNG downloaded");
+});
+
+/* restore form fields */
+(function(){
+  lang=st.lang||"en"; document.documentElement.setAttribute("data-theme",st.theme||"day");
+  $("themeBtn").textContent=st.theme==="dusk"?"☀ Day":"🌙 Dusk";
+  $("sizeBtn").textContent=st.size||"A4"; document.body.className="print"+(st.size||"A4");
+  try{
+    var fk=JSON.parse(localStorage.getItem(KEY+"-form")||"{}");
+    Object.keys(fk).forEach(function(id){ if($(id)) $(id).value=fk[id]; });
+  }catch(e){}
+  if(!$("invDate").value){var d=new Date();$("invDate").value=d.toISOString().slice(0,10)}
+  if(!$("invNo").value){$("invNo").value="2027-001"}
+  applyLang(); buildItems(); render();
+})();
+</script>
+</body>
+</html>

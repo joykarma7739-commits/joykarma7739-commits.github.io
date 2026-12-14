@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /tools/promo-asset-maker.html
+Disallow: /tools/etsy-seo-title-grader.html
+
+# Sitemap: add the absolute URL once a domain is connected, e.g.
+# Sitemap: https://your-domain.example/sitemap.xml

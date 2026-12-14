@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dopamine Menu — Free Tool · Dusk &amp; Day Studio</title>
+<meta name="description" content="Pick your energy level and your free minutes, get one small non-medical action. Build your own dopamine menu, check items off, save it, export it as PNG. Free, no sign-up.">
+<style>
+  :root{
+    --bg:#F7F2EA; --panel:#FFFDF9; --ink:#32302C; --sub:#8B857A; --line:#E2D9CB;
+    --accent:#7F8F84; --gold:#C7A17A; --terra:#C2703F; --navbg:rgba(247,242,234,.92);
+    --cardbg:#FFFDF9;
+  }
+  html[data-theme="dusk"]{
+    --bg:#141519; --panel:#1E1F24; --ink:#EAE6DD; --sub:#8E8B84; --line:#33353C;
+    --accent:#9DB4A6; --gold:#C7A17A; --terra:#D98555; --navbg:rgba(20,21,25,.92);
+    --cardbg:#23242A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,Arial,sans-serif;
+    background-image:radial-gradient(var(--line) .7px,transparent .7px);background-size:24px 24px;
+    transition:background .3s,color .3s;line-height:1.55}
+  :focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .navin{max-width:920px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{font-family:Georgia,serif;font-size:18px;text-decoration:none;color:var(--ink)}
+  .brand b{font-weight:700}
+  .toptools{display:flex;gap:10px;align-items:center}
+  .theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;
+    padding:7px 14px;font-size:13px;cursor:pointer}
+  header{padding:52px 0 8px}
+  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);font-weight:700}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,46px);line-height:1.14;margin-top:12px}
+  h1 b{color:var(--accent);font-weight:700}
+  .sub{margin-top:14px;color:var(--sub);font-size:16px;max-width:560px}
+  .disc{margin-top:18px;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--sub);max-width:640px}
+  .disc b{color:var(--ink)}
+  /* picker */
+  .picker{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;
+    display:grid;grid-template-columns:1fr 1fr;gap:26px;box-shadow:0 18px 50px rgba(50,48,44,.08)}
+  @media(max-width:720px){.picker{grid-template-columns:1fr}}
+  .qlabel{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sub);font-weight:700;margin-bottom:12px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 14px;cursor:pointer;background:transparent;color:var(--ink);text-align:left;font-size:14.5px;width:100%}
+  .opt:hover{border-color:var(--accent)}
+  .opt .pct{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--sub);min-width:36px}
+  .opt .nm{font-weight:700}
+  .opt .hint{color:var(--sub);font-size:12.5px;display:block;margin-top:2px}
+  .opt[aria-pressed="true"]{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 8%,transparent)}
+  .opt[aria-pressed="true"] .pct{color:var(--terra)}
+  /* drawn card */
+  .stagewrap{display:flex;flex-direction:column;gap:14px}
+  .stage{border:1.5px dashed var(--line);border-radius:12px;min-height:212px;display:flex;align-items:center;
+    justify-content:center;padding:18px;text-align:center;color:var(--sub);font-size:14.5px}
+  .cardout{display:none;background:var(--cardbg);border:1px solid var(--line);border-left:6px solid var(--terra);
+    border-radius:12px;padding:20px 22px;min-height:212px;position:relative;text-align:left;width:100%}
+  .cardout.show{display:block;animation:draw .45s ease-out}
+  @keyframes draw{from{opacity:0;transform:translateY(10px) rotate(-1.2deg)}to{opacity:1;transform:none}}
+  .cardout .lv{position:absolute;top:16px;right:18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--terra);font-weight:700}
+  .cardout h3{font-family:Georgia,serif;font-weight:400;font-size:24px;padding-right:90px}
+  .cardout .act{margin-top:10px;font-size:15.5px}
+  .cardout .mins{margin-top:14px;display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:12px;
+    border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--sub)}
+  .stagebtns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:none}
+  .btn-p{background:var(--terra);color:#fff}
+  .btn-g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-s{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.06)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+  /* menu */
+  section{padding:44px 0}
+  .secthead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(22px,3vw,30px)}
+  .secthead span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub)}
+  .menupanel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .addrow{display:grid;grid-template-columns:1fr 110px 130px auto;gap:10px;margin-bottom:18px}
+  @media(max-width:720px){.addrow{grid-template-columns:1fr 1fr;grid-auto-rows:auto}}
+  input,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+    color:var(--ink);font-size:14px;font-family:inherit;width:100%}
+  input::placeholder{color:var(--sub)}
+  .mrow{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px;margin-bottom:10px;background:var(--bg)}
+  .mrow input[type=checkbox]{width:19px;height:19px;accent-color:var(--terra);margin-top:3px;flex:none;cursor:pointer}
+  .mrow .body{flex:1;min-width:0}
+  .mrow .tt{font-weight:700;font-size:15px}
+  .mrow.done .tt{text-decoration:line-through;color:var(--sub)}
+  .mrow .aa{font-size:13.5px;color:var(--sub);margin-top:3px}
+  .mrow .tags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .tag{font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid var(--line);border-radius:999px;
+    padding:2px 9px;color:var(--sub)}
+  .tag.hi{color:var(--terra);border-color:var(--terra)}
+  .del{border:none;background:none;color:var(--sub);cursor:pointer;font-size:16px;padding:4px 6px;margin-top:2px}
+  .del:hover{color:var(--terra)}
+  .empty{color:var(--sub);font-size:14px;padding:18px 4px}
+  .menubtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .progress{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--sub)}
+  .progress b{color:var(--terra)}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:20px;color:var(--sub);font-size:13.5px}
+  footer a{color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+    padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;
+    transition:opacity .25s;z-index:99}
+  .toast.on{opacity:1}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
+  <div class="toptools">
+    <a class="theme" href="../index.html" style="text-decoration:none">← All free tools</a>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">🌙 Dusk</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Free tool · no sign-up · nothing tracked</span>
+  <h1>Your <b>Dopamine Menu</b> — one small win at a time.</h1>
+  <p class="sub">Pick how much energy you actually have. Pick how many minutes you actually have.
+  Draw one card. That's the whole method — no streaks, no shame, no dashboard.</p>
+  <p class="disc"><b>A note first:</b> this is a self-care menu, not medical advice, therapy, or treatment.
+  It's a list of small, low-stimulation actions for everyday slumps. If daily life feels consistently
+  overwhelming, please talk to a qualified professional.</p>
+</header>
+
+<div class="picker">
+  <div>
+    <div class="qlabel">1 · How's your energy right now?</div>
+    <div class="opts" id="energyOpts" role="group" aria-label="Energy level">
+      <button class="opt" data-e="0" aria-pressed="false"><span class="pct">10%</span><span><span class="nm">Low</span><span class="hint">Running on fumes. Bare minimum counts.</span></span></button>
+      <button class="opt" data-e="1" aria-pressed="false"><span class="pct">50%</span><span><span class="nm">Medium</span><span class="hint">Functional. Can start, needs a small push.</span></span></button>
+      <button class="opt" data-e="2" aria-pressed="false"><span class="pct">90%</span><span><span class="nm">High</span><span class="hint">Charged. Point it at something before it scatters.</span></span></button>
+    </div>
+  </div>
+  <div class="stagewrap">
+    <div>
+      <div class="qlabel">2 · How many free minutes?</div>
+      <div class="opts" style="flex-direction:row;flex-wrap:wrap" id="timeOpts" role="group" aria-label="Available time">
+        <button class="opt" data-m="5" aria-pressed="false" style="width:auto"><span class="nm">5 min</span></button>
+        <button class="opt" data-m="15" aria-pressed="false" style="width:auto"><span class="nm">15 min</span></button>
+        <button class="opt" data-m="30" aria-pressed="false" style="width:auto"><span class="nm">30 min</span></button>
+      </div>
+    </div>
+    <div class="stage" id="stage">Pick an energy level and a time —<br>then draw your card.</div>
+    <div class="stagebtns">
+      <button class="btn btn-p" id="drawBtn" disabled>Draw a card</button>
+      <button class="btn btn-s" id="againBtn" disabled>Draw again</button>
+      <button class="btn btn-s" id="saveBtn" disabled>＋ Add to my menu</button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="secthead"><h2>My menu</h2><span class="progress" id="progress"></span></div>
+  <div class="menupanel">
+    <div class="qlabel">Add your own</div>
+    <div class="addrow">
+      <input id="cTitle" placeholder="e.g. Water the one plant I haven't killed" maxlength="60">
+      <select id="cMins" aria-label="Minutes"><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option></select>
+      <select id="cEnergy" aria-label="Energy level"><option value="0">Low energy</option><option value="1">Medium energy</option><option value="2">High energy</option></select>
+      <button class="btn btn-p" id="addBtn">Add</button>
+    </div>
+    <div id="menuList"></div>
+    <div class="menubtns">
+      <button class="btn btn-g" id="exportBtn">⬇ Export my menu as PNG</button>
+      <button class="btn btn-s" id="resetBtn">Clear checked items</button>
+      <button class="btn btn-s" id="wipeBtn">Delete everything</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Part of the <b style="color:var(--ink)">Dusk &amp; Day Studio</b> 100-day build — everything on this page is free,
+  runs entirely in your browser, and saves only to your own device (localStorage). No account, no analytics, no email.
+  <br><br><a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" id="shopLink">Gumroad shop</a>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ── the shop link in the footer points at the Gumroad store ── */
+
+/* ── The Dopamine Deck 2027 — 60 non-medical action cards, 20 per energy level ──
+   Full bilingual (EN/KR) copy + print/GoodNotes guide design: see the deck document. */
+var LV = ["Low", "Medium", "High"];
+var DECK = [
+/* LOW · 10% — permission to do almost nothing, well */
+{e:0,m:5, t:"One Window Rule", a:"Close every tab except one. Work inside the quiet you just made."},
+{e:0,m:5, t:"Micro-Tidy", a:"Clear only your desk surface. Nothing else in the room counts today."},
+{e:0,m:5, t:"Drink & Sit", a:"Fill a glass of water. Sit by a window. Do nothing on purpose for 5 minutes."},
+{e:0,m:5, t:"Name the Fog", a:"Write one sentence: \u201cI feel ___ because ___.\u201d Naming it counts as progress."},
+{e:0,m:5, t:"Smallest Invoice", a:"Open the invoice you keep postponing. Just open it. That's the whole task."},
+{e:0,m:5, t:"Reply to One", a:"Answer the single easiest message in your inbox. Delete three others unread."},
+{e:0,m:5, t:"Stretch the Spine", a:"Stand up. Reach for the ceiling. Breathe out slowly on the way down. Repeat 5\u00d7."},
+{e:0,m:5, t:"Playlist Shift", a:"Change the sound: lo-fi out, silence in \u2014 or the reverse. Let your ears reset."},
+{e:0,m:5, t:"Two-Line Journal", a:"Today in two lines, no more. One happened, one you wish had happened."},
+{e:0,m:5, t:"The 4-7-8 Reset", a:"Breathe in 4 counts, hold 7, out 8. Three rounds. Shoulders down."},
+{e:0,m:5, t:"Protein Before Coffee", a:"Eat something with actual protein before the next cup arrives."},
+{e:0,m:5, t:"Outside Eyes", a:"Step outside and look at something 20 feet away for 2 minutes. Screens don't count."},
+{e:0,m:5, t:"Future Note", a:"Leave tomorrow-you one kind sentence: \u201cStart with ___. You don't have to do more.\u201d"},
+{e:0,m:5, t:"Clear the Dock", a:"Delete 5 apps, photos, or files you never open. Make the digital room smaller."},
+{e:0,m:15,t:"One-Song Walk", a:"Walk the length of one song, phone in pocket. Out the door and back."},
+{e:0,m:15,t:"Tiny Chore Win", a:"One load of laundry, start to dryer. Finished beats perfect."},
+{e:0,m:15,t:"Read 5 Pages", a:"Any book. Five pages with a timer on. Closing it after five is allowed."},
+{e:0,m:15,t:"Low-Key Admin", a:"Update one password or unsubscribe from 2 emails. Quiet, boring, useful."},
+{e:0,m:15,t:"Slow Shower Reset", a:"Shower with the lights low and no phone. Come out as a slightly newer person."},
+{e:0,m:30,t:"The 25% Day", a:"Do one task at a quarter of your usual effort \u2014 on purpose. Watch it still count."},
+/* MEDIUM · 50% — a small push and the day moves */
+{e:1,m:5, t:"Menu Before Motion", a:"Write today's top 3. Circle one. Ignore the other two until it's done."},
+{e:1,m:5, t:"Kind Follow-up", a:"Send a short client update nobody asked for. \u201cOn track, here's what's next.\u201d"},
+{e:1,m:5, t:"Money Minute", a:"Open your balances. Log today's income and spend in one line."},
+{e:1,m:5, t:"Metrics Glance", a:"Look at one number for your work. Decide one action from it. Done."},
+{e:1,m:5, t:"Buffer Block", a:"Put 2 hours of protected white space on this week's calendar. Defend it later."},
+{e:1,m:5, t:"Evening Handoff", a:"Write tomorrow's first task tonight, in one line. Morning-you just follows orders."},
+{e:1,m:15,t:"Invoice Draft", a:"Send one invoice or payment request. Or draft it and schedule the send."},
+{e:1,m:15,t:"Portfolio Touch", a:"Improve one line of your bio or portfolio page. Small edit, public win."},
+{e:1,m:15,t:"Social Batch", a:"Draft 3 posts now. Schedule them. Close the app for the day."},
+{e:1,m:15,t:"Desk Upgrade", a:"Fix the one physical thing that annoys you every single day."},
+{e:1,m:15,t:"Learn One Thing", a:"One tutorial. Capture 3 bullet notes you'll actually use."},
+{e:1,m:15,t:"Template It", a:"Turn today's most repetitive message into a reusable template."},
+{e:1,m:15,t:"Say-No Draft", a:"Draft the polite decline you owe someone. Send it or sleep on it."},
+{e:1,m:15,t:"Old Invoice Sweep", a:"Chase one unpaid invoice, politely. Cash you already earned counts double."},
+{e:1,m:15,t:"Backup Ritual", a:"Back up this week's work files to the cloud. Future disaster, prevented."},
+{e:1,m:15,t:"Testimonial Hunt", a:"Ask 2 past clients for one line you can quote. The worst outcome is silence."},
+{e:1,m:15,t:"Network One", a:"Message one person you admire. Specific compliment, no ask."},
+{e:1,m:15,t:"Fix the Leak", a:"Cancel, unsubscribe, or renegotiate one recurring cost."},
+{e:1,m:30,t:"The 30-Minute Build", a:"One timer, one feature, one file. No decisions allowed after the timer starts."},
+{e:1,m:30,t:"Walk-and-Think", a:"Walk 30 minutes with voice memos on. Ideas arrive at 1.2 km/h."},
+/* HIGH · 90% — point the charge at something before it scatters */
+{e:2,m:5, t:"Big Ask", a:"Send the scary email. One take, no re-reading, send."},
+{e:2,m:5, t:"The Ledger", a:"Log today's income + spend while the momentum makes it easy."},
+{e:2,m:5, t:"Celebration Slot", a:"Book the reward you keep promising yourself. Calendar entry, real one."},
+{e:2,m:15,t:"Price Review", a:"Raise one rate by 10%. Update the page. You needed permission; this is it."},
+{e:2,m:15,t:"Learn-Loud", a:"Watch one lesson at 1.5\u00d7 and take 5 bullet notes. Fast in, notes out."},
+{e:2,m:15,t:"Inbox Avalanche", a:"Clear your 20 oldest unread emails. Oldest first, no mercy."},
+{e:2,m:30,t:"Ride the Wave", a:"Hardest task now. Timer on, door shut, phone in another room."},
+{e:2,m:30,t:"Ship Something", a:"Publish or send the thing sitting at 90%. The last 10% can be a changelog."},
+{e:2,m:30,t:"Power Cleanup", a:"30-minute timer. One room or one folder. Race the clock, stop at zero."},
+{e:2,m:30,t:"Sprint Trio", a:"3 \u00d7 8-minute sprints with 2-minute breaks. Three tasks, one session."},
+{e:2,m:30,t:"New Offer Sketch", a:"Outline a product you could sell this month. Audience, promise, price, page."},
+{e:2,m:30,t:"Portfolio Push", a:"Add this month's best work to your portfolio while you're proud of it."},
+{e:2,m:30,t:"System Build", a:"Automate one weekly chore \u2014 a template, a script, a saved reply. Build once, skip forever."},
+{e:2,m:30,t:"Content Spurt", a:"Record 3 short videos in one sitting while the energy's hot. Edit later."},
+{e:2,m:30,t:"Deep Hour Seed", a:"Outline the project you keep avoiding. First step on paper, tomorrow-you takes over."},
+{e:2,m:30,t:"Course Draft", a:"Write the outline of lesson 1 for the course you keep talking about."},
+{e:2,m:30,t:"Future-You Plan", a:"Plan next quarter on one page: 3 goals, 1 weekly habit, 1 thing to stop."},
+{e:2,m:30,t:"Batch Boom", a:"Do a whole week of one chore in one block. Meals, posts, or invoices."},
+{e:2,m:30,t:"Refactor Hour", a:"Clean the messiest file in your project. Future-you inherits calm."},
+{e:2,m:30,t:"Bold Outreach", a:"Pitch 3 potential clients or collaborators in one sitting. Volume beats polish."}
+];
+
+/* ── state ── */
+var KEY = "dd-dopamine-menu-v1";
+var state = {menu:[]};
+try{ state = JSON.parse(localStorage.getItem(KEY)) || state; }catch(e){}
+if(!state.menu) state.menu = [];
+var energy = null, time = null, lastIdx = -1, lastCustom = null;
+
+var $ = function(id){ return document.getElementById(id); };
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},2200); }
+
+/* theme */
+var themeBtn = $("themeBtn");
+function setTheme(t){ document.documentElement.setAttribute("data-theme", t); themeBtn.textContent = t==="dusk" ? "\u2600 Day" : "\uD83C\uDF19 Dusk"; }
+try{ setTheme(localStorage.getItem("dd-theme") || "day"); }catch(e){ setTheme("day"); }
+themeBtn.addEventListener("click", function(){
+  var t = document.documentElement.getAttribute("data-theme")==="dusk" ? "day" : "dusk";
+  setTheme(t); try{ localStorage.setItem("dd-theme", t); }catch(e){}
+});
+
+/* pickers */
+function bindOpts(containerId, onPick){
+  var box = $(containerId);
+  box.addEventListener("click", function(ev){
+    var b = ev.target.closest(".opt"); if(!b) return;
+    box.querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    onPick(b);
+  });
+}
+bindOpts("energyOpts", function(b){ energy = +b.dataset.e; ready(); });
+bindOpts("timeOpts",  function(b){ time = +b.dataset.m; ready(); });
+function ready(){ $("drawBtn").disabled = !(energy!==null && time); }
+
+/* draw */
+function drawCard(){
+  var pool = [];
+  DECK.forEach(function(c,i){ if(c.e===energy && c.m<=time && i!==lastIdx) pool.push(i); });
+  if(!pool.length) return null;
+  lastIdx = pool[Math.floor(Math.random()*pool.length)];
+  var c = DECK[lastIdx];
+  $("stage").innerHTML =
+    '<div class="cardout show"><span class="lv">'+LV[c.e]+' energy</span>'+
+    '<h3>'+c.t+'</h3><p class="act">'+c.a+'</p>'+
+    '<span class="mins">\u2248 '+c.m+' min</span></div>';
+  $("againBtn").disabled = false;
+  $("saveBtn").disabled = false;
+  lastCustom = null;
+}
+function drawCustom(){
+  var c = lastCustom;
+  $("stage").innerHTML =
+    '<div class="cardout show"><span class="lv">'+LV[c.e]+' energy</span>'+
+    '<h3>'+c.t+'</h3><p class="act">'+c.a+'</p>'+
+    '<span class="mins">\u2248 '+c.m+' min</span></div>';
+  $("againBtn").disabled = false; $("saveBtn").disabled = false;
+}
+$("drawBtn").addEventListener("click", drawCard);
+$("againBtn").addEventListener("click", function(){ if(lastCustom) drawCustom(); else drawCard(); });
+$("saveBtn").addEventListener("click", function(){
+  var c = lastCustom || DECK[lastIdx];
+  var dupe = state.menu.some(function(x){ return x.t===c.t && x.a===c.a; });
+  if(dupe){ toast("Already on your menu"); return; }
+  state.menu.push({id:"m"+Date.now(), t:c.t, a:c.a, m:c.m, e:c.e, done:false});
+  save(); renderMenu(); toast("Added to your menu");
+});
+
+/* menu */
+function renderMenu(){
+  var box = $("menuList"); box.innerHTML = "";
+  if(!state.menu.length){
+    box.innerHTML = '<p class="empty">Nothing here yet. Draw a card above and add the ones that feel like yours \u2014 a good dopamine menu has 2\u20133 items per energy level.</p>';
+    $("exportBtn").disabled = true; updateProgress(); return;
+  }
+  state.menu.forEach(function(it){
+    var row = document.createElement("div"); row.className = "mrow"+(it.done?" done":"");
+    var cb = document.createElement("input"); cb.type="checkbox"; cb.checked=it.done;
+    cb.setAttribute("aria-label","Mark done: "+it.t);
+    cb.addEventListener("change", function(){ it.done=cb.checked; save(); renderMenu(); });
+    var body = document.createElement("div"); body.className="body";
+    body.innerHTML = '<div class="tt"></div><div class="aa"></div>'+
+      '<div class="tags"><span class="tag'+(it.e===0?" hi":"")+'">'+LV[it.e]+' energy</span><span class="tag">\u2248 '+it.m+' min</span></div>';
+    body.querySelector(".tt").textContent = it.t;
+    body.querySelector(".aa").textContent = it.a;
+    var del = document.createElement("button"); del.className="del"; del.textContent="\u2715";
+    del.setAttribute("aria-label","Remove "+it.t);
+    del.addEventListener("click", function(){ state.menu = state.menu.filter(function(x){return x.id!==it.id;}); save(); renderMenu(); });
+    row.appendChild(cb); row.appendChild(body); row.appendChild(del);
+    box.appendChild(row);
+  });
+  $("exportBtn").disabled = false; updateProgress();
+}
+function updateProgress(){
+  var n = state.menu.length, d = state.menu.filter(function(x){return x.done;}).length;
+  $("progress").innerHTML = n ? ("TODAY · <b>"+d+"/"+n+"</b> DONE") : "EMPTY";
+}
+$("addBtn").addEventListener("click", function(){
+  var t = $("cTitle").value.trim();
+  if(!t){ toast("Give your card a name first"); $("cTitle").focus(); return; }
+  var a = "Your own card \u2014 add a one-line action when you draw it.";
+  state.menu.push({id:"m"+Date.now(), t:t, a:a, m:+$("cMins").value, e:+$("cEnergy").value, done:false, custom:true});
+  $("cTitle").value=""; save(); renderMenu(); toast("Card added");
+});
+$("cTitle").addEventListener("keydown", function(ev){ if(ev.key==="Enter") $("addBtn").click(); });
+$("resetBtn").addEventListener("click", function(){
+  state.menu = state.menu.filter(function(x){return !x.done;}); save(); renderMenu(); toast("Checked items cleared");
+});
+$("wipeBtn").addEventListener("click", function(){
+  if(!confirm("Delete every card on your menu? This can't be undone.")) return;
+  state.menu = []; save(); renderMenu(); toast("Menu deleted");
+});
+
+/* PNG export — pure canvas, no CDN */
+function wrapText(ctx, text, x, y, maxW, lh){
+  var words = text.split(" "), line = "";
+  for(var i=0;i<words.length;i++){
+    var test = line ? line+" "+words[i] : words[i];
+    if(ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x, y); y += lh; line = words[i]; }
+    else line = test;
+  }
+  if(line) ctx.fillText(line, x, y);
+  return y + lh;
+}
+$("exportBtn").addEventListener("click", function(){
+  var items = state.menu.filter(function(x){return x.done===false;}).concat(state.menu.filter(function(x){return x.done;}));
+  var pad = 60, rowH = 96, W = 900, H = 300 + items.length*rowH + 120;
+  var cv = document.createElement("canvas"); cv.width=W*2; cv.height=H*2;
+  var ctx = cv.getContext("2d"); ctx.scale(2,2);
+  ctx.fillStyle="#F7F2EA"; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#7F8F84"; ctx.font="700 13px Arial"; ctx.fillText("DUSK & DAY STUDIO · DOPAMINE MENU", pad, 74);
+  ctx.fillStyle="#32302C"; ctx.font="46px Georgia"; ctx.fillText("My Dopamine Menu", pad, 128);
+  ctx.fillStyle="#8B857A"; ctx.font="15px Arial";
+  ctx.fillText(new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+" · pick one. just one.", pad, 158);
+  ctx.strokeStyle="#E2D9CB"; ctx.beginPath(); ctx.moveTo(pad,186); ctx.lineTo(W-pad,186); ctx.stroke();
+  var y = 236;
+  items.forEach(function(it){
+    ctx.fillStyle = it.done ? "#B9B2A5" : "#32302C";
+    ctx.font = (it.done ? "18px Arial" : "700 18px Arial");
+    var title = (it.done ? "\u2611  " : "\u2610  ") + it.t;
+    y = wrapText(ctx, title, pad, y, W-pad*2-70, 26) + 4;
+    ctx.fillStyle = it.done ? "#B9B2A5" : "#8B857A"; ctx.font="14.5px Arial";
+    y = wrapText(ctx, it.a, pad+30, y, W-pad*2-100, 20) + 8;
+    ctx.fillStyle = it.e===0 ? "#C2703F" : "#8B857A"; ctx.font="700 11px Arial";
+    ctx.fillText(("  "+LV[it.e].toUpperCase()+" ENERGY · \u2248"+it.m+" MIN  "), W-pad-190, y-30);
+    ctx.strokeStyle="#E2D9CB"; ctx.beginPath(); ctx.moveTo(pad,y-8); ctx.lineTo(W-pad,y-8); ctx.stroke();
+    y += 22;
+  });
+  ctx.fillStyle="#8B857A"; ctx.font="12.5px Arial";
+  ctx.fillText("A self-care menu, not medical advice. · dusk & day studio — free tools, no sign-up", pad, H-40);
+  var a = document.createElement("a");
+  a.download = "my-dopamine-menu.png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+  toast("PNG downloaded");
+});
+
+/* shop link — static in the footer, nothing to enable */
+
+renderMenu();
+</script>
+</body>
+</html>

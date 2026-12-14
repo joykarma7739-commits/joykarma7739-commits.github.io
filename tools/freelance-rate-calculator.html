@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance Rate Calculator — Dusk &amp; Day Studio</title>
+<meta name="description" content="Work out the hourly rate your year needs: target take-home, business expenses, effective tax, holidays and billable share. Project quote tiers and a rate card you can download as PNG.">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --bg:#FBF8F2; --ink:#1F1E1C; --panel:#FFFFFF; --line:#E7E0D4;
+    --sage:#5F7161; --terra:#C66B44; --gold:#C7A17A; --muted:#8B857A;
+    --card-shadow:0 10px 30px rgba(31,30,28,.08);
+  }
+  html[data-theme="dusk"]{
+    --bg:#191A1E; --ink:#F2EDE3; --panel:#212328; --line:#35383F;
+    --sage:#8FA795; --terra:#D8835C; --gold:#D6B98F; --muted:#9B958A;
+    --card-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="sage"]{
+    --bg:#EEF2EC; --ink:#2A332C; --panel:#FFFFFF; --line:#D5DED2;
+    --sage:#4C6150; --terra:#B65F3C; --gold:#A98C5F; --muted:#6E7A6E;
+    --card-shadow:0 10px 30px rgba(76,97,80,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',-apple-system,'Apple SD Gothic Neo',Arial,sans-serif;transition:background .3s,color .3s}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:600}
+  .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .theme-switch{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .theme-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .theme-switch button.on{background:var(--ink);color:var(--bg)}
+  .layout{display:grid;grid-template-columns:1fr 420px;gap:26px;align-items:start}
+  @media(max-width:960px){.layout{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--card-shadow)}
+  .panel h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:14px;font-weight:700}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+  .inwrap{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:10px;overflow:hidden}
+  .inwrap span{padding:0 10px;font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+  input[type=number],select{width:100%;border:0;background:transparent;color:var(--ink);padding:12px 6px 12px 13px;font-size:15px;outline:none;font-family:inherit}
+  .outrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 14px}
+  .stat .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat .v{font-family:Georgia,serif;font-size:26px;font-weight:700;margin-top:6px}
+  .stat .n{font-size:11px;color:var(--muted);margin-top:4px}
+  .stat.hero{background:var(--terra);border-color:var(--terra);color:#fff}
+  .stat.hero .k,.stat.hero .n{color:rgba(255,255,255,.85)}
+  .steps{font-size:13px;line-height:1.9;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+  .steps b{color:var(--ink)}
+  .quoterow{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+  .quoterow input{flex:1}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tier{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .tier .t{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .tier .p{font-family:Georgia,serif;font-size:22px;font-weight:700;margin-top:6px}
+  .tier .h{font-size:11px;color:var(--muted);margin-top:3px}
+  .btn{width:100%;border:0;border-radius:12px;padding:14px 18px;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px}
+  .btn.primary{background:var(--terra);color:#fff}
+  .btn.dark{background:var(--ink);color:var(--bg)}
+  .btnrow{display:flex;gap:10px}
+  .disc{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  footer{max-width:1180px;margin:34px auto 0;padding:0 20px 50px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:var(--sage);text-decoration:none;font-weight:600}
+  #cardCanvas{display:none}
+  /* shared studio nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  html[data-theme="dusk"] nav{background:rgba(20,21,25,.92)}
+  html[data-theme="sage"] nav{background:rgba(238,242,236,.92)}
+  .navin{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:Georgia,serif;font-size:17px;text-decoration:none;color:var(--ink)}
+  .brand b{font-weight:700}
+  .navback{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink);text-decoration:none}
+  .navback:hover{border-color:var(--sage);color:var(--sage)}
+  @media print{nav,footer,.theme-switch,.btnrow{display:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
+  <a class="navback" href="../index.html#tools">← All free tools</a>
+</div></nav>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Freelance Rate Calculator</h1>
+      <div class="sub">Hourly rate · project quotes · reverse take-home · 4 currencies · works fully offline</div>
+    </div>
+    <div class="theme-switch" id="tsw">
+      <button data-t="day" class="on">Day</button>
+      <button data-t="dusk">Dusk</button>
+      <button data-t="sage">Sage</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Input — the numbers that design your year</h2>
+      <div class="grid2">
+        <div>
+          <label>Currency</label>
+          <select id="cur">
+            <option value="USD">$ USD</option>
+            <option value="KRW">₩ KRW</option>
+            <option value="EUR">€ EUR</option>
+            <option value="JPY">¥ JPY</option>
+          </select>
+        </div>
+        <div>
+          <label>Target yearly <b>take-home</b> (after tax)</label>
+          <div class="inwrap"><span id="cs1">$</span><input type="number" id="net" value="40000" min="0"></div>
+        </div>
+        <div>
+          <label>Yearly business costs (gear, software, travel)</label>
+          <div class="inwrap"><span id="cs2">$</span><input type="number" id="exp" value="3000" min="0"></div>
+        </div>
+        <div>
+          <label>Effective tax rate (income tax + contributions)</label>
+          <div class="inwrap"><span>%</span><input type="number" id="tax" value="25" min="0" max="90" step="0.5"></div>
+        </div>
+        <div>
+          <label>Weeks off per year</label>
+          <div class="inwrap"><span>wk</span><input type="number" id="vac" value="6" min="0" max="40"></div>
+        </div>
+        <div>
+          <label>Working days per week</label>
+          <div class="inwrap"><span>d</span><input type="number" id="dw" value="5" min="1" max="7"></div>
+        </div>
+        <div>
+          <label>Hours per working day</label>
+          <div class="inwrap"><span>h</span><input type="number" id="hd" value="7" min="1" max="16" step="0.5"></div>
+        </div>
+        <div>
+          <label>Billable share (after meetings and sales)</label>
+          <div class="inwrap"><span>%</span><input type="number" id="bill" value="60" min="5" max="95"></div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:26px">Project quote builder</h2>
+      <div class="quoterow">
+        <div style="flex:1"><label style="margin-top:0">Estimated hours</label>
+        <div class="inwrap"><span>h</span><input type="number" id="ph" value="40" min="1"></div></div>
+        <div style="flex:1"><label style="margin-top:0">Risk margin</label>
+        <div class="inwrap"><span>%</span><input type="number" id="risk" value="15" min="0" max="100"></div></div>
+      </div>
+      <div class="tiers">
+        <div class="tier"><div class="t">Small · 20h</div><div class="p" id="t1">—</div><div class="h">a quick deliverable</div></div>
+        <div class="tier"><div class="t">Medium · 50h</div><div class="p" id="t2">—</div><div class="h">packaged project</div></div>
+        <div class="tier"><div class="t">Large · 120h</div><div class="p" id="t3">—</div><div class="h">monthly partnership</div></div>
+      </div>
+      <div class="steps" id="steps"></div>
+      <div class="disc">
+        How it is calculated: billable hours = (52 weeks − weeks off) × days per week × hours per day × billable share. Revenue needed = (target take-home + business costs) ÷ (1 − effective tax rate). Hourly rate = revenue needed ÷ billable hours. Enter your tax rate as an <b>effective</b> rate that already accounts for how your expenses are deducted, because this model does not deduct them again. Tax varies by country, region and income — confirm the real figure with an accountant.
+      </div>
+    </section>
+
+    <aside>
+      <section class="panel">
+        <h2>Result — the number to live by</h2>
+        <div class="outrow">
+          <div class="stat hero"><div class="k">Hourly rate</div><div class="v" id="rHour">—</div><div class="n">based on billable hours</div></div>
+        </div>
+        <div class="outrow">
+          <div class="stat"><div class="k">Day rate</div><div class="v" id="rDay">—</div><div class="n" id="rDayN"></div></div>
+          <div class="stat"><div class="k">Week rate</div><div class="v" id="rWeek">—</div><div class="n">working days × day rate</div></div>
+          <div class="stat"><div class="k">Revenue / mo</div><div class="v" id="rMonth">—</div><div class="n">costs included</div></div>
+        </div>
+        <div class="outrow" style="grid-template-columns:1fr 1fr">
+          <div class="stat"><div class="k">Billable h / yr</div><div class="v" id="rBH">—</div><div class="n" id="rTotalH"></div></div>
+          <div class="stat"><div class="k">Revenue / yr</div><div class="v" id="rGross">—</div><div class="n">pre-tax + costs</div></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" id="dlPng">Save rate card as PNG</button>
+        </div>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn dark" id="dlQuote">Save project quote as PNG</button>
+        </div>
+      </section>
+      <section class="panel" style="margin-top:20px">
+        <h2>Reverse — what a rate gives you per year</h2>
+        <label>Try your own hourly rate</label>
+        <div class="inwrap"><span id="cs3">$</span><input type="number" id="myRate" value="50" min="0" step="0.5"></div>
+        <div class="outrow" style="margin-top:12px;grid-template-columns:1fr 1fr 1fr">
+          <div class="stat"><div class="k">Revenue</div><div class="v" id="rvGross">—</div></div>
+          <div class="stat"><div class="k">Take-home</div><div class="v" id="rvNet">—</div></div>
+          <div class="stat"><div class="k">Per month</div><div class="v" id="rvMonth">—</div></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+<footer>
+  <a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" rel="noopener">Gumroad shop</a><br>
+  Pairs with <a href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027" rel="noopener">Freelance OS 2027</a> — quote, invoice and tax record in one flow. Free tool, no sign-up, nothing stored on a server.
+</footer>
+<canvas id="cardCanvas" width="1200" height="1500"></canvas>
+
+<script>
+(function(){
+"use strict";
+var CUR={USD:{s:"$",d:0},KRW:{s:"₩",d:0},EUR:{s:"€",d:0},JPY:{s:"¥",d:0}};
+var keys=["cur","net","exp","tax","vac","dw","hd","bill","ph","risk","myRate"];
+var els={};keys.forEach(function(k){els[k]=document.getElementById(k);});
+var state={};
+try{var s=JSON.parse(localStorage.getItem("dd_rate")||"null");if(s)state=s;}catch(e){}
+keys.forEach(function(k){ if(state[k]!==undefined && els[k].type!=="select-one"){els[k].value=state[k];} else if(state[k]!==undefined){els[k].value=state[k];} });
+function save(){keys.forEach(function(k){state[k]=els[k].type==="select-one"?els[k].value:+els[k].value;});try{localStorage.setItem("dd_rate",JSON.stringify(state));}catch(e){}}
+function setSym(){
+  var c=CUR[els.cur.value]||CUR.USD;
+  ["cs1","cs2","cs3"].forEach(function(id){document.getElementById(id).textContent=c.s;});
+}
+function fmt(n){var c=CUR[els.cur.value]||CUR.USD;return c.s+Math.round(n).toLocaleString("en-US");}
+
+var T=document.getElementById("tsw");
+T.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  document.documentElement.setAttribute("data-theme",b.dataset.t);
+  Array.prototype.forEach.call(T.children,function(c){c.classList.toggle("on",c===b);});
+  calc();
+});
+
+function calc(){
+  setSym();save();
+  var net=+els.net.value||0, exp=+els.exp.value||0, tax=(+els.tax.value||0)/100;
+  var vac=+els.vac.value||0, dw=+els.dw.value||1, hd=+els.hd.value||1, bill=(+els.bill.value||0)/100;
+  var weeks=Math.max(0,52-vac);
+  var totalHours=Math.round(weeks*dw*hd);
+  var billable=Math.round(totalHours*bill);
+  var taxFactor=Math.max(0.05,1-tax);
+  var gross=(net+exp)/taxFactor;
+  var hour=billable>0?gross/billable:0;
+  var day=hour*hd*1.0;
+  var week=day*dw;
+  var month=gross/12;
+  document.getElementById("rHour").textContent=fmt(hour);
+  document.getElementById("rDay").textContent=fmt(day);
+  document.getElementById("rDayN").textContent="("+hd+"h × hourly)";
+  document.getElementById("rWeek").textContent=fmt(week);
+  document.getElementById("rMonth").textContent=fmt(month);
+  document.getElementById("rBH").textContent=billable.toLocaleString()+"h";
+  document.getElementById("rTotalH").textContent="of "+totalHours.toLocaleString()+"h worked";
+  document.getElementById("rGross").textContent=fmt(gross);
+  /* quote tiers */
+  var risk=(+els.risk.value||0)/100, ph=+els.ph.value||0;
+  var q=ph*hour*(1+risk);
+  ["t1","t2","t3"].forEach(function(id,i){var h=[20,50,120][i];document.getElementById(id).textContent=fmt(h*hour*(1+risk));});
+  /* step-by-step */
+  document.getElementById("steps").innerHTML=
+    "<b>① Billable hours</b> ("+weeks+" wk × "+dw+" d × "+hd+" h × "+Math.round(bill*100)+"%) = <b>"+billable.toLocaleString()+"h</b><br>"+
+    "<b>② Revenue needed</b> (("+fmt(net)+" take-home + "+fmt(exp)+" costs) ÷ "+Math.round(taxFactor*100)+"%) = <b>"+fmt(gross)+"</b><br>"+
+    "<b>③ Hourly rate</b> = ② ÷ ① = <b>"+fmt(hour)+"/h</b><br>"+
+    "<b>④ This project ("+ph+"h + "+Math.round(risk*100)+"% margin)</b> = <b>"+fmt(q)+"</b>";
+  /* reverse */
+  var mr=+els.myRate.value||0;
+  var rg=mr*billable, rn=rg*taxFactor-exp, rm=rn>0?rn/12:0;
+  document.getElementById("rvGross").textContent=fmt(rg);
+  document.getElementById("rvNet").textContent=fmt(rn);
+  document.getElementById("rvMonth").textContent=fmt(rm);
+}
+keys.forEach(function(k){els[k].addEventListener("input",calc);els[k].addEventListener("change",calc);});
+
+/* ===== PNG card ===== */
+var cc=document.getElementById("cardCanvas"), cx=cc.getContext("2d");
+function drawCard(mode){
+  var W=cc.width,H=cc.height;
+  var pal=(document.documentElement.getAttribute("data-theme")==="dusk")
+    ?{bg:"#191A1E",ink:"#F2EDE3",terra:"#D8835C",muted:"#9B958A",panel:"#212328",line:"#35383F"}
+    :(document.documentElement.getAttribute("data-theme")==="sage")
+    ?{bg:"#EEF2EC",ink:"#2A332C",terra:"#B65F3C",muted:"#6E7A6E",panel:"#FFFFFF",line:"#D5DED2"}
+    :{bg:"#FBF8F2",ink:"#1F1E1C",terra:"#C66B44",muted:"#8B857A",panel:"#FFFFFF",line:"#E7E0D4"};
+  cx.fillStyle=pal.bg;cx.fillRect(0,0,W,H);
+  cx.fillStyle=pal.terra;cx.fillRect(0,0,W,14);
+  /* dot grid */
+  cx.fillStyle=pal.muted;cx.globalAlpha=.25;
+  for(var y=90;y<H-90;y+=60)for(var x=60;x<W-60;x+=60){cx.beginPath();cx.arc(x,y,2.5,0,Math.PI*2);cx.fill();}
+  cx.globalAlpha=1;
+  cx.fillStyle=pal.ink;cx.textAlign="left";
+  cx.font="700 30px 'Segoe UI',Arial,sans-serif";
+  cx.fillText("FREELANCE RATE CARD",60,86);
+  cx.font="italic 400 26px Georgia,serif";cx.fillStyle=pal.muted;
+  cx.fillText("Dusk & Day Studio · 2027",60,124);
+  var rows;
+  if(mode==="quote"){
+    var q=(+els.ph.value||0)*(+els.myRate.value||0)*(1+(+els.risk.value||0)/100);
+    rows=[["PROJECT", (+els.ph.value||0)+"h × "+fmt(+els.myRate.value||0)+" + "+els.risk.value+"% margin"],
+          ["QUOTE", fmt(q)],
+          ["DELIVERY", "2 revisions · 50% upfront"]];
+    cx.fillStyle=pal.terra;cx.fillRect(0,H-220,W,220);
+    cx.fillStyle="#fff";cx.textAlign="center";
+    cx.font="700 88px Georgia,serif";cx.fillText(fmt(q),W/2,H-90);
+    cx.font="600 26px 'Segoe UI',Arial,sans-serif";cx.fillText("TOTAL QUOTE — "+els.ph.value+" HOURS",W/2,H-40);
+  }else{
+    rows=[["HOURLY RATE",document.getElementById("rHour").textContent],
+          ["DAY RATE",document.getElementById("rDay").textContent],
+          ["WEEKLY",document.getElementById("rWeek").textContent],
+          ["BILLABLE / YEAR",document.getElementById("rBH").textContent],
+          ["REVENUE NEEDED",document.getElementById("rGross").textContent]];
+  }
+  var yy=210;
+  rows.forEach(function(r){
+    cx.fillStyle=pal.panel;cx.strokeStyle=pal.line;
+    roundRect(cx,60,yy,W-120,150,20);cx.fill();cx.stroke();
+    cx.fillStyle=pal.muted;cx.textAlign="left";
+    cx.font="700 22px 'Segoe UI',Arial,sans-serif";cx.fillText(r[0],100,yy+56);
+    cx.fillStyle=pal.ink;cx.font="700 56px Georgia,serif";
+    var t=r[1]; if(cx.measureText(t).width>W-200){cx.font="700 42px Georgia,serif";}
+    cx.fillText(t,100,yy+116);
+    yy+=170;
+  });
+  cx.fillStyle=pal.muted;cx.font="600 22px 'Segoe UI',Arial,sans-serif";
+  cx.fillText("FREE RATE TOOL — DUSK & DAY STUDIO",60,H-60);
+  cc.toBlob(function(b){if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=(mode==="quote"?"DuskDay_quote.png":"DuskDay_rate_card.png");a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);},"image/png");
+}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+document.getElementById("dlPng").addEventListener("click",function(){drawCard("rate");});
+document.getElementById("dlQuote").addEventListener("click",function(){drawCard("quote");});
+
+calc();
+})();
+</script>
+</body>
+</html>

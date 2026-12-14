@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Streak Heatmap 2027 — Dusk &amp; Day Studio</title>
+<meta name="description" content="A 365-day habit heatmap for 2027: tap a square to log a day, keep several habits side by side, and export the year as a high-resolution PNG or SVG. Data stays in your browser.">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --bg:#FBF8F2; --ink:#1F1E1C; --panel:#FFFFFF; --line:#E7E0D4;
+    --sage:#5F7161; --terra:#C66B44; --gold:#C7A17A; --muted:#8B857A;
+    --card-shadow:0 10px 30px rgba(31,30,28,.08);
+    --l0:#EEE9DE; --l1:#C9D4C4; --l2:#8FA795; --l3:#5F7161; --l4:#C66B44;
+  }
+  html[data-theme="dusk"]{
+    --bg:#191A1E; --ink:#F2EDE3; --panel:#212328; --line:#35383F;
+    --sage:#8FA795; --terra:#D8835C; --gold:#D6B98F; --muted:#9B958A;
+    --card-shadow:0 10px 30px rgba(0,0,0,.45);
+    --l0:#26282E; --l1:#3A4A3E; --l2:#4C6150; --l3:#6E8A75; --l4:#D8835C;
+  }
+  html[data-theme="sage"]{
+    --bg:#EEF2EC; --ink:#2A332C; --panel:#FFFFFF; --line:#D5DED2;
+    --sage:#4C6150; --terra:#B65F3C; --gold:#A98C5F; --muted:#6E7A6E;
+    --card-shadow:0 10px 30px rgba(76,97,80,.12);
+    --l0:#E2E8DE; --l1:#BECDB8; --l2:#88A08B; --l3:#4C6150; --l4:#B65F3C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',-apple-system,'Apple SD Gothic Neo',Arial,sans-serif;transition:background .3s,color .3s}
+  .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:600}
+  .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .theme-switch{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .theme-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .theme-switch button.on{background:var(--ink);color:var(--bg)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:20px}
+  .panel h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:14px;font-weight:700}
+  .habitrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+  .chip.on{background:var(--sage);border-color:var(--sage);color:#fff}
+  .chip .x{margin-left:8px;opacity:.6}
+  .chip .x:hover{opacity:1;color:var(--terra)}
+  .addrow{display:flex;gap:8px;margin-left:auto}
+  input[type=text]{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;outline:none;width:190px}
+  .btn{border:0;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--terra);color:#fff}
+  .btn.dark{background:var(--ink);color:var(--bg)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--card-shadow)}
+  .stat .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat .v{font-family:Georgia,serif;font-size:34px;font-weight:700;margin-top:8px}
+  .heatwrap{overflow-x:auto;padding-bottom:8px}
+  .legend{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+  .legend .sq{width:14px;height:14px;border-radius:3px;display:inline-block;vertical-align:-2px;margin-right:5px}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .disc{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+  footer{max-width:1200px;margin:20px auto 0;padding:0 20px 50px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:var(--sage);text-decoration:none;font-weight:600}
+  /* shared studio nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  html[data-theme="dusk"] nav{background:rgba(20,21,25,.92)}
+  html[data-theme="sage"] nav{background:rgba(238,242,236,.92)}
+  .navin{max-width:1200px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:Georgia,serif;font-size:17px;text-decoration:none;color:var(--ink)}
+  .brand b{font-weight:700}
+  .navback{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink);text-decoration:none}
+  .navback:hover{border-color:var(--sage);color:var(--sage)}
+  @media print{nav,footer,.theme-switch,.btnrow,.stats{display:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
+  <a class="navback" href="../index.html#tools">← All free tools</a>
+</div></nav>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Habit Streak Heatmap · 2027</h1>
+      <div class="sub">365 days, several habits side by side · saved in this browser only · works fully offline</div>
+    </div>
+    <div class="theme-switch" id="tsw">
+      <button data-t="day" class="on">Day</button>
+      <button data-t="dusk">Dusk</button>
+      <button data-t="sage">Sage</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <h2>Habits</h2>
+    <div class="habitrow" id="habitRow"></div>
+    <div class="addrow" style="margin-top:12px">
+      <input type="text" id="newName" maxlength="24" placeholder="New habit (e.g. morning walk)">
+      <button class="btn primary" id="addHabit">＋ Add</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Days logged</div><div class="v" id="stTotal">0</div></div>
+    <div class="stat"><div class="k">Current streak</div><div class="v" id="stCur">0</div></div>
+    <div class="stat"><div class="k">Longest streak</div><div class="v" id="stLong">0</div></div>
+    <div class="stat"><div class="k">2027 completion</div><div class="v" id="stPct">0%</div></div>
+  </div>
+
+  <section class="panel">
+    <h2>2027 heatmap — tap a square to cycle 0 → 1 → 2 → 3 → 4 → 0</h2>
+    <div class="heatwrap" id="heat"></div>
+    <div class="legend">
+      <span>Less</span>
+      <span class="sq" style="background:var(--l0)"></span>
+      <span class="sq" style="background:var(--l1)"></span>
+      <span class="sq" style="background:var(--l2)"></span>
+      <span class="sq" style="background:var(--l3)"></span>
+      <span class="sq" style="background:var(--l4)"></span>
+      <span>More</span>
+      <span style="margin-left:auto" id="hoverInfo"></span>
+    </div>
+    <div class="btnrow">
+      <button class="btn dark" id="dlPng">Export high-resolution PNG</button>
+      <button class="btn primary" id="dlSvg">Export SVG</button>
+      <button class="btn" id="clear" style="background:transparent;border:1px solid var(--line);color:var(--muted)">Clear this habit</button>
+    </div>
+    <div class="disc">Everything you log stays in this browser's localStorage (copy it to another device by exporting the image). The PNG export is 4× scale for sharing or attaching to a review.</div>
+  </section>
+</div>
+<footer>
+  <a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" rel="noopener">Gumroad shop</a><br>
+  Free tool — no sign-up, no account, nothing stored on a server.
+</footer>
+
+<script>
+(function(){
+"use strict";
+var YEAR=2027;
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+/* 2027 days */
+var days=[];var d0=new Date(YEAR,0,1);
+for(var i=0;i<365;i++){days.push(new Date(YEAR,0,1+i));}
+var offset=(new Date(YEAR,0,1)).getDay(); /* 2027-01-01 is a Friday; grid starts Sunday */
+var cols=Math.ceil((offset+365)/7);
+/* index of today inside the year, clamped — a streak is counted up to today, not to 31 Dec */
+var TODAY_IDX=(function(){
+  var t=new Date();t.setHours(0,0,0,0);
+  var idx=Math.round((t-new Date(YEAR,0,1))/86400000);
+  return Math.max(-1,Math.min(idx,364));
+})();
+
+var db={habits:[],active:null};
+try{var s=JSON.parse(localStorage.getItem("dd_heat_v1")||"null");if(s&&s.habits&&s.habits.length)db=s;}catch(e){}
+if(!db.habits.length){db={habits:[{id:1,name:"My habit",data:{}}],active:1};}
+function save(){try{localStorage.setItem("dd_heat_v1",JSON.stringify(db));}catch(e){}}
+function cur(){return db.habits.find(function(h){return h.id===db.active;})||db.habits[0];}
+function lv(dateStr){var h=cur();return (h.data[dateStr]||0);}
+
+var T=document.getElementById("tsw");
+T.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  document.documentElement.setAttribute("data-theme",b.dataset.t);
+  Array.prototype.forEach.call(T.children,function(c){c.classList.toggle("on",c===b);});
+  draw(); /* repaint with theme colours */
+});
+
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function lvlColors(){return [cssv("--l0"),cssv("--l1"),cssv("--l2"),cssv("--l3"),cssv("--l4")];}
+
+/* ===== habit chips ===== */
+var row=document.getElementById("habitRow");
+function renderChips(){
+  row.innerHTML="";
+  db.habits.forEach(function(h){
+    var b=document.createElement("button");b.className="chip"+(h.id===db.active?" on":"");
+    b.innerHTML=h.name+'<span class="x" data-del="'+h.id+'">✕</span>';
+    b.addEventListener("click",function(e){
+      var del=e.target.getAttribute("data-del");
+      if(del){db.habits=db.habits.filter(function(x){return x.id!=del;});
+        if(!db.habits.length)db.habits=[{id:Date.now(),name:"My habit",data:{}}];
+        if(+del===db.active)db.active=db.habits[0].id;
+        save();renderChips();draw();return;}
+      db.active=h.id;save();renderChips();draw();
+    });
+    row.appendChild(b);
+  });
+}
+document.getElementById("addHabit").addEventListener("click",function(){
+  var v=document.getElementById("newName").value.trim()||("Habit "+(db.habits.length+1));
+  db.habits.push({id:Date.now(),name:v,data:{}});db.active=db.habits[db.habits.length-1].id;
+  document.getElementById("newName").value="";save();renderChips();draw();
+});
+
+/* ===== SVG heatmap ===== */
+var CELL=15,GAP=3,STRIDE=CELL+GAP,PADL=34,PADT=26;
+function svgStr(){
+  var colors=lvlColors(),w=PADL+cols*STRIDE+10,h=PADT+7*STRIDE+10;
+  var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">';
+  s+='<rect width="'+w+'" height="'+h+'" fill="'+cssv("--panel")+'" rx="12"/>';
+  /* month labels */
+  var lastM=-1;
+  days.forEach(function(dd,i){
+    var col=Math.floor((offset+i)/7),rowI=(offset+i)%7;
+    if(rowI===0&&dd.getMonth()!==lastM){lastM=dd.getMonth();
+      s+='<text x="'+(PADL+col*STRIDE)+'" y="16" font-size="10" fill="'+cssv("--muted")+'" font-family="sans-serif">'+MONTHS[lastM]+'</text>';}
+  });
+  /* weekday labels */
+  [0,2,4,6].forEach(function(r){s+='<text x="8" y="'+(PADT+r*STRIDE+CELL)+'" font-size="9" fill="'+cssv("--muted")+'" font-family="sans-serif">'+DOW[r]+'</text>';});
+  /* squares */
+  days.forEach(function(dd,i){
+    var col=Math.floor((offset+i)/7),rowI=(offset+i)%7;
+    var k=key(dd),l=lv(k);
+    s+='<rect x="'+(PADL+col*STRIDE)+'" y="'+(PADT+rowI*STRIDE)+'" width="'+CELL+'" height="'+CELL+'" rx="3" fill="'+colors[l]+'" data-date="'+k+'" data-lv="'+l+'"><title>'+k+' · level '+l+'</title></rect>';
+  });
+  s+='</svg>';
+  return s;
+}
+var heat=document.getElementById("heat");
+function draw(){
+  heat.innerHTML=svgStr();
+  /* click → cycle level */
+  heat.querySelectorAll("rect[data-date]").forEach(function(r){
+    r.addEventListener("click",function(){
+      var k=r.dataset.date, next=((+r.dataset.lv)+1)%5;
+      cur().data[k]=next; if(next===0)delete cur().data[k];
+      save();stats();draw();
+    });
+    r.addEventListener("mouseenter",function(){document.getElementById("hoverInfo").textContent=r.dataset.date+" · level "+(r.dataset.lv);});
+    r.addEventListener("mouseleave",function(){document.getElementById("hoverInfo").textContent="";});
+  });
+}
+function stats(){
+  var h=cur(),vals=days.map(function(d){return h.data[key(d)]||0;});
+  var total=vals.filter(function(v){return v>0;}).length;
+  var streak=0,best=0,run=0;
+  vals.forEach(function(v){ if(v>0){run++;best=Math.max(best,run);}else run=0; });
+  /* current streak ends today (or at year end once the year is over) */
+  var last=TODAY_IDX<0?-1:Math.min(TODAY_IDX,vals.length-1);
+  for(var i=last;i>=0;i--){if(vals[i]>0)streak++;else break;}
+  document.getElementById("stTotal").textContent=total;
+  document.getElementById("stCur").textContent=streak+" d";
+  document.getElementById("stLong").textContent=best+" d";
+  document.getElementById("stPct").textContent=Math.round(total/365*100)+"%";
+}
+document.getElementById("clear").addEventListener("click",function(){
+  if(confirm("Clear every logged day for this habit?")){cur().data={};save();stats();draw();}
+});
+document.getElementById("dlSvg").addEventListener("click",function(){
+  var blob=new Blob([svgStr()],{type:"image/svg+xml"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="DuskDay_heatmap_2027_"+cur().name.replace(/\s+/g,"_")+".svg";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+});
+document.getElementById("dlPng").addEventListener("click",function(){
+  var colors=lvlColors(),SCALE=4;
+  var w=PADL+cols*STRIDE+10,h=PADT+7*STRIDE+10;
+  var cv=document.createElement("canvas");cv.width=w*SCALE;cv.height=h*SCALE;
+  var c=cv.getContext("2d");c.scale(SCALE,SCALE);
+  c.fillStyle=cssv("--panel");roundR(c,0,0,w,h,12);c.fill();
+  c.fillStyle=cssv("--muted");c.font="10px sans-serif";c.textAlign="left";
+  var lastM=-1;
+  days.forEach(function(dd,i){
+    var col=Math.floor((offset+i)/7),rowI=(offset+i)%7;
+    if(rowI===0&&dd.getMonth()!==lastM){lastM=dd.getMonth();c.fillText(MONTHS[lastM],PADL+col*STRIDE,16);}
+  });
+  [0,2,4,6].forEach(function(r){c.fillText(DOW[r],8,PADT+r*STRIDE+CELL);});
+  days.forEach(function(dd,i){
+    var col=Math.floor((offset+i)/7),rowI=(offset+i)%7;
+    c.fillStyle=colors[lv(key(dd))];
+    roundR(c,PADL+col*STRIDE,PADT+rowI*STRIDE,CELL,CELL,3);c.fill();
+  });
+  cv.toBlob(function(b){if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download="DuskDay_heatmap_2027_"+cur().name.replace(/\s+/g,"_")+".png";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);},"image/png");
+});
+function roundR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+
+renderChips();stats();draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quarterly Budget Splitter — Freelancer Income Allocation · Dusk &amp; Day Studio</title>
+<meta name="description" content="Split your freelance or salaried income across tax reserves, fixed costs, investment and free spending — with live SVG donut & bar charts, quarterly tax accumulation and a PNG summary card. Free, no sign-up.">
+<style>
+:root{
+  --bg:#FBF8F2; --panel:#FFFFFF; --ink:#1F1E1C; --sub:#8B857A; --line:#E6DFD3;
+  --accent:#5F7161; --terra:#C66B44; --gold:#C7A17A; --blue:#6E7FA3; --navbg:rgba(251,248,242,.92);
+}
+html[data-theme="dusk"]{
+  --bg:#15161A; --panel:#1E1F24; --ink:#EAE6DD; --sub:#8E8B84; --line:#33353C;
+  --accent:#9DB4A6; --terra:#D98555; --gold:#C7A17A; --blue:#8B9BC0; --navbg:rgba(21,22,26,.92);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,Arial,sans-serif;
+  background-image:radial-gradient(var(--line) .7px,transparent .7px);background-size:24px 24px;line-height:1.55}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navin{max-width:1020px;margin:0 auto;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:Georgia,serif;font-size:18px;text-decoration:none;color:var(--ink)}.brand b{font-weight:700}
+.theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;text-decoration:none}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px 60px}
+header{padding:44px 0 10px}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);font-weight:700}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4.4vw,42px);margin-top:10px}
+h1 b{color:var(--accent)}
+.sub{margin-top:10px;color:var(--sub);font-size:15.5px;max-width:620px}
+.disc{margin-top:14px;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--sub);max-width:640px}
+.disc b{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 14px 40px rgba(31,30,28,.06)}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;margin-top:28px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+label.fl{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);font-weight:700;margin:0 0 7px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);font-size:15px;font-family:inherit}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+/* sliders */
+.srow{margin:16px 0}
+.srow .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.srow .top b{font-weight:700}
+.srow .top .pct{font-family:ui-monospace,Menlo,monospace;color:var(--sub)}
+.srow input[type=range]{width:100%;accent-color:var(--terra);padding:0;border:none;background:transparent}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.suggest{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:11px 18px;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;border:none}
+.btn-t{background:var(--terra);color:#fff}
+.btn-g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-s{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+/* results */
+.amtcard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ac{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ac .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:700}
+.ac .v{font-family:ui-monospace,Menlo,monospace;font-size:21px;font-weight:700;margin-top:5px}
+.ac.t .v{color:var(--terra)}
+.charts{margin-top:8px}
+.legend{font-size:12.5px;color:var(--sub);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+.qbox{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--sub)}
+.qbox b{color:var(--ink)}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 22px;color:var(--sub);font-size:13px;text-align:center}
+footer a{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
+  <div style="display:flex;gap:9px">
+    <button class="theme" id="themeBtn">🌙 Dusk</button>
+    <a class="theme" href="../index.html#tools">← All free tools</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Free tool · no sign-up · nothing tracked</span>
+  <h1>The <b>Quarterly Budget Splitter</b></h1>
+  <p class="sub">Money that arrives without a plan disappears. Split every payment the moment it lands: tax reserve, fixed costs, future-you, and guilt-free spending.</p>
+  <p class="disc"><b>A note first:</b> this is a budgeting simulator, not financial or tax advice. Percentages are yours to choose — the tool just does the arithmetic and shows the picture. Local tax rules vary; confirm your rates with a professional.</p>
+</header>
+
+<div class="grid">
+  <div class="panel">
+    <label class="fl" for="amount">Amount received</label>
+    <div class="row">
+      <input id="amount" type="number" min="0" step="any" placeholder="e.g. 3200">
+      <select id="currency">
+        <option value="USD" data-s="$" data-d="2">USD $</option>
+        <option value="KRW" data-s="₩" data-d="0">KRW ₩</option>
+        <option value="EUR" data-s="€" data-d="2">EUR €</option>
+        <option value="JPY" data-s="¥" data-d="0">JPY ¥</option>
+      </select>
+    </div>
+    <div style="margin-top:12px">
+      <label class="fl" for="mode">This payment covers</label>
+      <select id="mode">
+        <option value="month">One month of living</option>
+        <option value="quarter">A full quarter at once</option>
+        <option value="project">A one-off project payment</option>
+      </select>
+    </div>
+
+    <div class="srow"><div class="top"><span><span class="dot" style="background:var(--terra)"></span><b>Tax reserve</b></span><span class="pct" id="p0">25%</span></div>
+      <input type="range" id="s0" min="0" max="60" value="25"></div>
+    <div class="srow"><div class="top"><span><span class="dot" style="background:var(--accent)"></span><b>Fixed costs</b> (rent, utilities, subscriptions)</span><span class="pct" id="p1">45%</span></div>
+      <input type="range" id="s1" min="0" max="80" value="45"></div>
+    <div class="srow"><div class="top"><span><span class="dot" style="background:var(--gold)"></span><b>Invest &amp; retire</b> (pension, index funds, savings)</span><span class="pct" id="p2">15%</span></div>
+      <input type="range" id="s2" min="0" max="60" value="15"></div>
+    <div class="srow"><div class="top"><span><span class="dot" style="background:var(--blue)"></span><b>Free spend</b> (guilt-free by design)</span><span class="pct" id="p3">15%</span></div>
+      <input type="range" id="s3" min="0" max="60" value="15"></div>
+
+    <div class="suggest">
+      <button class="btn btn-s" id="presetFreelance">Suggest: freelancer 25/45/15/15</button>
+      <button class="btn btn-s" id="presetAggressive">Suggest: saving-heavy 30/40/20/10</button>
+      <button class="btn btn-s" id="presetTight">Suggest: tight month 30/55/5/10</button>
+    </div>
+  </div>
+
+  <div class="panel charts">
+    <label class="fl">The split — live</label>
+    <svg id="donut" width="100%" height="230" viewBox="0 0 240 240" role="img" aria-label="Budget split donut chart"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="amtcard" id="cards"></div>
+    <div class="qbox" id="qbox"></div>
+    <div class="btnrow">
+      <button class="btn btn-t" id="pngBtn">⬇ Save summary card as PNG</button>
+    </div>
+  </div>
+</div>
+
+<footer>Runs entirely in your browser; settings save to this device's localStorage only. Part of the <b>Dusk &amp; Day Studio</b> 100-day build. <a href="../index.html#tools">← More free tools</a> · <a href="https://duskanddaystudio.gumroad.com">Gumroad shop</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var toast=function(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2000)};
+
+var COLORS=["#C66B44","#5F7161","#C7A17A","#6E7FA3"];
+var NAMES=["Tax reserve","Fixed costs","Invest & retire","Free spend"];
+var st={s:[25,45,15,15],theme:"day"};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem("dd-split-v1")||"{}"))}catch(e){}
+function save(){localStorage.setItem("dd-split-v1",JSON.stringify(st))}
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("themeBtn").textContent=t==="dusk"?"☀ Day":"🌙 Dusk"}
+setTheme(st.theme||"day");
+$("themeBtn").addEventListener("click",function(){st.theme=st.theme==="dusk"?"day":"dusk";setTheme(st.theme);save()});
+
+function fmt(n){
+  var c=$("currency").selectedOptions[0], s=c.dataset.s, d=+c.dataset.d;
+  return s+(+n||0).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+}
+function pct(){ var t=st.s.reduce(function(a,b){return a+b},0)||1; return st.s.map(function(v){return v/t*100}); }
+
+function render(){
+  var amt=+$("amount").value||0;
+  var p=pct();
+  var parts=p.map(function(pc,i){return amt*pc/100});
+  /* donut */
+  var svg=$("donut"); var cx=120,cy=120,r=86,sw=34;
+  var C=2*Math.PI*r, off=0, html="";
+  p.forEach(function(pc,i){
+    var len=C*pc/100;
+    html+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+COLORS[i]+'" stroke-width="'+sw+'" stroke-dasharray="'+(len-1.5)+' '+(C-len+1.5)+'" stroke-dashoffset="'+(-off)+'"/>';
+    off+=len;
+  });
+  html+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="700" fill="currentColor">'+fmt(amt)+'</text>';
+  html+='<text x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle" font-size="10" letter-spacing="2" fill="#8B857A">RECEIVED</text>';
+  svg.innerHTML=html;
+  /* legend */
+  $("legend").innerHTML=p.map(function(pc,i){
+    return '<span><span class="dot" style="background:'+COLORS[i]+'"></span>'+NAMES[i]+' · '+pc.toFixed(1)+'%</span>';
+  }).join("");
+  /* cards */
+  $("cards").innerHTML=parts.map(function(v,i){
+    return '<div class="ac'+(i===0?' t':'')+'"><div class="l">'+NAMES[i]+'</div><div class="v">'+fmt(v)+'</div></div>';
+  }).join("");
+  /* quarterly box */
+  var mode=$("mode").value, months=mode==="month"?3:(mode==="quarter"?1:1);
+  var perQ=parts[0]*(mode==="month"?3:1);
+  var q=$("qbox");
+  if(!amt){ q.innerHTML="<b>Type an amount to see the split and your quarterly tax build-up.</b>"; return; }
+  var line="";
+  if(mode==="month") line="If this month repeats, you'll have set aside <b>"+fmt(perQ)+"</b> for taxes by the end of the quarter (3 months × "+fmt(parts[0])+").";
+  else if(mode==="quarter") line="This payment already covers a full quarter — tax reserve set aside: <b>"+fmt(parts[0])+"</b>. Pay it and forget it.";
+  else line="One-off payment: set the tax share aside immediately (<b>"+fmt(parts[0])+"</b>). Repeat with each project payment to build the quarter's reserve.";
+  q.innerHTML=line+"<br><br>Percentages shown are normalized to 100% — adjust the sliders and everything re-balances live. (Not tax advice: local rules vary.)";
+}
+/* sliders */
+[0,1,2,3].forEach(function(i){
+  $("s"+i).value=st.s[i];
+  $("s"+i).addEventListener("input",function(){ st.s[i]=+$("s"+i).value; $("p"+i).textContent=$("s"+i).value+"%"; save(); render(); });
+  $("p"+i).textContent=st.s[i]+"%";
+});
+["amount","currency","mode"].forEach(function(id){ $(id).addEventListener("input",render); $(id).addEventListener("change",render); });
+/* presets */
+function setS(v){ st.s=v.slice(); [0,1,2,3].forEach(function(i){ $("s"+i).value=v[i]; $("p"+i).textContent=v[i]+"%"; }); save(); render(); }
+$("presetFreelance").addEventListener("click",function(){setS([25,45,15,15]);toast("Freelancer preset applied")});
+$("presetAggressive").addEventListener("click",function(){setS([30,40,20,10]);toast("Saving-heavy preset applied")});
+$("presetTight").addEventListener("click",function(){setS([30,55,5,10]);toast("Tight-month preset applied")});
+
+/* PNG summary card */
+$("pngBtn").addEventListener("click",function(){
+  var amt=+$("amount").value||0, p=pct(), parts=p.map(function(pc){return amt*pc/100});
+  var W=900,H=520,c=document.createElement("canvas");c.width=W*2;c.height=H*2;var x=c.getContext("2d");x.scale(2,2);
+  x.fillStyle="#FBF8F2";x.fillRect(0,0,W,H);
+  x.fillStyle="#5F7161";x.font="700 12px Arial";x.fillText("DUSK & DAY STUDIO · QUARTERLY BUDGET SPLIT",50,54);
+  x.fillStyle="#1F1E1C";x.font="42px Georgia";x.fillText("Income split — live summary",50,100);
+  x.fillStyle="#8B857A";x.font="15px Arial";
+  x.fillText(new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+"  ·  "+fmt(amt)+"  ·  "+$("mode").selectedOptions[0].textContent,50,128);
+  /* donut — angles in radians, one sweep per slice */
+  var cx=170,cy=300,r=95,offPct=0;
+  p.forEach(function(pc,i){
+    var a0=-Math.PI/2+2*Math.PI*offPct/100,
+        a1=-Math.PI/2+2*Math.PI*(offPct+pc)/100;
+    x.beginPath();x.strokeStyle=COLORS[i];x.lineWidth=34;x.arc(cx,cy,r,a0,a1);x.stroke();
+    offPct+=pc;
+  });
+  x.fillStyle="#1F1E1C";x.font="700 20px Menlo, monospace";x.textAlign="center";x.fillText(fmt(amt),cx,cy+6);x.textAlign="left";
+  /* legend rows */
+  var ly=200;
+  NAMES.forEach(function(nm,i){
+    x.fillStyle=COLORS[i];x.fillRect(340,ly-12,16,16);
+    x.fillStyle="#1F1E1C";x.font="700 16px Arial";x.fillText(nm,368,ly+1);
+    x.fillStyle="#8B857A";x.font="15px Arial";
+    x.fillText(p[i].toFixed(1)+"%   ·   "+fmt(parts[i]),368,ly+22);
+    ly+=58;
+  });
+  x.fillStyle="#8B857A";x.font="12px Arial";
+  x.fillText("A budgeting simulator, not financial or tax advice. · dusk & day studio — free tools, no sign-up",50,H-30);
+  var a=document.createElement("a");a.download="budget-split-"+new Date().toISOString().slice(0,10)+".png";a.href=c.toDataURL("image/png");a.click();
+  toast("PNG downloaded");
+});
+
+render();
+</script>
+</body>
+</html>
