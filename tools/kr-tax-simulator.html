@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>2027 5월 정산 계산기 — 종합소득세·원천징수 | Dusk &amp; Day Studio</title>
+<meta name="description" content="연 수입과 경비를 넣으면 2027년 5월 종합소득세 정산(환급·추가납부)을 바로 계산합니다. 8단계 누진세율과 지방소득세 10%, 노란우산·연금저축 공제를 반영하고 설치·로그인 없이 브라우저에서만 계산합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://joykarma7739-commits.github.io/tools/kr-tax-simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dusk &amp; Day Studio">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 5월 정산 계산기 — 종합소득세·원천징수">
+<meta property="og:description" content="연 수입과 경비를 넣으면 2027년 5월 종합소득세 정산(환급·추가납부)을 바로 계산합니다. 8단계 누진세율과 지방소득세 10%, 노란우산·연금저축 공제를 반영하고 설치·로그인 없이 브라우저에서만 계산합니다.">
+<meta property="og:url" content="https://joykarma7739-commits.github.io/tools/kr-tax-simulator.html">
+<meta property="og:image" content="https://joykarma7739-commits.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dusk &amp; Day Studio — 2027 프리랜서 세금 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 5월 정산 계산기 — 종합소득세·원천징수">
+<meta name="twitter:description" content="연 수입과 경비를 넣으면 2027년 5월 종합소득세 정산(환급·추가납부)을 바로 계산합니다. 8단계 누진세율과 지방소득세 10%, 노란우산·연금저축 공제를 반영하고 설치·로그인 없이 브라우저에서만 계산합니다.">
+<meta name="twitter:image" content="https://joykarma7739-commits.github.io/assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2332302C'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23F7F2EA' text-anchor='middle'%3ED%26D%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --paper:#FBF7EE; --card:#FFFDF9; --ink:#2A2824; --muted:#7A7368;
+    --line:#E4DCCC; --accent:#CC5D2A; --sage:#5C7065; --gold:#A98A46;
+    --ok:#3E6B4F; --bad:#B4442C;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    line-height:1.55; -webkit-text-size-adjust:100%;
+    padding:20px 16px 40px;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  header{margin-bottom:18px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:26px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.02em}
+  .lede{font-size:15px;color:var(--muted);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 1px 0 rgba(42,40,36,.03)}
+  .card h2{font-size:15px;margin:0 0 14px;letter-spacing:.02em;color:var(--ink)}
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:0}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  .hint{font-size:12.5px;color:var(--muted);font-weight:400;margin-top:4px;display:block;line-height:1.45}
+  .inputrow{display:flex;gap:8px;align-items:center}
+  input[type=number]{
+    flex:1;width:100%;min-width:0;font-size:16px;padding:12px 14px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;
+  }
+  input[type=number]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .unit{font-size:13px;color:var(--muted);white-space:nowrap}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg label{
+    display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500;margin:0;
+    border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fff;cursor:pointer;flex:1 1 auto;justify-content:center
+  }
+  .seg label:has(input:checked){border-color:var(--accent);background:#FDF1EA;font-weight:700}
+  .seg input{accent-color:var(--accent);margin:0;width:16px;height:16px}
+  .seg label span{white-space:nowrap}
+  .checkbox{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:500;line-height:1.4;cursor:pointer}
+  .checkbox input{width:17px;height:17px;accent-color:var(--accent);margin:2px 0 0;flex:0 0 auto}
+  button#calc{
+    width:100%;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.01em;
+    padding:15px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);cursor:pointer;margin-top:6px
+  }
+  button#calc:hover{background:#3a3730}
+  button#calc:active{transform:translateY(1px)}
+  .result{margin-top:18px;display:none}
+  .result.on{display:block}
+  .bigbox{background:#F1EAE0;border-radius:16px;padding:20px 18px;text-align:center;border:1px solid var(--line)}
+  .biglabel{font-size:13px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+  .big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15;word-break:keep-all}
+  .big.ok{color:var(--ok)} .big.bad{color:var(--bad)}
+  .bigsub{font-size:13.5px;color:var(--muted);margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+  th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:400;padding-right:10px}
+  tr.sum td{font-weight:800;color:var(--ink);border-bottom:2px solid var(--ink);padding-top:12px}
+  tr.hi td{background:#FDF6EE}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bars{margin-top:18px}
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+  .bar .track{flex:1;height:10px;background:#EAE2D4;border-radius:99px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:99px;transition:width .45s ease}
+  .bar .val{min-width:96px;text-align:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+  details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink)}
+  details .note{margin-top:10px}
+  .cta{background:#F1EAE0;border-radius:16px;padding:16px 18px;margin-top:18px;border:1px solid var(--line)}
+  .cta p{margin:0 0 10px;font-size:14px;line-height:1.5}
+  .cta a{display:block;color:var(--accent);font-weight:700;text-decoration:none;font-size:14px;padding:7px 0;border-bottom:1px solid rgba(204,93,42,.18)}
+  .cta a:last-child{border-bottom:0}
+  footer{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.65;text-align:center}
+  footer strong{color:var(--ink)}
+  @media (max-width:420px){
+    h1{font-size:22px}
+    .big{font-size:28px}
+    .card{padding:15px}
+    .seg label{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){.fill{transition:none}}</style>
+<style>
+  /* ---------- 사이트 공통 내비 · 푸터 (tools/*.html 톤) ---------- */
+  body{padding:0}
+  .wrap{padding:0 16px 26px}
+  .sitenav{position:sticky;top:0;z-index:50;background:rgba(251,247,238,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .sitenav .in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;
+    justify-content:space-between;gap:10px}
+  .sitenav .brand{font-family:Georgia,serif;font-size:16px;text-decoration:none;color:var(--ink)}
+  .sitenav .brand b{font-weight:700}
+  .sitenav .links{display:flex;gap:14px;font-size:12.5px}
+  .sitenav .links a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .sitenav .links a:hover{color:var(--ink)}
+  @media (max-width:620px){.sitenav .links a:nth-child(n+3){display:none}}
+  .wrap>header{padding-top:24px}
+  .pagefoot{margin-top:26px;border-top:1px solid var(--line);background:#F6F0E5}
+  .pagefoot .in{max-width:720px;margin:0 auto;padding:20px 16px 34px;font-size:12px;
+    color:var(--muted);line-height:1.7}
+  .pagefoot p{margin:0 0 6px}
+  .pagefoot b{color:var(--ink)}
+  .pagefoot a{color:var(--ink)}
+  @media print{.sitenav,.pagefoot{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="sitenav"><div class="in">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day</a>
+  <div class="links">
+    <a href="../kr-tax-2027.html">2027 세금 일정</a>
+    <a href="../kr-tax-blog/">세금 가이드 10편</a>
+    <a href="../tools/tax-estimator.html">세금 추정기</a>
+    <a href="../index.html#tools">무료 도구</a>
+  </div>
+</div></nav>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">KR Tax 2027</div>
+    <h1>5월에 얼마 낼지, 미리 계산하세요</h1>
+    <p class="lede">연 수입과 경비만 넣으면 예상 기납부세액과 5월 결정세액을 나란히 보여줍니다. 설치 없이 브라우저에서 바로 계산됩니다.</p>
+  </header>
+
+  <div class="card" id="app">
+    <h2>내 숫자 넣기</h2>
+
+    <div class="field">
+      <label for="gross">연 예상 수입 (세전)</label>
+      <div class="inputrow">
+        <input id="gross" type="number" inputmode="numeric" min="0" step="100000" value="45000000" aria-describedby="gross-hint">
+        <span class="unit">원</span>
+      </div>
+      <span class="hint" id="gross-hint">용역비·강의료처럼 세금계산서나 원천징수영수증에 잡히는 금액</span>
+    </div>
+
+    <div class="field">
+      <label>경비 입력 방식</label>
+      <div class="seg" role="radiogroup" aria-label="경비 입력 방식">
+        <label><input type="radio" name="expmode" value="rate" checked><span>경비율로</span></label>
+        <label><input type="radio" name="expmode" value="amount"><span>실제 경비로</span></label>
+      </div>
+    </div>
+
+    <div class="field" id="rateField">
+      <label for="rate">경비율</label>
+      <div class="inputrow">
+        <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="1" value="20">
+        <span class="unit">%</span>
+      </div>
+      <span class="hint">장부를 쓰지 않으면 업종별 단순경비율을, 장부를 쓰면 실제 경비를 넣으세요</span>
+    </div>
+
+    <div class="field" id="amountField" hidden>
+      <label for="exp">연 실제 경비</label>
+      <div class="inputrow">
+        <input id="exp" type="number" inputmode="numeric" min="0" step="100000" value="9000000">
+        <span class="unit">원</span>
+      </div>
+      <span class="hint">세금계산서·카드·현금영수증으로 증빙된 사업 지출</span>
+    </div>
+
+    <div class="field">
+      <label>원천징수율</label>
+      <div class="seg" role="radiogroup" aria-label="원천징수율">
+        <label><input type="radio" name="wh" value="0.022" checked><span>2.2% (2027년)</span></label>
+        <label><input type="radio" name="wh" value="0.033"><span>3.3% (2026년)</span></label>
+      </div>
+      <label class="checkbox" style="margin-top:10px">
+        <input type="checkbox" id="nowh">
+        <span>원천징수가 없습니다 (세금계산서를 발급하는 사업자)</span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label for="whBase">원천징수 대상 수입 <span class="hint" style="display:inline;font-weight:400">(선택)</span></label>
+      <div class="inputrow">
+        <input id="whBase" type="number" inputmode="numeric" min="0" step="100000" placeholder="비우면 전체 수입">
+        <span class="unit">원</span>
+      </div>
+      <span class="hint">광고·플랫폼 수익처럼 원천징수되지 않는 수입이 섞여 있으면, 실제로 3.3%가 떼이는 금액만 넣으세요</span>
+    </div>
+
+    <div class="field">
+      <label for="yellow">노란우산공제 납입액</label>
+      <div class="inputrow">
+        <input id="yellow" type="number" inputmode="numeric" min="0" step="100000" value="3000000">
+        <span class="unit">원</span>
+      </div>
+      <span class="hint">소득공제 한도는 사업소득금액에 따라 600만 / 500만 / 400만 / 200만 원</span>
+    </div>
+
+    <div class="field">
+      <label for="pension">연금저축·IRP 납입액</label>
+      <div class="inputrow">
+        <input id="pension" type="number" inputmode="numeric" min="0" step="100000" value="0">
+        <span class="unit">원</span>
+      </div>
+      <span class="hint">세액공제 15% 또는 12%, 합산 900만 원까지</span>
+    </div>
+
+    <div class="field">
+      <label for="other">기타 소득공제 (기본공제 등)</label>
+      <div class="inputrow">
+        <input id="other" type="number" inputmode="numeric" min="0" step="100000" value="1500000">
+        <span class="unit">원</span>
+      </div>
+      <span class="hint">본인 기본공제 150만 원이 기본값입니다. 부양가족이 있으면 더하세요</span>
+    </div>
+
+    <button id="calc" type="button">계산하기</button>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="bigbox">
+        <div class="biglabel" id="bigLabel">5월 예상 정산</div>
+        <div class="big" id="big">—</div>
+        <div class="bigsub" id="bigSub"></div>
+      </div>
+
+      <div class="bars" id="bars">
+        <div class="bar"><div class="track"><div class="fill" id="fPaid" style="width:0;background:#7F8F84"></div></div><div class="val" id="vPaid">—</div></div>
+        <div class="bar"><div class="track"><div class="fill" id="fDet" style="width:0;background:#CC5D2A"></div></div><div class="val" id="vDet">—</div></div>
+      </div>
+
+      <table>
+        <tbody>
+          <tr><td>사업소득금액</td><td class="num" id="tInc">—</td></tr>
+          <tr><td>노란우산 소득공제 <span id="yCap"></span></td><td class="num" id="tYellow">—</td></tr>
+          <tr><td>기타 소득공제</td><td class="num" id="tOther">—</td></tr>
+          <tr class="hi"><td>과세표준 <span id="tBand"></span></td><td class="num" id="tBase">—</td></tr>
+          <tr><td>산출세액 (종합소득세)</td><td class="num" id="tTax">—</td></tr>
+          <tr><td>세액공제 (연금저축·IRP)</td><td class="num" id="tPension">—</td></tr>
+          <tr><td>결정세액 (국세)</td><td class="num" id="tDet">—</td></tr>
+          <tr><td>지방소득세 (10%)</td><td class="num" id="tLocal">—</td></tr>
+          <tr class="sum"><td>결정세액 합계</td><td class="num" id="tTotal">—</td></tr>
+          <tr><td>기납부세액 (원천징수)</td><td class="num" id="tPaid">—</td></tr>
+        </tbody>
+      </table>
+
+      <p class="note" id="effNote"></p>
+
+      <details>
+        <summary>계산 근거 보기</summary>
+        <div class="note">
+          종합소득세는 8단계 초과누진세율(6%·15%·24%·35%·38%·40%·42%·45%)과 누진공제로 계산하고, 지방소득세는 산출세액의 10%를 더합니다. 노란우산공제는 사업소득금액 4천만 원 이하 600만 / 4천~6천만 500만 / 6천만~1억 400만 / 1억 초과 200만 원까지 소득공제되며, 2025년 1월 1일 이후 납입분 기준입니다. 연금저축·IRP는 종합소득금액 4,500만 원 이하 15%, 초과 12% 세액공제에 합산 900만 원 한도가 적용됩니다. 원천징수 2.2%는 소득세 2%와 지방소득세 0.2%를 합한 값으로, 2027년 1월 1일 이후 지급분에 적용되는 개정안 기준입니다.
+        </div>
+      </details>
+    </div>
+
+    <p class="note">
+      이 계산기는 가정에 기반한 추정 도구이며 <strong>세무 자문이 아닙니다</strong>. 실제 결정세액은 부양가족·연금보험료·의료비·기부금 등 개별 공제와 감면, 성실신고 여부에 따라 달라집니다. 신고 전에는 홈택스 모의계산이나 세무 전문가 확인을 거치세요.
+    </p>
+  </div>
+
+  <div class="cta">
+    <p><strong>5월 31일을 잊지 않으려면</strong> — 2027년 신고 기한 20건이 D-7·D-1 알림과 준비물 목록까지 붙어 있는 캘린더 파일을 무료로 받으세요.</p>
+    <a href="../downloads/kr-freelancer-tax-2027.ics">세금 캘린더(.ics) 내려받기 →</a>
+    <a href="../downloads/kr-tax-free-checklist-2027.pdf">신고 전 점검 체크리스트(A4 2장) →</a>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ── 계산 엔진 ─────────────────────────────────────────────── */
+var BRACKETS = [
+  [14000000, 0.06, 0],
+  [50000000, 0.15, 1260000],
+  [88000000, 0.24, 5760000],
+  [150000000, 0.35, 15440000],
+  [300000000, 0.38, 19940000],
+  [500000000, 0.40, 25940000],
+  [1000000000, 0.42, 35940000],
+  [Infinity, 0.45, 65940000]
+];
+
+function bracketOf(base){
+  for (var i = 0; i < BRACKETS.length; i++){
+    if (base <= BRACKETS[i][0]) return BRACKETS[i];
+  }
+  return BRACKETS[BRACKETS.length - 1];
+}
+function bracketTax(base){
+  if (!(base > 0)) return 0;
+  var b = bracketOf(base);
+  return Math.max(0, base * b[1] - b[2]);
+}
+function yellowLimit(income){
+  if (income <= 40000000) return 6000000;
+  if (income <= 60000000) return 5000000;
+  if (income <= 100000000) return 4000000;
+  return 2000000;
+}
+function compute(inp){
+  var gross = Math.max(0, +inp.gross || 0);
+  var expMode = inp.expMode === "amount" ? "amount" : "rate";
+  var exp = expMode === "amount"
+    ? Math.max(0, +inp.exp || 0)
+    : gross * Math.min(100, Math.max(0, +inp.rate || 0)) / 100;
+  exp = Math.min(exp, gross);
+
+  var income = Math.max(0, gross - exp);
+  var yCap = yellowLimit(income);
+  var yInput = Math.min(Math.max(0, +inp.yellow || 0), yCap);
+  var other = Math.max(0, +inp.other || 0);
+  var base = Math.max(0, income - yInput - other);
+
+  var tax = bracketTax(base);
+  var penRate = income <= 45000000 ? 0.15 : 0.12;
+  var penPaid = Math.min(Math.max(0, +inp.pension || 0), 9000000);
+  var penCredit = penPaid * penRate;
+  var det = Math.max(0, tax - penCredit);
+  var local = det * 0.1;
+  var total = det + local;
+
+  var whRate = inp.noWh ? 0 : (+inp.wh || 0);
+  var whBaseVal = Math.max(0, +inp.whBase || 0);
+  var whBase = whBaseVal > 0 ? Math.min(whBaseVal, gross) : gross;
+  var paid = whBase * whRate;
+  var diff = paid - total;
+
+  return {
+    gross: gross, exp: exp, income: income,
+    yCap: yCap, yellow: yInput, other: other, base: base,
+    band: bracketOf(base), tax: tax,
+    penRate: penRate, penPaid: penPaid, penCredit: penCredit,
+    det: det, local: local, total: total,
+    paid: paid, whBase: whBase, diff: diff, rate: whRate,
+    effective: gross > 0 ? total / gross : 0
+  };
+}
+
+/* ── 화면 ─────────────────────────────────────────────────── */
+if (typeof document !== "undefined" && document.getElementById("calc")) {
+  (function(){
+    var $ = function(id){ return document.getElementById(id); };
+    var won = function(n){ return "₩" + Math.round(n).toLocaleString("ko-KR"); };
+    var pct = function(v){ return (v * 100).toFixed(1).replace(/\.0$/, "") + "%"; };
+
+    function expMode(){
+      var r = document.querySelector('input[name="expmode"]:checked');
+      return r ? r.value : "rate";
+    }
+    function whValue(){
+      var r = document.querySelector('input[name="wh"]:checked');
+      return r ? parseFloat(r.value) : 0.022;
+    }
+    function syncExp(){
+      var m = expMode();
+      $("rateField").hidden = m !== "rate";
+      $("amountField").hidden = m !== "amount";
+    }
+    function readInputs(){
+      return {
+        gross: $("gross").value,
+        expMode: expMode(),
+        rate: $("rate").value,
+        exp: $("exp").value,
+        wh: whValue(),
+        whBase: $("whBase").value,
+        noWh: $("nowh").checked,
+        yellow: $("yellow").value,
+        pension: $("pension").value,
+        other: $("other").value
+      };
+    }
+
+    function render(){
+      var inp = readInputs();
+      if (!(+inp.gross > 0)) {
+        $("result").classList.remove("on");
+        return;
+      }
+      var r = compute(inp);
+      $("result").classList.add("on");
+
+      var refund = r.diff >= 0;
+      $("bigLabel").textContent = refund ? "5월에 돌려받을 것으로 예상" : "5월에 더 낼 것으로 예상";
+      $("big").textContent = won(Math.abs(r.diff));
+      $("big").className = "big " + (refund ? "ok" : "bad");
+      $("bigSub").textContent = refund
+        ? "기납부가 결정세액보다 " + won(r.diff) + " 많습니다"
+        : "기납부가 결정세액보다 " + won(-r.diff) + " 적습니다 · 5월 31일까지 준비";
+
+      var maxv = Math.max(r.paid, r.total, 1);
+      $("fPaid").style.width = (r.paid / maxv * 100).toFixed(1) + "%";
+      $("fDet").style.width = (r.total / maxv * 100).toFixed(1) + "%";
+      $("vPaid").textContent = "기납부 " + won(r.paid);
+      $("vDet").textContent = "결정 " + won(r.total);
+
+      $("tInc").textContent = won(r.income);
+      $("tYellow").textContent = "−" + won(r.yellow).replace("₩", "₩");
+      $("yCap").textContent = "(한도 " + Math.round(r.yCap / 10000).toLocaleString("ko-KR") + "만)";
+      $("tOther").textContent = "−" + won(r.other);
+      $("tBase").textContent = won(r.base);
+      $("tBand").textContent = "(" + Math.round(r.band[1] * 100) + "% 구간)";
+      $("tTax").textContent = won(r.tax);
+      $("tPension").textContent = r.penPaid > 0
+        ? "−" + won(r.penCredit) + " (납입 " + won(r.penPaid) + " × " + Math.round(r.penRate * 100) + "%)"
+        : "—";
+      $("tDet").textContent = won(r.det);
+      $("tLocal").textContent = won(r.local);
+      $("tTotal").textContent = won(r.total);
+      $("tPaid").textContent = won(r.paid) + (r.rate > 0 ? " (" + pct(r.rate) + ")" : " (원천징수 없음)");
+      $("effNote").textContent = "실효세율(수입 대비 결정세액)은 " + pct(r.effective) + "입니다. 결정세액에는 지방소득세가 포함되어 있습니다.";
+    }
+
+    $("calc").addEventListener("click", render);
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="expmode"]'), function(el){
+      el.addEventListener("change", function(){ syncExp(); render(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="wh"]'), function(el){
+      el.addEventListener("change", render);
+    });
+    ["gross", "rate", "exp", "yellow", "pension", "other", "whBase"].forEach(function(id){
+      $(id).addEventListener("input", render);
+    });
+    $("nowh").addEventListener("change", render);
+
+    syncExp();
+    render();
+  })();
+}
+</script>
+<footer class="pagefoot"><div class="in">
+  <p><b>Dusk &amp; Day</b> — 1인 디지털 스튜디오. 이 계산기는 일반 정보이며 세무·재무 자문이 아닙니다.</p>
+  <p>KR Tax 2027 · 2027년 귀속 기준 · 원천징수 2.2%는 개정안 통과 기준(공포 전) · 개인정보를 수집하지 않으며 계산은 이 브라우저 안에서만 이루어집니다.</p>
+  <p>© 2027 Dusk &amp; Day Studio · <a href="../index.html">홈</a> · <a href="../kr-tax-2027.html">2027 세금 캘린더</a> · <a href="../kr-tax-blog/">세금 가이드 10편</a> · <a href="../tools/tax-estimator.html">세금 추정기</a></p>
+</div></footer>
+</body>
+</html>

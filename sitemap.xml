@@ -145,6 +145,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://joykarma7739-commits.github.io/kr-tax-blog/06-withholding-22percent-2027.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://joykarma7739-commits.github.io/kr-tax-blog/07-vat-preliminary-notice-2027.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://joykarma7739-commits.github.io/kr-tax-blog/08-monthly-withholding-10th-2027.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://joykarma7739-commits.github.io/kr-tax-blog/09-income-tax-interim-payment-2027.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://joykarma7739-commits.github.io/kr-tax-blog/10-freelancer-expense-rules-2027.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://joykarma7739-commits.github.io/tools/calendar-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -170,6 +200,12 @@
   </url>
   <url>
     <loc>https://joykarma7739-commits.github.io/tools/invoice-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://joykarma7739-commits.github.io/tools/kr-tax-simulator.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
