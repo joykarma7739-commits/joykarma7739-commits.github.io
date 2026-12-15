@@ -64,6 +64,10 @@
   .seg label:has(input:checked){border-color:var(--accent);background:#FDF1EA;font-weight:700}
   .seg input{accent-color:var(--accent);margin:0;width:16px;height:16px}
   .seg label span{white-space:nowrap}
+  .seg.seg-col{flex-direction:column;gap:6px}
+  .seg.seg-col label{justify-content:flex-start;text-align:left;align-items:flex-start;line-height:1.4}
+  .seg.seg-col label input{margin-top:2px}
+  .seg.seg-col label span{white-space:normal;text-align:left}
   .checkbox{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:500;line-height:1.4;cursor:pointer}
   .checkbox input{width:17px;height:17px;accent-color:var(--accent);margin:2px 0 0;flex:0 0 auto}
   button#calc{
@@ -243,10 +247,12 @@
     </div>
 
     <div class="field">
-      <label class="checkbox">
-        <input type="checkbox" id="hasWork">
-        <span>근로소득이 있나요? (겸업·특별세액공제 시 체크)</span>
-      </label>
+      <label>표준세액공제 구분</label>
+      <div class="seg seg-col" role="radiogroup" aria-label="표준세액공제 구분">
+        <label><input type="radio" name="stdmode" value="freelance" checked><span>근로소득 없음 · 특별공제 없음</span></label>
+        <label><input type="radio" name="stdmode" value="wage"><span>근로소득 있음 · 특별공제(소득·세액·월세) 없음</span></label>
+        <label><input type="radio" name="stdmode" value="special"><span>특별공제 받음 (성실사업자·중복 불가 등)</span></label>
+      </div>
       <span class="hint" id="stdHint">표준세액공제 7만 원(지방세 포함 7만 7,000원)을 자동으로 뺍니다 — 근로소득이 없고 특별세액공제를 받지 않는 경우의 기본값입니다</span>
     </div>
 
@@ -289,7 +295,7 @@
       <details>
         <summary>계산 근거 보기</summary>
         <div class="note">
-          종합소득세는 8단계 초과누진세율(6%·15%·24%·35%·38%·40%·42%·45%)과 누진공제로 계산하고, 지방소득세는 산출세액의 10%를 더합니다. 노란우산공제는 사업소득금액 4천만 원 이하 600만 / 4천~6천만 500만 / 6천만~1억 400만 / 1억 초과 200만 원까지 소득공제되며, 2025년 1월 1일 이후 납입분 기준입니다. 연금저축은 단독으로 600만 원, IRP와 합산하면 900만 원까지 세액공제되며, 종합소득금액 4,500만 원 이하 15%, 초과 12%가 적용됩니다. 표준세액공제는 근로소득이 없는 종합소득자 연 7만 원(개인지방소득세 7천 원은 지방세특례제한법 §97조의4⑨), 근로소득이 있는 거주자 연 13만 원(소득세법 §59조의4⑨)이며 특별세액공제를 신청하면 적용되지 않습니다. 원천징수 2.2%는 소득세 2%와 지방소득세 0.2%를 합한 값으로, 2027년 1월 1일 이후 지급분에 적용되는 개정안 기준입니다.
+          종합소득세는 8단계 초과누진세율(6%·15%·24%·35%·38%·40%·42%·45%)과 누진공제로 계산하고, 지방소득세는 산출세액의 10%를 더합니다. 노란우산공제는 사업소득금액 4천만 원 이하 600만 / 4천~6천만 500만 / 6천만~1억 400만 / 1억 초과 200만 원까지 소득공제되며, 2025년 1월 1일 이후 납입분 기준입니다. 연금저축은 단독으로 600만 원, IRP와 합산하면 900만 원까지 세액공제되며, 종합소득금액 4,500만 원 이하 15%, 초과 12%가 적용됩니다. 표준세액공제는 근로소득이 없는 종합소득자 연 7만 원(개인지방소득세 7천 원은 지방세특례제한법 §97조의4⑨), 근로소득이 있는 거주자 연 13만 원(소득세법 §59조의4⑨)이며, 특별세액공제를 신청하면 적용되지 않습니다(위 선택에서 '특별공제 받음'은 0원). 원천징수 2.2%는 소득세 2%와 지방소득세 0.2%를 합한 값으로, 2027년 1월 1일 이후 지급분에 적용되는 개정안 기준입니다.
         </div>
       </details>
     </div>
@@ -357,8 +363,9 @@ function compute(inp){
   var penInput = Math.max(0, +inp.pension || 0);
   var penPaid = Math.min(penInput, 9000000);
   var penCredit = penPaid * penRate;
-  /* 표준세액공제: 근로소득 없는 프리랜서는 7만 원 기본 차감. 겸업·특별세액공제 시 토글로 0원. */
-  var stdCredit = inp.hasWork ? 0 : 70000;
+  /* 표준세액공제 3갈래: 프리랜서 7만 원 / 근로소득자 13만 원 / 특별공제 받음 0원 */
+  var stdMode = inp.stdMode === "wage" ? "wage" : (inp.stdMode === "special" ? "special" : "freelance");
+  var stdCredit = stdMode === "wage" ? 130000 : (stdMode === "special" ? 0 : 70000);
   var det = Math.max(0, tax - penCredit - stdCredit);
   var local = det * 0.1;
   var total = det + local;
@@ -375,7 +382,7 @@ function compute(inp){
     band: bracketOf(base), tax: tax,
     penRate: penRate, penPaid: penPaid, penCredit: penCredit,
     penInput: penInput, penOver600: penInput > 6000000, penCapped: penInput > 9000000,
-    stdCredit: stdCredit,
+    stdCredit: stdCredit, stdMode: stdMode,
     det: det, local: local, total: total,
     paid: paid, whBase: whBase, diff: diff, rate: whRate,
     effective: gross > 0 ? total / gross : 0
@@ -389,10 +396,16 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
     var won = function(n){ return "₩" + Math.round(n).toLocaleString("ko-KR"); };
     var pct = function(v){ return (v * 100).toFixed(1).replace(/\.0$/, "") + "%"; };
 
-    var FREELANCE_HINT = "표준세액공제 7만 원(지방세 포함 7만 7,000원)을 자동으로 뺍니다 — 근로소득이 없고 특별세액공제를 받지 않는 경우의 기본값입니다";
-    var WORK_HINT = "근로소득 겸업자는 표준세액공제(연 13만 원) 또는 특별세액공제가 별도 적용됩니다.";
-    var STD_NOTE = "근로소득 없는 프리랜서 표준세액공제 77,000원(지방세 포함, 지특법 §97조의4⑨) 반영 · 국세/지방세 10원 미만 절사 미적용으로 실제 신고와 원 단위 차이가 날 수 있음";
-    var WORK_NOTE = "근로소득이 있는 것으로 보아 표준세액공제를 빼지 않았습니다 · 근로소득자는 표준세액공제(연 13만 원) 또는 특별세액공제가 별도 적용되며, 국세/지방세 10원 미만 절사 미적용으로 실제 신고와 원 단위 차이가 날 수 있음";
+    var STD_HINT = {
+      freelance: "표준세액공제 7만 원(지방세 포함 7만 7,000원)을 자동으로 뺍니다 — 근로소득이 없고 특별세액공제를 받지 않는 경우의 기본값입니다",
+      wage: "근로소득자 표준세액공제 13만 원(지방세 포함 14만 3,000원)을 뺍니다 — 근로소득이 있고 특별세액공제는 받지 않는 경우입니다",
+      special: "특별세액공제를 받으면 표준세액공제는 적용되지 않습니다 — 특별공제 금액이 미반영되어 실제 결정세액보다 높게 표시될 수 있습니다"
+    };
+    var STD_NOTE = {
+      freelance: "근로소득 없는 프리랜서 표준세액공제 77,000원(지방세 포함, 지특법 §97조의4⑨) 반영 · 국세/지방세 10원 미만 절사 미적용으로 실제 신고와 원 단위 차이가 날 수 있음",
+      wage: "근로소득자 표준세액공제 130,000원(지방소득세 13,000원 포함 143,000원, 소득세법 §59조의4⑨) 반영 · 국세/지방세 10원 미만 절사 미적용으로 실제 신고와 원 단위 차이가 날 수 있음",
+      special: "특별공제 금액이 미반영되어 실제 결정세액보다 높게 표시될 수 있습니다 · 표준세액공제는 0원으로 계산했으며, 실제 신고에서는 특별세액공제(의료비·교육비·기부금·월세 등)만큼 결정세액이 줄어듭니다"
+    };
 
     function expMode(){
       var r = document.querySelector('input[name="expmode"]:checked');
@@ -401,6 +414,10 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
     function whValue(){
       var r = document.querySelector('input[name="wh"]:checked');
       return r ? parseFloat(r.value) : 0.022;
+    }
+    function stdValue(){
+      var r = document.querySelector('input[name="stdmode"]:checked');
+      return r ? r.value : "freelance";
     }
     function syncExp(){
       var m = expMode();
@@ -419,7 +436,7 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
         yellow: $("yellow").value,
         pension: $("pension").value,
         other: $("other").value,
-        hasWork: $("hasWork").checked
+        stdMode: stdValue()
       };
     }
 
@@ -446,7 +463,7 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
     function render(){
       var inp = readInputs();
       renderPensionWarn();
-      $("stdHint").textContent = inp.hasWork ? WORK_HINT : FREELANCE_HINT;
+      $("stdHint").textContent = STD_HINT[inp.stdMode] || STD_HINT.freelance;
       if (!(+inp.gross > 0)) {
         $("result").classList.remove("on");
         return;
@@ -480,7 +497,7 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
         : "—";
       $("tDet").textContent = won(r.det);
       $("tStd").textContent = r.stdCredit > 0 ? "−" + won(r.stdCredit) : "—";
-      $("stdNote").textContent = r.stdCredit > 0 ? STD_NOTE : WORK_NOTE;
+      $("stdNote").textContent = STD_NOTE[r.stdMode] || STD_NOTE.freelance;
       $("tLocal").textContent = won(r.local);
       $("tTotal").textContent = won(r.total);
       $("tPaid").textContent = won(r.paid) + (r.rate > 0 ? " (" + pct(r.rate) + ")" : " (원천징수 없음)");
@@ -498,7 +515,9 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
       $(id).addEventListener("input", render);
     });
     $("nowh").addEventListener("change", render);
-    $("hasWork").addEventListener("change", render);
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="stdmode"]'), function(el){
+      el.addEventListener("change", render);
+    });
 
     syncExp();
     render();
