@@ -84,6 +84,7 @@
   th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:400;padding-right:10px}
   tr.sum td{font-weight:800;color:var(--ink);border-bottom:2px solid var(--ink);padding-top:12px}
   tr.hi td{background:#FDF6EE}
+  tr.sumnote-row td{text-align:left;font-size:11.5px;font-weight:400;color:var(--muted);padding:7px 0 10px;border-bottom:1px solid var(--line);line-height:1.45;letter-spacing:0;white-space:normal}
   td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .bars{margin-top:18px}
   .bar{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
@@ -105,6 +106,8 @@
     .big{font-size:28px}
     .card{padding:15px}
     .seg label{flex:1 1 100%}
+    td.num{white-space:normal}
+    th:first-child,td:first-child{word-break:keep-all;overflow-wrap:break-word}
   }
   @media (prefers-reduced-motion:reduce){.fill{transition:none}}</style>
 <style>
@@ -222,7 +225,7 @@
         <input id="pension" type="number" inputmode="numeric" min="0" step="100000" value="0">
         <span class="unit">원</span>
       </div>
-      <span class="hint">합산 900만 원 한도(연금저축 단독 한도 아님) · 세액공제 15% 또는 12%</span>
+      <span class="hint">연금저축 단독 600만 원 · IRP 합산 900만 원 한도 · 세액공제 15% 또는 12%</span>
     </div>
 
     <div class="field">
@@ -259,6 +262,7 @@
           <tr><td>결정세액 (국세)</td><td class="num" id="tDet">—</td></tr>
           <tr><td>지방소득세 (10%)</td><td class="num" id="tLocal">—</td></tr>
           <tr class="sum"><td>결정세액 합계</td><td class="num" id="tTotal">—</td></tr>
+          <tr class="sumnote-row"><td colspan="2" class="sumnote">지방소득세 포함 · 기납부 차감 전</td></tr>
           <tr><td>기납부세액 (원천징수)</td><td class="num" id="tPaid">—</td></tr>
         </tbody>
       </table>
@@ -268,7 +272,7 @@
       <details>
         <summary>계산 근거 보기</summary>
         <div class="note">
-          종합소득세는 8단계 초과누진세율(6%·15%·24%·35%·38%·40%·42%·45%)과 누진공제로 계산하고, 지방소득세는 산출세액의 10%를 더합니다. 노란우산공제는 사업소득금액 4천만 원 이하 600만 / 4천~6천만 500만 / 6천만~1억 400만 / 1억 초과 200만 원까지 소득공제되며, 2025년 1월 1일 이후 납입분 기준입니다. 연금저축과 IRP는 납입액을 합산해 900만 원까지 세액공제되며(연금저축 단독 한도가 아님), 종합소득금액 4,500만 원 이하 15%, 초과 12%가 적용됩니다. 원천징수 2.2%는 소득세 2%와 지방소득세 0.2%를 합한 값으로, 2027년 1월 1일 이후 지급분에 적용되는 개정안 기준입니다.
+          종합소득세는 8단계 초과누진세율(6%·15%·24%·35%·38%·40%·42%·45%)과 누진공제로 계산하고, 지방소득세는 산출세액의 10%를 더합니다. 노란우산공제는 사업소득금액 4천만 원 이하 600만 / 4천~6천만 500만 / 6천만~1억 400만 / 1억 초과 200만 원까지 소득공제되며, 2025년 1월 1일 이후 납입분 기준입니다. 연금저축은 단독으로 600만 원, IRP와 합산하면 900만 원까지 세액공제되며, 종합소득금액 4,500만 원 이하 15%, 초과 12%가 적용됩니다. 원천징수 2.2%는 소득세 2%와 지방소득세 0.2%를 합한 값으로, 2027년 1월 1일 이후 지급분에 적용되는 개정안 기준입니다.
         </div>
       </details>
     </div>
