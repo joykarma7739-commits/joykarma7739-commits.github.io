@@ -44,6 +44,11 @@
   table.bracket-table th,table.bracket-table td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
   table.bracket-table th:first-child,table.bracket-table td:first-child{text-align:left}
   table.bracket-table th{color:var(--sub);font-weight:600}
+  /* 구간 라벨이 길어 좁은 화면에서 라벨 칸이 눌리는 문제 방지 */
+  @media(max-width:520px){
+    details.brackets .rows div{flex-direction:column;gap:2px}
+    details.brackets .rows span:last-child{white-space:normal;text-align:left}
+  }
 
   canvas{width:100%;max-width:520px;height:auto;margin-top:18px;display:block}
   ul.tips{margin-top:16px;padding-left:20px;font-size:13.5px;line-height:1.65;color:var(--ink)}
