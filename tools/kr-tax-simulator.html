@@ -72,8 +72,13 @@
   .checkbox input{width:17px;height:17px;accent-color:var(--accent);margin:2px 0 0;flex:0 0 auto}
   button#calc{
     width:100%;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.01em;
-    padding:15px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);cursor:pointer;margin-top:6px
+    padding:15px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);cursor:pointer;margin-top:6px;
+    position:sticky;bottom:10px;z-index:6;box-shadow:0 8px 20px rgba(42,40,36,.22)
   }
+  /* U-01 P1: 고정 CTA가 마지막 필드 안내문을 덮지 않도록 카드 하단 여백 */
+  #app{padding-bottom:30px}
+  /* U-01 P1: 결과 자동 스크롤 시 상단 고정 내비에 가리지 않게 */
+  #result{scroll-margin-top:58px}
   button#calc:hover{background:#3a3730}
   button#calc:active{transform:translateY(1px)}
   .result{margin-top:18px;display:none}
@@ -235,6 +240,7 @@
         <span class="unit">원</span>
       </div>
       <span class="hint">연금저축 단독 600만 원 · IRP 합산 900만 원 한도 · 세액공제 15% 또는 12%</span>
+      <div class="warn" id="penWarn" hidden role="status"></div>
     </div>
 
     <div class="field">
@@ -257,8 +263,6 @@
     </div>
 
     <button id="calc" type="button">계산하기</button>
-
-    <div class="warn" id="penWarn" hidden role="status"></div>
 
     <div class="result" id="result" aria-live="polite">
       <div class="bigbox">
@@ -445,7 +449,7 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
       var p = Math.max(0, +$("pension").value || 0);
       var msgs = [];
       if (p > 6000000) {
-        msgs.push("연금저축 단독 한도는 연 600만 원입니다. 초과분은 IRP 합산 시에만 세액공제 대상(최대 900만 원)입니다.");
+        msgs.push("연금저축 단독 한도는 연 600만 원입니다. 초과분은 IRP 합산 시에만 세액공제 대상(최대 900만 원)입니다. 이 칸은 합산 기준이며, 연금저축 단독 납입이라면 600만 원까지만 세액공제됩니다.");
       }
       if (p > 9000000) {
         msgs.push("입력한 납입액 중 900만 원까지만 세액공제 대상으로 계산했습니다(초과분 미반영).");
@@ -504,7 +508,11 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
       $("effNote").textContent = "실효세율(수입 대비 결정세액)은 " + pct(r.effective) + "입니다. 결정세액에는 지방소득세가 포함되어 있습니다.";
     }
 
-    $("calc").addEventListener("click", render);
+    $("calc").addEventListener("click", function(){
+      render();
+      var res = $("result");
+      if (res.classList.contains("on")) { res.scrollIntoView({behavior:"smooth", block:"start"}); }
+    });
     Array.prototype.forEach.call(document.querySelectorAll('input[name="expmode"]'), function(el){
       el.addEventListener("change", function(){ syncExp(); render(); });
     });
