@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Freelancer Client &amp; Invoice Tracker in Notion (2027 Workflow) — Dusk &amp; Day Studio</title>
+<meta name="description" content="One client tracker that answers two questions — who owes me what, and what is due next. Six databases, three rollups, four aging views and a 25-minute Monday money hour.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dusk &amp; Day Studio">
+<meta property="og:title" content="The Freelancer Client &amp; Invoice Tracker in Notion (2027 Workflow)">
+<meta property="og:description" content="One client tracker that answers two questions — who owes me what, and what is due next. Six databases, three rollups, four aging views and a 25-minute Monday money hour.">
+<meta property="og:url" content="https://joykarma7739-commits.github.io/blog/freelancer-client-tracker-notion-2027.html">
+<meta property="og:image" content="https://joykarma7739-commits.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dusk &amp; Day Studio — 2027 hyperlinked planners, free browser tools and a Korean freelancer tax calendar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joykarma7739-commits.github.io/assets/og-image.png">
+<link rel="canonical" href="https://joykarma7739-commits.github.io/blog/freelancer-client-tracker-notion-2027.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2332302C'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23F7F2EA' text-anchor='middle'%3ED%26D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Freelancer Client & Invoice Tracker in Notion (2027 Workflow)", "description": "One client tracker that answers two questions — who owes me what, and what is due next. Six databases, three rollups, four aging views and a 25-minute Monday money hour.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Dusk & Day Studio"}, "publisher": {"@type": "Organization", "name": "Dusk & Day Studio"}, "isPartOf": {"@type": "Blog", "name": "The Dusk & Day Journal"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a client tracker for a freelancer?","acceptedAnswer":{"@type":"Answer","text":"A single workspace that answers two questions at a glance: who owes me money, and what is due next. It links clients, projects and invoices so each client row carries its own billed, outstanding and last-contact numbers."}},
+{"@type":"Question","name":"Can quotes and invoices live in the same database?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it is usually better. A Type property with Quote and Invoice values lets a quote convert to an invoice without copying data, and a Status property of Draft, Sent, Accepted, Rejected, Partially paid and Paid covers both."}},
+{"@type":"Question","name":"How do I track partially paid invoices?","acceptedAnswer":{"@type":"Answer","text":"Keep an Amount and an Amount Paid property and compute Outstanding as Amount minus Amount Paid for any status except Paid, Draft or Rejected. The invoice stays open until Outstanding reaches zero."}},
+{"@type":"Question","name":"How much time does this take each week?","acceptedAnswer":{"@type":"Answer","text":"About twenty-five minutes on Monday: five to clear overdue invoices, five to send what is due this week, ten on new notes and receipts, five on one improvement. Everything else is a view you glance at."}},
+{"@type":"Question","name":"Do I need a paid Notion plan?","acceptedAnswer":{"@type":"Answer","text":"No. Six databases and unlimited rows on the personal free plan are enough for a solo freelancer; paid tiers add members and permissions you need when you hire."}}]}</script>
+</head>
+<body>
+<nav><div class="navin">
+  <div class="brand"><a href="../index.html"><b>Dusk</b> &amp; Day</a></div>
+  <div class="navlinks">
+    <a href="../index.html#shop">Planners</a><a href="../index.html#tools">Free Tools</a><a href="./index.html">Blog</a><a href="https://duskanddaystudio.gumroad.com">Shop</a>
+  </div>
+  <button class="theme" id="themeBtn" aria-label="Toggle day / dusk theme">&#9790; Dusk</button>
+</div></nav>
+<main class="wrap article">
+  <p class="crumb"><a href="./index.html">Blog</a> <span>/</span> Freelance</p>
+  <p class="eyebrow">Freelance · 10 MIN READ</p>
+  <h1>The Freelancer Client &amp; Invoice Tracker in Notion (2027 Workflow)</h1>
+  <p class="dateline">Dusk &amp; Day Studio · 18 December 2026 · Independent guide, no sponsored placement</p>
+  <article class="prose">
+<p>A freelance business runs on exactly two questions, asked constantly and almost never answered quickly: <strong>who owes me money</strong>, and <strong>what is due next</strong>. Everything else — the CRM, the pipeline, the tax folder, the project board — is scaffolding around those two sentences. Most trackers die because they answer fifteen questions nobody asks at 8:40 on a Monday, and none of the two that matter without three clicks.</p>
+<p>This article is the architecture of a client tracker built to answer those two questions from one screen, using six databases and five rollups. It is the same system that ships as our <a href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">Freelance OS 2027</a> workspace (six linked databases, five relations, five rollups, six formulas, verified field by field before release). Build it yourself from this article, or duplicate the template and skip the assembly — the design is identical either way.</p>
+<p class="artlinks"><strong>Internal links:</strong> <a href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">Freelance OS 2027</a> · <a href="../tools/invoice-generator.html">the free invoice generator</a> · <a href="../tools/freelance-rate-calculator.html">the free rate calculator</a> · <a href="./invoice-tracking-for-freelancers-2027.html">Invoice Tracking for Freelancers: The Complete 2027 Guide</a></p>
+
+<h2>Tracker, CRM, or Billing Tool — Pick the Job First</h2>
+<p>Freelancers keep buying three tools for one job and then wonder why none of them is current. The distinctions that actually matter:</p>
+<div class="tablewrap"><table><thead><tr><th>Tool type</th><th>Job</th><th>What it is bad at</th></tr></thead><tbody><tr><td><strong>CRM</strong></td><td>Who I know, what we agreed, what is next with them</td><td>Money. Billed versus owed is added late, as a note</td></tr><tr><td><strong>Billing tool</strong></td><td>Sending invoices, chasing payment, receipts</td><td>Context. It knows an amount, not why the scope changed</td></tr><tr><td><strong>Client tracker</strong></td><td>One row per client that carries both money and context</td><td>Automation. It will not chase for you; it only shows you</td></tr></tbody></table></div>
+<p>A tracker is the smallest thing that can hold both halves, which is why it is the right starting point for a solo freelancer. Under roughly ten active clients, a single workspace beats a stack of integrations every time — the integration cost is real and it is paid in attention.</p>
+
+<h2>The Six Databases (and What Each One Owns)</h2>
+<p>Small systems survive. Each database below has one job and no overlap; the moment two databases hold the same fact, you have created a reconciliation task you will do badly forever.</p>
+<div class="tablewrap"><table><thead><tr><th>Database</th><th>One row is</th><th>Key properties</th></tr></thead><tbody><tr><td><strong>Clients</strong></td><td>One person or company, forever</td><td>Name · Status (Lead / Active / Past / On hold) · Default Rate · Tags · relations to Projects, Invoices, Meetings</td></tr><tr><td><strong>Projects</strong></td><td>One engagement</td><td>Client relation · Status · Deadline · Budget · Progress rollup · Net Margin formula</td></tr><tr><td><strong>Tasks</strong></td><td>One unit of work</td><td>Project relation · Status (Backlog / Doing / Done) · Due · Priority · Flag formula</td></tr><tr><td><strong>Invoices</strong></td><td>One quote or one invoice</td><td>Type (Quote / Invoice) · Client · Project · Amount · Amount Paid · Status · Issued · Due · Paid</td></tr><tr><td><strong>Finance</strong></td><td>One money event</td><td>Type (Income / Expense) · Date · Amount · Category · Deductible · Receipt · Invoice/Project relation</td></tr><tr><td><strong>Meeting notes</strong></td><td>One conversation</td><td>Date · Client relation · Action items · linked tasks</td></tr></tbody></table></div>
+<p>Six, not four, because two of the additions earn their place immediately. <strong>Tasks</strong> belong to projects rather than to a separate task manager, which gives you a Progress percentage per project without asking anyone to update a status by hand. <strong>Meeting notes</strong> are the cheapest insurance in freelance life: dated, one line per agreement, searchable — the answer when a scope dispute arrives in month four.</p>
+
+<h2>The Three Rollups That Make a Client Row Answer Itself</h2>
+<p>This is the part most home-made trackers skip, and it is the entire payoff. A rollup pulls a number from a related database into the row you are already looking at, so the client row becomes a one-line summary instead of a link you have to open.</p>
+<ul><li><strong>Total Billed</strong> — sum of <code>Amount Paid</code> across that client's invoices. The single most motivating number in a freelance workspace.</li><li><strong>Outstanding</strong> — sum of the invoices' own Outstanding values. This is the "who owes me" answer, on the client row, without a second view.</li><li><strong>Last Meeting</strong> — the latest date from meeting notes. A client with a live project and a six-week-old Last Meeting is either forgotten or about to churn, and now you can see which.</li></ul>
+<p>Two more rollups carry the project side: <strong>Progress</strong> (average of the 0/1 Done formula across tasks, formatted as a percentage) and <strong>Expenses</strong> (sum of expense amounts linked through Finance). Subtract the second from the project's Budget and you have <strong>Net Margin</strong> — the number that quietly tells you which kind of client you keep saying yes to.</p>
+<p class="callout"><strong>Design rule:</strong> rollups are read-only by design, and that is the point. Anything a human types by hand will eventually be typed wrong or not at all. If a number can be computed from a relation, compute it.</p>
+
+<h2>Quotes and Invoices in One Database</h2>
+<p>Two databases for quotes and invoices is the most common cause of the "which one is current?" conversation with yourself. One database with a <strong>Type</strong> property is smaller and faster: a quote becomes an invoice by changing Type and Status, and the amounts, client and project come with it.</p>
+<p>The status list needs six values, and the two easy-to-forget ones are the ones that save you:</p>
+<ol><li><strong>Draft</strong> — being written, not sent. Excluded from every total by formula.</li><li><strong>Sent</strong> — out the door; Due = Issued + payment terms.</li><li><strong>Accepted</strong> / <strong>Rejected</strong> — quote outcomes. A rejected quote is data: it is why your pipeline is thin next month.</li><li><strong>Partially paid</strong> — the status nobody builds and everybody needs. Deposits, staged payments and retainers all live here.</li><li><strong>Paid</strong> — cash received; fill Paid date and log the matching Finance row.</li></ol>
+<p>Two formulas do the work. <strong>Outstanding</strong> keeps a partially paid invoice open until the balance is zero:</p>
+<pre><code>ifs(
+  prop("Status") == "Paid", 0,
+  prop("Status") == "Draft", 0,
+  prop("Status") == "Rejected", 0,
+  prop("Amount") - prop("Amount Paid")
+)</code></pre>
+<p>The second formula turns status plus dates into the sentence you actually read at 8:40 on Monday — <strong>State</strong>, which overrides the stored status when the due date has passed:</p>
+<pre><code>ifs(
+  prop("Status") == "Paid", "✅ Paid",
+  prop("Status") == "Rejected", "❌ Rejected",
+  prop("Status") == "Draft", "📝 Draft",
+  dateBetween(prop("Due"), now(), "days") &lt; 0, "⚠ OVERDUE",
+  prop("Status") == "Sent", "📨 Awaiting",
+  "🤝 " + prop("Status")
+)</code></pre>
+<p>This is the difference between a tracker and a wish. An invoice marked <em>Sent</em> with a due date in the past is overdue whether or not you remembered to change the status, and the State column says so without an audit.</p>
+
+<h2>Four Aging Views Instead of One Big List</h2>
+<p>Aging is the practice of splitting "unpaid" into buckets that demand different behaviour, because "chase everything" is not a plan. Four filtered views on the same database, each sorted by due date:</p>
+<div class="tablewrap"><table><thead><tr><th>View</th><th>Filter</th><th>What you actually do</th></tr></thead><tbody><tr><td>Current</td><td>State = 📨 Awaiting, due in 0–14 days</td><td>Nothing. Do not spend politeness on a healthy invoice</td></tr><tr><td>1 · 0–14 overdue</td><td>State = ⚠ OVERDUE, 1–14 days past due</td><td>One short, warm reminder with the invoice attached</td></tr><tr><td>2 · 15–30</td><td>15–30 days past due</td><td>A phone call. Email has already had its turn</td></tr><tr><td>3 · 31+</td><td>More than 30 days past due</td><td>A decision: payment plan, pause the work, or stop taking new work from them</td></tr></tbody></table></div>
+<p>The ladder and its wording are covered in detail in <a href="./invoice-tracking-for-freelancers-2027.html">Invoice Tracking for Freelancers: The Complete 2027 Guide</a>. The tracker's contribution is structural: because the bucket is a filter, not a judgement call, the Monday task is "open bucket 2", not "think about who is late".</p>
+
+<h2>The 25-Minute Monday Money Hour</h2>
+<p>A tracker that is opened weekly beats a better tracker opened monthly. Twenty-five minutes, same slot, timer on:</p>
+<ul><li><strong>0–5 min · Overdue.</strong> Open the four aging views in order. Send reminders for buckets 1 and 2; write one line about anything in bucket 3.</li><li><strong>5–10 min · Outgoing.</strong> Filter invoices to <em>Draft</em> and to <em>Due this week</em>. Send what is ready. This is the step that actually produces income.</li><li><strong>10–15 min · Pipeline.</strong> Look at Clients with Status <em>Lead</em> and quotes marked <em>Accepted</em> but not yet invoiced. Both are money sitting one action away.</li><li><strong>15–20 min · Notes and receipts.</strong> Attach this week's receipts to Finance rows and tick Deductible. Two minutes now is an hour in April.</li><li><strong>20–25 min · One improvement.</strong> Add a card to the dashboard, fix a wrong category, delete a view you never open.</li></ul>
+<p>The dashboard that this hour runs on should be six cards and no more: This Month Revenue, ⚠ Overdue, Active Projects, New Leads, Tax Season expenses, and a plain text block with your 2027 goals. Every additional card is a maintenance promise you will break in a busy month.</p>
+
+<h2>Client Health: the Two Numbers Nobody Tracks</h2>
+<p>Money problems in freelancing are usually relationship problems that arrived late. Two numbers on the client row catch them earlier than an overdue invoice does.</p>
+<p><strong>Days since last touch.</strong> Derive it from the Last Meeting rollup, or from a "last contact" date property. A client with an active project and no contact for thirty days is either waiting on you (bad) or drifting (worse). One sorted view of that number is your relationship maintenance list, and it takes ninety seconds a week.</p>
+<p><strong>Scope log.</strong> In the meeting notes database, every request beyond the agreed scope gets one dated line. The value is not the record — it is the sentence the record lets you say: "happy to do that; it sits outside our current scope, and here is a quote." Freelancers who log scope conversations recover real money every year, and they recover it without an argument, because the log makes the conversation factual rather than personal.</p>
+
+<h2>Margin, So You Stop Taking Loss-Making Work</h2>
+<p>Net Margin per project (Budget minus linked expenses) is the least-used, most decision-changing property in a freelance tracker. Two projects can look identical on an invoice and differ by thirty per cent in what they left you, once software, subcontractors, travel and the two extra revision rounds are in the expense log. A sorted view of Net Margin, worst first, is a more honest pricing coach than any rate calculator.</p>
+<p>For how to set the rate itself, the formula that covers taxes, unpaid weeks and admin time is in <a href="./how-to-price-freelance-work-2027.html">How to Price Freelance Work in 2027</a>, and the free <a href="../tools/freelance-rate-calculator.html">rate calculator</a> does the arithmetic. Quarterly set-asides are a separate discipline — <a href="./quarterly-estimated-taxes-freelancers-2027.html">Quarterly Estimated Taxes for US Freelancers</a> covers the 15.3% self-employment calculation and the safe harbours in detail.</p>
+
+<h2>Tax Evidence Without an April Crisis</h2>
+<p>The Finance database exists for one reason: the year-end pack should be three filtered views, not a weekend of reconstruction. Three habits make that true.</p>
+<ol><li><strong>Receipt at entry.</strong> Attach the file when you log the expense — photo of the paper receipt, PDF of the invoice, screenshot of the subscription confirmation. "Later" is a promise you will break.</li><li><strong>Deductible flag, set immediately.</strong> Yes, partial, or no. A three-state checkbox is enough; a clever taxonomy is not.</li><li><strong>Categories that match your tax form</strong>, not your personal taste. If the category list has to be re-sorted in April, it was the wrong list in January.</li></ol>
+<p>Year end then takes twenty minutes: income by client (paid invoices), deductible expenses by category (Finance rows where Deductible is checked), and unpaid invoices (your receivables, which matter if you report on a cash basis). Export each to CSV and reconcile against the bank. The spreadsheet side of that handoff is covered in <a href="./sole-proprietor-bookkeeping-spreadsheet.html">Sole Proprietor Bookkeeping Spreadsheet: The Free Template + 20-Minute Monthly Walkthrough</a>.</p>
+
+<h2>Build It, or Duplicate It</h2>
+<p>Both paths are legitimate and the choice is about your evening, not your ability. If you build from this article, budget one focused session and start with the relations — Client to Projects, Project to Invoices, Invoice to Finance — because relations are where first-time builders lose an hour and then quietly give up. If you would rather not assemble it, <a href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">Freelance OS 2027</a> is the same six databases with the views, rollups and formulas pre-built, plus a start-here guide.</p>
+<p>The minimal version is also a real option. If six databases feels like too much, the four-database setup in <a href="./notion-client-management-system-freelancers.html">The Freelancer's Client Management System in Notion</a> covers clients, projects, invoices and money events and is genuinely enough for two or three clients a month. Six databases earn their extra two when you are tracking tasks and meetings anyway.</p>
+
+<h2>Five Failure Modes, and the Fix for Each</h2>
+<p><strong>The eleventh dashboard.</strong> Dashboards are fun and they are not the work. Fix: six cards maximum, and any new card must replace one.</p>
+<p><strong>The duplicate source of truth.</strong> An invoice amount typed into both the invoice row and a spreadsheet, and then diverging. Fix: one database owns each number; everything else is a rollup or a link.</p>
+<p><strong>Deleting instead of archiving.</strong> Deleting an invoice to tidy a view, then needing it eighteen months later. Fix: delete nothing, filter everything; set client status to Past and let the views do the tidying.</p>
+<p><strong>The never-sent draft.</strong> A tracker full of finished drafts and no sent invoices. Fix: the 5–10 minute outgoing step on Monday, before anything else that feels productive.</p>
+<p><strong>The shared workspace.</strong> Handing a client edit access to the whole workspace so they can see one project. Fix: share individual pages read-only; a solo workspace almost never needs a second member.</p>
+
+<h2>FAQ</h2>
+<p class="faqq"><strong>Q: Notion or a dedicated billing tool like FreshBooks or Bonsai?</strong></p>
+<p>A: Dedicated tools win on automatic reminders and payment links; a tracker wins on having money and context in one row. Under about ten active clients the single-workspace advantage usually wins. Past that, hybrid: the tracker for clients and context, a billing tool for the mechanical layer.</p>
+<p class="faqq"><strong>Q: Can Notion send invoices itself?</strong></p>
+<p>A: Not natively. The workflow is invoice row → generate the PDF (our free <a href="../tools/invoice-generator.html">invoice generator</a> works) → email → mark Sent. Templates that mirror your database fields make this a two-minute job.</p>
+<p class="faqq"><strong>Q: How do I handle clients paying in different currencies?</strong></p>
+<p>A: Add a currency property and a converted-amount column at your bookkeeping rate; log income in your reporting currency only, and note the rate used. Tax authorities care about local-currency equivalents.</p>
+<p class="faqq"><strong>Q: Should tasks really live inside the same workspace?</strong></p>
+<p>A: Yes, if you want project progress to be automatic; no, if you already have a task manager you love. Do not run both — two task lists is two truths.</p>
+<p class="faqq"><strong>Q: What is the one view to build first?</strong></p>
+<p>A: Overdue. It is the only view that pays for itself the first time you open it.</p>
+<p class="faqq"><strong>Q: How do I move off a spreadsheet?</strong></p>
+<p>A: Export one row per client, project and invoice into three CSVs, import them in that order (clients, projects, invoices), then fix relations with a bulk edit. An afternoon for a year of history.</p>
+  </article>
+
+  <section class="articlefoot">
+    <h2>From the studio</h2>
+    <div class="shopstrip">
+      <a class="pcard" href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">
+        <span class="price">$19</span>
+        <b>Freelance OS 2027</b>
+        <span class="pnote">Notion workspace · 6 linked databases · 5 rollups · dashboard</span>
+        <span class="go">View on Gumroad →</span>
+      </a>
+      <a class="pcard" href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">
+        <span class="price">$19</span>
+        <b>Tax Time OS 2027</b>
+        <span class="pnote">Excel workbook · 6 sheets + 6-week roadmap PDF</span>
+        <span class="go">View on Gumroad →</span>
+      </a>
+      <a class="pcard bundlecard" href="https://duskanddaystudio.gumroad.com/l/2027-all-in-one-bundle">
+        <span class="tag2">Bundle · best value</span>
+        <span class="price">$39</span>
+        <b>2027 All-in-One Studio Bundle</b>
+        <span class="pnote">All five 2027 products · 19 files + Notion template · $68.98 separately</span>
+        <span class="go">View the bundle on Gumroad →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="more">
+    <h2>Keep reading</h2>
+    <div class="cards3">
+      <a class="rcard" href="./invoice-tracking-for-freelancers-2027.html">
+        <span class="tag2">Freelance</span>
+        <b>Invoice Tracking for Freelancers: The Complete 2027 Guide</b>
+        <span class="go">Read →</span>
+      </a>
+      <a class="rcard" href="./notion-client-management-system-freelancers.html">
+        <span class="tag2">Freelance</span>
+        <b>The Freelancer's Client Management System in Notion: A 2027 Setup That Survives Tax Season</b>
+        <span class="go">Read →</span>
+      </a>
+      <a class="rcard" href="./how-to-price-freelance-work-2027.html">
+        <span class="tag2">Freelance</span>
+        <b>How to Price Freelance Work in 2027: Rate Formulas That Actually Cover Taxes</b>
+        <span class="go">Read →</span>
+      </a>
+
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Dusk &amp; Day</b> — an independent one-person digital studio. Digital download products; personal licence per purchase. The Dopamine Menu and the focus tools are self-care tools, not medical advice; the tax and budget tools are general information, not tax or financial advice.</p>
+  <p style="margin-top:8px">© 2027 Dusk &amp; Day Studio · <a href="https://duskanddaystudio.gumroad.com">Gumroad shop</a> · <a href="./index.html">Blog</a> · <a href="https://www.pinterest.com/duskanddaystudio/">Pinterest</a></p>
+</div></footer>
+<script>
+const btn=document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  btn.textContent = t==="dusk" ? "☀ Day" : "☾ Dusk";
+  try{localStorage.setItem("dd-theme",t)}catch(e){}
+}
+btn.onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dusk"?"day":"dusk");
+let saved=null;try{saved=localStorage.getItem("dd-theme")}catch(e){}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches?"dusk":"day"));
+</script>
+
+</body>
+</html>
