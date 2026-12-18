@@ -31,6 +31,12 @@ nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blu
 @media(max-width:700px){.navlinks{display:none}}
 .theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;
   padding:7px 14px;font-size:13px;cursor:pointer}
+/* Buy CTA in the sticky bar — 1 click to the paid product on Gumroad */
+.navbuy{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13px;
+  padding:9px 15px;border-radius:999px;white-space:nowrap}
+.navbuy:hover{filter:brightness(1.1)}
+@media(max-width:420px){.navbuy{padding:8px 10px;font-size:11.5px}.theme{padding:6px 10px;font-size:12px}}
+@media(max-width:380px){.theme{display:none}}   /* keep the bar on one line at 360px and below */
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ---------- article shell ---------- */

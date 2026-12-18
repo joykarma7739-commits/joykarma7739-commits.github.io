@@ -72,11 +72,23 @@
   .navback:hover{border-color:var(--accent);color:var(--accent)}
   @media print{nav{display:none!important}}
 </style>
+<style>
+  /* Conversion patch 2026-12-19 — buy CTA in the sticky bar, 1 click to the paid product */
+  .navright{display:flex;align-items:center;gap:10px}
+  .navbuy{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13px;
+    padding:9px 15px;border-radius:999px;white-space:nowrap;display:inline-block;line-height:1.2}
+  .navbuy:hover{filter:brightness(1.1)}
+  @media(max-width:620px){.navback{display:none}}
+  @media(max-width:420px){.navbuy{padding:8px 10px;font-size:11.5px}}
+</style>
 </head>
 <body>
 <nav><div class="navin">
   <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
-  <a class="navback" href="../index.html#tools">← All free tools</a>
+  <div class="navright">
+    <a class="navback" href="../index.html#tools">← All free tools</a>
+    <a class="navbuy" href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">Tax Time OS · $19 →</a>
+  </div>
 </div></nav>
 <header>
   <div class="eyebrow">Dusk &amp; Day Studio · Free Tool</div>
@@ -183,15 +195,15 @@
   <div class="inner2">
     <div>
       <h3>Estimate today. Stay organized all year.</h3>
-      <p>Tax Time OS — the deduction tracker, quarterly calculator and receipt log that makes next April boring — is still in the works. The shop is open in the meantime.</p>
+      <p>Tax Time OS 2027 — a six-sheet Excel workbook: income, expenses, a 25-item deduction checklist, quarterly estimate and a mileage log — plus a six-week roadmap PDF. $19 on Gumroad.</p>
     </div>
-    <a id="shopLink" href="https://duskanddaystudio.gumroad.com" rel="noopener">Browse the shop →</a>
+    <a id="shopLink" href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027" rel="noopener">Get Tax Time OS 2027 · $19 →</a>
   </div>
 </div>
 
 <footer>
   © 2027 Dusk &amp; Day Studio. Nothing you type here leaves your device.
-  <br><a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" rel="noopener">Gumroad shop</a>
+  <br><a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" rel="noopener">Gumroad shop</a> · <a href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027" rel="noopener">Tax Time OS 2027 — $19</a>
 </footer>
 
 <script>

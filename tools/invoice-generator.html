@@ -82,15 +82,25 @@ td{border-bottom:1px solid #E6DFD3;padding:9px 6px;vertical-align:top}
 footer{text-align:center;color:var(--sub);font-size:13px;padding:0 22px 40px}
 footer a{color:var(--accent)}
 </style>
+<style>
+  /* Conversion patch 2026-12-19 — buy CTA in the sticky bar, 1 click to the paid product */
+  .navbuy{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13px;
+    padding:9px 15px;border-radius:999px;white-space:nowrap;display:inline-block;line-height:1.2}
+  .navbuy:hover{filter:brightness(1.1)}
+  @media(max-width:760px){.navback{display:none}}
+  @media(max-width:600px){.theme{display:none}}
+  @media(max-width:420px){.navbuy{padding:8px 10px;font-size:11.5px}#sizeBtn{display:none}.brand{font-size:15px;line-height:1.15}.langbtn{padding:6px 9px;font-size:12px;white-space:nowrap}}
+</style>
 </head>
 <body>
 <nav><div class="navin">
   <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
   <div style="display:flex;gap:9px">
+    <a class="navbuy" href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">Freelance OS · $19 →</a>
     <button class="langbtn" id="langBtn">한국어</button>
     <button class="langbtn" id="sizeBtn">Letter</button>
     <button class="theme" id="themeBtn">🌙 Dusk</button>
-    <a class="langbtn" href="../index.html#tools">← All free tools</a>
+    <a class="langbtn navback" href="../index.html#tools">← All free tools</a>
   </div>
 </div></nav>
 
@@ -172,7 +182,7 @@ footer a{color:var(--accent)}
 </div>
 </div>
 
-<footer>Runs entirely in your browser — data stays in this device's localStorage. Part of the Dusk &amp; Day Studio 100-day build. <a href="../index.html#tools">← More free tools</a> · <a href="https://duskanddaystudio.gumroad.com">Gumroad shop</a></footer>
+<footer>Runs entirely in your browser — data stays in this device's localStorage. Part of the Dusk &amp; Day Studio 100-day build. <a href="../index.html#tools">← More free tools</a> · <a href="https://duskanddaystudio.gumroad.com">Gumroad shop</a> · <a href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027" rel="noopener">Freelance OS 2027 — $19</a></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>

@@ -107,12 +107,21 @@
   .toast.on{opacity:1}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+  /* Conversion patch 2026-12-19 — buy CTA in the sticky bar, 1 click to the paid product */
+  .navbuy{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13px;
+    padding:9px 15px;border-radius:999px;white-space:nowrap;display:inline-block;line-height:1.2}
+  .navbuy:hover{filter:brightness(1.1)}
+  @media(max-width:620px){.navback{display:none}}
+  @media(max-width:420px){.navbuy{padding:8px 10px;font-size:11.5px}.theme{display:none}}
+</style>
 </head>
 <body>
 <nav><div class="navin">
   <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
   <div class="toptools">
-    <a class="theme" href="../index.html" style="text-decoration:none">← All free tools</a>
+    <a class="theme navback" href="../index.html" style="text-decoration:none">← All free tools</a>
+    <a class="navbuy" href="https://duskanddaystudio.gumroad.com/l/dopamine-deck-2027">Dopamine Deck · $14 →</a>
     <button class="theme" id="themeBtn" aria-label="Toggle dark mode">🌙 Dusk</button>
   </div>
 </div></nav>
@@ -177,7 +186,7 @@
 <footer>
   Part of the <b style="color:var(--ink)">Dusk &amp; Day Studio</b> 100-day build — everything on this page is free,
   runs entirely in your browser, and saves only to your own device (localStorage). No account, no analytics, no email.
-  <br><br><a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" id="shopLink">Gumroad shop</a>
+  <br><br><a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" id="shopLink">Gumroad shop</a> · <a href="https://duskanddaystudio.gumroad.com/l/dopamine-deck-2027" rel="noopener">Dopamine Deck 2027 — $14</a>
 </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>

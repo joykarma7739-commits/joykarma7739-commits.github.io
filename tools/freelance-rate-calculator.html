@@ -75,11 +75,23 @@
   .navback:hover{border-color:var(--sage);color:var(--sage)}
   @media print{nav,footer,.theme-switch,.btnrow{display:none!important}}
 </style>
+<style>
+  /* Conversion patch 2026-12-19 — buy CTA in the sticky bar, 1 click to the paid product */
+  .navright{display:flex;align-items:center;gap:10px}
+  .navbuy{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13px;
+    padding:9px 15px;border-radius:999px;white-space:nowrap;display:inline-block;line-height:1.2}
+  .navbuy:hover{filter:brightness(1.1)}
+  @media(max-width:620px){.navback{display:none}}
+  @media(max-width:420px){.navbuy{padding:8px 10px;font-size:11.5px}}
+</style>
 </head>
 <body>
 <nav><div class="navin">
   <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
-  <a class="navback" href="../index.html#tools">← All free tools</a>
+  <div class="navright">
+    <a class="navback" href="../index.html#tools">← All free tools</a>
+    <a class="navbuy" href="https://duskanddaystudio.gumroad.com/l/freelance-os-2027">Freelance OS · $19 →</a>
+  </div>
 </div></nav>
 <div class="wrap">
   <header class="top">

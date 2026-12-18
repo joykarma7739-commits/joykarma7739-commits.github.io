@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Audit Calculator — Annual Spend, Savings &amp; Hours of Work | Dusk &amp; Day Studio</title>
+<meta name="description" content="Add your monthly and yearly subscriptions to see annual spend, savings potential from cutting or reviewing them, and how many hours of work each subscription costs at your hourly pay. Free, no sign-up, runs in your browser.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dusk &amp; Day Studio">
+<meta property="og:title" content="Subscription Audit Calculator — Annual Spend, Savings &amp; Hours of Work">
+<meta property="og:description" content="Add your monthly and yearly subscriptions to see annual spend, savings potential, and how many hours of work each subscription costs at your hourly pay.">
+<meta property="og:url" content="https://joykarma7739-commits.github.io/tools/subscription-audit-calculator.html">
+<meta property="og:image" content="https://joykarma7739-commits.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dusk &amp; Day Studio — 2027 hyperlinked planners, free browser tools and a Korean freelancer tax calendar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joykarma7739-commits.github.io/assets/og-image.png">
+<link rel="canonical" href="https://joykarma7739-commits.github.io/tools/subscription-audit-calculator.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2332302C'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23F7F2EA' text-anchor='middle'%3ED%26D%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#FBF8F2; --ink:#1F1E1C; --panel:#FFFFFF; --line:#E7E0D4;
+    --sage:#5F7161; --terra:#C66B44; --gold:#C7A17A; --muted:#8B857A;
+    --card-shadow:0 10px 30px rgba(31,30,28,.08);
+  }
+  html[data-theme="dusk"]{
+    --bg:#191A1E; --ink:#F2EDE3; --panel:#212328; --line:#35383F;
+    --sage:#8FA795; --terra:#D8835C; --gold:#D6B98F; --muted:#9B958A;
+    --card-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',-apple-system,'Apple SD Gothic Neo',Arial,sans-serif;transition:background .3s,color .3s}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:600}
+  .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .theme-switch{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .theme-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .theme-switch button.on{background:var(--ink);color:var(--bg)}
+  .layout{display:grid;grid-template-columns:1fr 430px;gap:26px;align-items:start}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:20px}
+  .panel h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:14px;font-weight:700}
+  .rowhead{display:grid;grid-template-columns:1.5fr 110px 112px 138px 34px;gap:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .srow{display:grid;grid-template-columns:1.5fr 110px 112px 138px 34px;gap:8px;align-items:center;margin-bottom:8px}
+  .srow input,.srow select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:10px 10px;font-size:14px;font-family:inherit;outline:none}
+  .srow input:focus,.srow select:focus{border-color:var(--sage);box-shadow:0 0 0 2px rgba(95,113,97,.15)}
+  .srow .sdel{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;height:38px;font-size:15px;cursor:pointer;line-height:1}
+  .srow .sdel:hover{color:var(--terra);border-color:var(--terra)}
+  .srow.dec-cut .samt{color:var(--terra)}
+  @media(max-width:720px){
+    .rowhead{display:none}
+    .srow{grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px;border:1px dashed var(--line);border-radius:12px;margin-bottom:10px}
+    .srow .sname{grid-column:1/-1}
+    .srow .sdel{grid-column:1/-1;height:32px}
+  }
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .btn{border:0;border-radius:11px;padding:12px 16px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--terra);color:#fff}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .btn:hover{filter:brightness(1.07)}
+  .inwrap{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:10px;overflow:hidden;max-width:220px}
+  .inwrap span{padding:0 10px;font-size:13px;color:var(--muted);font-weight:700}
+  .inwrap input{width:100%;border:0;background:transparent;color:var(--ink);padding:11px 8px 11px 2px;font-size:15px;outline:none;font-family:inherit}
+  .hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
+  .stat.hero{background:var(--terra);border-radius:14px;padding:18px 18px 16px;color:#fff;margin-bottom:12px}
+  .stat.hero .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#fff}
+  .stat.hero .v{font-family:Georgia,serif;font-size:38px;font-weight:700;margin-top:4px;line-height:1.1;color:#fff}
+  .stat.hero .n{font-size:12px;margin-top:4px;color:#fff}
+  .outgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat .v{font-family:Georgia,serif;font-size:23px;font-weight:700;margin-top:5px}
+  .stat .n{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .toplist{list-style:none;margin-top:6px}
+  .toplist li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .toplist li:last-child{border-bottom:0}
+  .toplist .nm{font-weight:600;overflow-wrap:anywhere}
+  .toplist .am{color:var(--muted);white-space:nowrap}
+  .empty{font-size:13px;color:var(--muted)}
+  .disc{font-size:12px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:12px;margin-top:14px}
+  footer{max-width:1180px;margin:10px auto 0;padding:0 20px 50px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:var(--sage);text-decoration:none;font-weight:600}
+  /* shared studio nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  html[data-theme="dusk"] nav{background:rgba(20,21,25,.92)}
+  .navin{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:Georgia,serif;font-size:17px;text-decoration:none;color:var(--ink)}
+  .brand b{font-weight:700}
+  .navback{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink);text-decoration:none}
+  .navback:hover{border-color:var(--sage);color:var(--sage)}
+  @media print{nav,footer,.theme-switch,.btnrow{display:none!important}}
+</style>
+<style>
+  /* Conversion patch 2026-12-19 — buy CTA in the sticky bar, 1 click to the paid product */
+  .navright{display:flex;align-items:center;gap:10px}
+  .navbuy{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13px;
+    padding:9px 15px;border-radius:999px;white-space:nowrap;display:inline-block;line-height:1.2}
+  .navbuy:hover{filter:brightness(1.1)}
+  @media(max-width:620px){.navback{display:none}}
+  @media(max-width:420px){.navbuy{padding:8px 10px;font-size:11.5px}}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="../index.html">Dusk <b>&amp;</b> Day Studio</a>
+  <div class="navright">
+    <a class="navback" href="../index.html#tools">← All free tools</a>
+    <a class="navbuy" href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027">Tax Time OS · $19 →</a>
+  </div>
+</div></nav>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Subscription Audit Calculator</h1>
+      <div class="sub">Annual spend · savings potential · hours of work — saved in this browser only · works fully offline</div>
+    </div>
+    <div class="theme-switch" id="tsw">
+      <button data-t="day" class="on">Day</button>
+      <button data-t="dusk">Dusk</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <h2>Your subscriptions</h2>
+        <div class="rowhead"><span>Service</span><span>Amount</span><span>Billed</span><span>Decision</span><span></span></div>
+        <div id="rows"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="addRow" type="button">＋ Add subscription</button>
+          <button class="btn ghost" id="resetAll" type="button">Clear all</button>
+        </div>
+        <div class="hint">Enter what you actually pay. A yearly plan counts once at its yearly price. If you are unsure what a plan costs, check your card statement for the last three months rather than guessing.</div>
+      </section>
+
+      <section class="panel">
+        <h2>Your take-home pay</h2>
+        <div class="inwrap"><span>$</span><input type="number" id="hourly" min="0" step="0.5" value="25" inputmode="decimal" aria-label="Hourly take-home pay in dollars"></div>
+        <div class="hint">Net hourly pay, after tax — the amount that actually lands in your account.</div>
+      </section>
+
+      <section class="panel">
+        <h2>How the numbers are worked out</h2>
+        <ul class="toplist" style="margin-top:0">
+          <li><span class="nm">Annual spend</span><span class="am">monthly × 12 + yearly</span></li>
+          <li><span class="nm">Savings potential</span><span class="am">Cut = 100% · Review = 50%</span></li>
+          <li><span class="nm">Hours of work</span><span class="am">annual spend ÷ hourly pay</span></li>
+          <li><span class="nm">Hours bought back</span><span class="am">savings ÷ hourly pay</span></li>
+        </ul>
+        <div class="disc">General information, not financial advice. Nothing you type leaves this page — the list is stored only in this browser's local storage, on your device.</div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel" aria-live="polite">
+        <h2>Your subscription year</h2>
+        <div class="stat hero">
+          <div class="k">Annual subscription spend</div>
+          <div class="v" id="outAnnual">$0.00</div>
+          <div class="n" id="outMonthly">$0.00 a month · 0 subscriptions</div>
+        </div>
+        <div class="outgrid">
+          <div class="stat">
+            <div class="k">Savings potential</div>
+            <div class="v" id="outSave">$0.00</div>
+            <div class="n" id="outSavePct">0% of your subscription spend</div>
+          </div>
+          <div class="stat">
+            <div class="k">Hours of work to pay</div>
+            <div class="v" id="outHoursYear">0.0 h</div>
+            <div class="n" id="outHoursMonth">0.0 h a month</div>
+          </div>
+          <div class="stat">
+            <div class="k">Hours bought back</div>
+            <div class="v" id="outHoursSave">0.0 h</div>
+            <div class="n">by acting on the cuts and reviews</div>
+          </div>
+          <div class="stat">
+            <div class="k">Workdays to pay</div>
+            <div class="v" id="outDays">0.0</div>
+            <div class="n">at 8 paid hours a day</div>
+          </div>
+        </div>
+        <div class="hint" id="hourNote"></div>
+      </section>
+      <section class="panel">
+        <h2>Most expensive subscriptions</h2>
+        <ol class="toplist" id="outTop"></ol>
+      </section>
+    </aside>
+  </div>
+</div>
+<footer>
+  <a href="../index.html#tools">← More free tools</a> · <a href="../index.html">Dusk &amp; Day Studio</a> · <a href="https://duskanddaystudio.gumroad.com" rel="noopener">Gumroad shop</a> · <a href="https://duskanddaystudio.gumroad.com/l/tax-time-os-2027" rel="noopener">Tax Time OS 2027 — $19</a><br>
+  Free tool — no sign-up, no account, nothing stored on a server.
+</footer>
+
+<script>
+(function(){
+"use strict";
+var KEY="dd_subaudit_v1";
+var rowsEl=document.getElementById("rows");
+var hourlyEl=document.getElementById("hourly");
+var db={hourly:25, rows:[]};
+
+/* one default example set so the tool explains itself on first open */
+function exampleRows(){
+  return [
+    {name:"Streaming video", amt:15.99, cyc:"monthly", dec:"keep"},
+    {name:"Cloud storage", amt:2.99, cyc:"monthly", dec:"keep"},
+    {name:"Design tools", amt:54.99, cyc:"monthly", dec:"review"},
+    {name:"Password manager", amt:35.88, cyc:"yearly", dec:"keep"}
+  ];
+}
+try{
+  var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s && Object.prototype.toString.call(s.rows)==="[object Array]"){
+    db.hourly = (typeof s.hourly==="number" && isFinite(s.hourly)) ? s.hourly : 25;
+    db.rows = s.rows.filter(function(r){return r && typeof r==="object";}).map(function(r){
+      return {name:String(r.name||""), amt:(+r.amt>0?+r.amt:0), cyc:(r.cyc==="yearly"?"yearly":"monthly"), dec:(r.dec==="cut"||r.dec==="review")?r.dec:"keep"};
+    });
+    db._loaded=true;
+  }
+}catch(e){}
+if(!db._loaded){ db.rows=exampleRows(); }
+hourlyEl.value = db.hourly;
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({hourly:db.hourly, rows:db.rows})); }catch(e){} }
+
+var T=document.getElementById("tsw");
+T.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  document.documentElement.setAttribute("data-theme",b.dataset.t);
+  Array.prototype.forEach.call(T.children,function(c){c.classList.toggle("on",c===b);});
+});
+
+var fmt={
+  money:function(v){ return "$"+Number(v||0).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); },
+  hours:function(v){ return (Math.round(v*10)/10).toFixed(1)+" h"; }
+};
+
+function annualOf(r){
+  var a=+r.amt;
+  if(!(a>0)) return 0;
+  return r.cyc==="yearly" ? a : a*12;
+}
+
+function renderRows(){
+  rowsEl.innerHTML="";
+  if(!db.rows.length){
+    var e=document.createElement("div"); e.className="empty"; e.textContent="No subscriptions yet — add one below, or start from your last card statement.";
+    rowsEl.appendChild(e);
+    return;
+  }
+  db.rows.forEach(function(r,i){
+    var row=document.createElement("div");
+    row.className="srow"+(r.dec==="cut"?" dec-cut":"");
+    row.dataset.i=i;
+
+    var nm=document.createElement("input");
+    nm.type="text"; nm.className="sname"; nm.maxLength=40; nm.placeholder="Service name (e.g. Streaming video)";
+    nm.setAttribute("aria-label","Service name"); nm.value=r.name;
+
+    var am=document.createElement("input");
+    am.type="number"; am.className="samt"; am.min="0"; am.step="0.01"; am.inputMode="decimal";
+    am.setAttribute("aria-label","Amount in dollars"); am.value=(+r.amt||0);
+
+    var cy=document.createElement("select"); cy.className="scyc"; cy.setAttribute("aria-label","Billing cycle");
+    cy.innerHTML='<option value="monthly">Monthly</option><option value="yearly">Yearly</option>';
+    cy.value=r.cyc;
+
+    var dc=document.createElement("select"); dc.className="sdec"; dc.setAttribute("aria-label","Decision");
+    dc.innerHTML='<option value="keep">Keep</option><option value="review">Review (50%)</option><option value="cut">Cut (100%)</option>';
+    dc.value=r.dec;
+
+    var del=document.createElement("button");
+    del.type="button"; del.className="sdel"; del.setAttribute("aria-label","Remove this subscription"); del.textContent="✕";
+
+    nm.addEventListener("input",function(){ r.name=nm.value; save(); calc(); });
+    am.addEventListener("input",function(){ r.amt=(+am.value>0?+am.value:0); save(); calc(); });
+    cy.addEventListener("change",function(){ r.cyc=cy.value; save(); calc(); });
+    dc.addEventListener("change",function(){ r.dec=dc.value; save(); row.classList.toggle("dec-cut", r.dec==="cut"); calc(); });
+    del.addEventListener("click",function(){ db.rows.splice(i,1); save(); renderRows(); calc(); });
+
+    row.appendChild(nm); row.appendChild(am); row.appendChild(cy); row.appendChild(dc); row.appendChild(del);
+    rowsEl.appendChild(row);
+  });
+}
+
+function calc(){
+  var annual=0, saveAmt=0;
+  var list=[];
+  db.rows.forEach(function(r){
+    var a=annualOf(r);
+    if(a>0){
+      annual+=a;
+      if(r.dec==="cut") saveAmt+=a;
+      else if(r.dec==="review") saveAmt+=a*0.5;
+      list.push({name:(r.name||"Unnamed subscription"), annual:a, dec:r.dec});
+    }
+  });
+  var hourly=+hourlyEl.value;
+  if(!(hourly>0)) hourly=0;
+  var monthly=annual/12;
+  var pct=annual>0 ? (saveAmt/annual*100) : 0;
+  var hYear=hourly>0 ? annual/hourly : 0;
+  var hMonth=hYear/12;
+  var hSave=hourly>0 ? saveAmt/hourly : 0;
+  var days=hYear/8;
+
+  document.getElementById("outAnnual").textContent=fmt.money(annual);
+  document.getElementById("outMonthly").textContent=fmt.money(monthly)+" a month · "+db.rows.length+" subscription"+(db.rows.length===1?"":"s");
+  document.getElementById("outSave").textContent=fmt.money(saveAmt);
+  document.getElementById("outSavePct").textContent=Math.round(pct)+"% of your subscription spend";
+  document.getElementById("outHoursYear").textContent=hourly>0?fmt.hours(hYear):"—";
+  document.getElementById("outHoursMonth").textContent=hourly>0?(fmt.hours(hMonth)+" a month"):"enter your hourly pay to see hours";
+  document.getElementById("outHoursSave").textContent=hourly>0?fmt.hours(hSave):"—";
+  document.getElementById("outDays").textContent=hourly>0?(Math.round(days*10)/10).toFixed(1):"—";
+  document.getElementById("hourNote").textContent = hourly>0
+    ? "At $"+hourly.toLocaleString("en-US",{maximumFractionDigits:2})+" an hour, your subscriptions cost "+fmt.hours(hYear)+" of work a year — about "+fmt.hours(hMonth)+" a month."
+    : "Enter your hourly take-home pay above to see how many hours of work your subscriptions cost.";
+
+  list.sort(function(a,b){return b.annual-a.annual;});
+  var top=document.getElementById("outTop");
+  top.innerHTML="";
+  if(!list.length){
+    var li=document.createElement("li"); li.className="empty"; li.textContent="Add a subscription to see it ranked here."; top.appendChild(li);
+    return;
+  }
+  list.slice(0,5).forEach(function(x){
+    var li=document.createElement("li");
+    var nm=document.createElement("span"); nm.className="nm"; nm.textContent=x.name;
+    var am=document.createElement("span"); am.className="am";
+    am.textContent=fmt.money(x.annual)+"/yr"+(hourly>0?" · "+fmt.hours(x.annual/hourly):"")+(x.dec==="cut"?" · cut":(x.dec==="review"?" · review":""));
+    li.appendChild(nm); li.appendChild(am);
+    top.appendChild(li);
+  });
+}
+
+document.getElementById("addRow").addEventListener("click",function(){
+  db.rows.push({name:"", amt:0, cyc:"monthly", dec:"keep"});
+  save(); renderRows(); calc();
+  var last=rowsEl.querySelector(".srow:last-child .sname"); if(last) last.focus();
+});
+document.getElementById("resetAll").addEventListener("click",function(){
+  db.rows=[]; save(); renderRows(); calc();
+});
+hourlyEl.addEventListener("input",function(){
+  var v=+hourlyEl.value; db.hourly = (v>0? v : 0); save(); calc();
+});
+
+renderRows();
+calc();
+})();
+</script>
+</body>
+</html>
