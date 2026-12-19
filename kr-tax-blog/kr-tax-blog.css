@@ -22,7 +22,7 @@
   @media(max-width:700px){.navlinks{display:none}}
   .theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
   /* Conversion patch 2026-12-19 — buy CTA in the sticky bar. Before the Kmong approval it goes to the live
-     2027 Planner on Gumroad (Korean edition included); on approval swap href/text to: KR Tax OS · 19,000원 → {KMONG_6호}. */
+     2027 Planner on Gumroad (Korean edition included); on approval swap href/text to: KR Tax OS → {KMONG_6호} (가격 확정 후 안내). */
   .navbuy{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13px;
     padding:9px 15px;border-radius:999px;white-space:nowrap}
   .navbuy:hover{filter:brightness(1.1)}
