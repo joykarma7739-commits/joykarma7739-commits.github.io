@@ -278,7 +278,7 @@
             <input id="businessMonths" type="text" inputmode="numeric" autocomplete="off" value="12" data-raw="12" data-max="12" aria-describedby="businessMonthsHelp">
             <span class="unit">개월</span>
           </div>
-          <p class="help" id="businessMonthsHelp">12개월이 아니면 공급대가를 12개월로 환산해 4,800만 원 미만 여부를 판정합니다(법 제69조③, 1개월 미만 끝수는 1개월).</p>
+          <p class="help" id="businessMonthsHelp">12개월이 아니면 공급대가를 12개월로 환산해 4,800만 원 미만 여부를 판정합니다(법 제69조③, 1개월 미만 끝수는 1개월). 비우거나 0을 입력하면 12개월로 계산합니다.</p>
         </div>
 
         <div class="field">
@@ -600,7 +600,7 @@ function calcVat(o){
     if (raw === '') { monthsEl.setAttribute('data-raw', ''); monthsEl.value = ''; scheduleCalc(); return; }
     var n = Number(raw);
     if (n > 12) { revert(monthsEl); return; }
-    if (n < 1) { monthsEl.value = '1'; monthsEl.setAttribute('data-raw', '1'); }
+    if (n < 1) { monthsEl.value = '12'; monthsEl.setAttribute('data-raw', '12'); } /* 0개월은 유효 기간이 아니므로 빈칸과 같은 12개월 기본값으로 처리 */
     else { monthsEl.value = String(n); monthsEl.setAttribute('data-raw', String(n)); }
     scheduleCalc();
   });

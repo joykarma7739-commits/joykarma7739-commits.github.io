@@ -166,7 +166,7 @@ function fmt(n){
 function pct(){ var t=st.s.reduce(function(a,b){return a+b},0)||1; return st.s.map(function(v){return v/t*100}); }
 
 function render(){
-  var amt=+$("amount").value||0;
+  var amt=Math.max(0,+$("amount").value||0);
   var p=pct();
   var parts=p.map(function(pc,i){return amt*pc/100});
   /* donut */
@@ -205,7 +205,7 @@ function render(){
   $("s"+i).addEventListener("input",function(){ st.s[i]=+$("s"+i).value; $("p"+i).textContent=$("s"+i).value+"%"; save(); render(); });
   $("p"+i).textContent=st.s[i]+"%";
 });
-["amount","currency","mode"].forEach(function(id){ $(id).addEventListener("input",render); $(id).addEventListener("change",render); });
+["amount","currency","mode"].forEach(function(id){ $(id).addEventListener("input",function(){ if(id==="amount" && +$("amount").value<0) $("amount").value="0"; render(); }); $(id).addEventListener("change",render); });
 /* presets */
 function setS(v){ st.s=v.slice(); [0,1,2,3].forEach(function(i){ $("s"+i).value=v[i]; $("p"+i).textContent=v[i]+"%"; }); save(); render(); }
 $("presetFreelance").addEventListener("click",function(){setS([25,45,15,15]);toast("Freelancer preset applied")});
@@ -214,7 +214,7 @@ $("presetTight").addEventListener("click",function(){setS([30,55,5,10]);toast("T
 
 /* PNG summary card */
 $("pngBtn").addEventListener("click",function(){
-  var amt=+$("amount").value||0, p=pct(), parts=p.map(function(pc){return amt*pc/100});
+  var amt=Math.max(0,+$("amount").value||0), p=pct(), parts=p.map(function(pc){return amt*pc/100});
   var W=900,H=520,c=document.createElement("canvas");c.width=W*2;c.height=H*2;var x=c.getContext("2d");x.scale(2,2);
   x.fillStyle="#FBF8F2";x.fillRect(0,0,W,H);
   x.fillStyle="#5F7161";x.font="700 12px Arial";x.fillText("DUSK & DAY STUDIO · QUARTERLY BUDGET SPLIT",50,54);

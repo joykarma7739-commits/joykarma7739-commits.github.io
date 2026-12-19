@@ -218,7 +218,7 @@ function exampleRows(){
 try{
   var s=JSON.parse(localStorage.getItem(KEY)||"null");
   if(s && Object.prototype.toString.call(s.rows)==="[object Array]"){
-    db.hourly = (typeof s.hourly==="number" && isFinite(s.hourly)) ? s.hourly : 25;
+    db.hourly = (typeof s.hourly==="number" && isFinite(s.hourly) && s.hourly>=0) ? s.hourly : 25;
     db.rows = s.rows.filter(function(r){return r && typeof r==="object";}).map(function(r){
       return {name:String(r.name||""), amt:(+r.amt>0?+r.amt:0), cyc:(r.cyc==="yearly"?"yearly":"monthly"), dec:(r.dec==="cut"||r.dec==="review")?r.dec:"keep"};
     });
@@ -279,7 +279,7 @@ function renderRows(){
     del.type="button"; del.className="sdel"; del.setAttribute("aria-label","Remove this subscription"); del.textContent="✕";
 
     nm.addEventListener("input",function(){ r.name=nm.value; save(); calc(); });
-    am.addEventListener("input",function(){ r.amt=(+am.value>0?+am.value:0); save(); calc(); });
+    am.addEventListener("input",function(){ if(am.value!=="" && +am.value<0) am.value="0"; r.amt=(+am.value>0?+am.value:0); save(); calc(); });
     cy.addEventListener("change",function(){ r.cyc=cy.value; save(); calc(); });
     dc.addEventListener("change",function(){ r.dec=dc.value; save(); row.classList.toggle("dec-cut", r.dec==="cut"); calc(); });
     del.addEventListener("click",function(){ db.rows.splice(i,1); save(); renderRows(); calc(); });
@@ -348,6 +348,7 @@ document.getElementById("resetAll").addEventListener("click",function(){
   db.rows=[]; save(); renderRows(); calc();
 });
 hourlyEl.addEventListener("input",function(){
+  if(hourlyEl.value!=="" && +hourlyEl.value<0) hourlyEl.value="0";
   var v=+hourlyEl.value; db.hourly = (v>0? v : 0); save(); calc();
 });
 

@@ -217,6 +217,7 @@ var els={};keys.forEach(function(k){els[k]=document.getElementById(k);});
 var state={};
 try{var s=JSON.parse(localStorage.getItem("dd_rate")||"null");if(s)state=s;}catch(e){}
 keys.forEach(function(k){ if(state[k]!==undefined && els[k].type!=="select-one"){els[k].value=state[k];} else if(state[k]!==undefined){els[k].value=state[k];} });
+keys.forEach(function(k){ if(els[k].type==="number" && +els[k].value<0) els[k].value="0"; });
 function save(){keys.forEach(function(k){state[k]=els[k].type==="select-one"?els[k].value:+els[k].value;});try{localStorage.setItem("dd_rate",JSON.stringify(state));}catch(e){}}
 function setSym(){
   var c=CUR[els.cur.value]||CUR.USD;
@@ -233,8 +234,8 @@ T.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)re
 
 function calc(){
   setSym();save();
-  var net=+els.net.value||0, exp=+els.exp.value||0, tax=(+els.tax.value||0)/100;
-  var vac=+els.vac.value||0, dw=+els.dw.value||1, hd=+els.hd.value||1, bill=(+els.bill.value||0)/100;
+  var net=Math.max(0,+els.net.value||0), exp=Math.max(0,+els.exp.value||0), tax=Math.max(0,+els.tax.value||0)/100;
+  var vac=Math.max(0,+els.vac.value||0), dw=Math.max(0,+els.dw.value||1), hd=Math.max(0,+els.hd.value||1), bill=Math.max(0,+els.bill.value||0)/100;
   var weeks=Math.max(0,52-vac);
   var totalHours=Math.round(weeks*dw*hd);
   var billable=Math.round(totalHours*bill);
@@ -253,7 +254,7 @@ function calc(){
   document.getElementById("rTotalH").textContent="of "+totalHours.toLocaleString()+"h worked";
   document.getElementById("rGross").textContent=fmt(gross);
   /* quote tiers */
-  var risk=(+els.risk.value||0)/100, ph=+els.ph.value||0;
+  var risk=Math.max(0,+els.risk.value||0)/100, ph=Math.max(0,+els.ph.value||0);
   var q=ph*hour*(1+risk);
   ["t1","t2","t3"].forEach(function(id,i){var h=[20,50,120][i];document.getElementById(id).textContent=fmt(h*hour*(1+risk));});
   /* step-by-step */
@@ -263,13 +264,13 @@ function calc(){
     "<b>③ Hourly rate</b> = ② ÷ ① = <b>"+fmt(hour)+"/h</b><br>"+
     "<b>④ This project ("+ph+"h + "+Math.round(risk*100)+"% margin)</b> = <b>"+fmt(q)+"</b>";
   /* reverse */
-  var mr=+els.myRate.value||0;
-  var rg=mr*billable, rn=rg*taxFactor-exp, rm=rn>0?rn/12:0;
+  var mr=Math.max(0,+els.myRate.value||0);
+  var rg=Math.max(0,mr*billable), rn=Math.max(0,rg*taxFactor-exp), rm=rn>0?rn/12:0;
   document.getElementById("rvGross").textContent=fmt(rg);
   document.getElementById("rvNet").textContent=fmt(rn);
   document.getElementById("rvMonth").textContent=fmt(rm);
 }
-keys.forEach(function(k){els[k].addEventListener("input",calc);els[k].addEventListener("change",calc);});
+keys.forEach(function(k){els[k].addEventListener("input",function(){ if(els[k].type==="number" && +els[k].value<0) els[k].value="0"; calc(); });els[k].addEventListener("change",calc);});
 
 /* ===== PNG card ===== */
 var cc=document.getElementById("cardCanvas"), cx=cc.getContext("2d");

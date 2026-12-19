@@ -106,13 +106,13 @@
   <section id="paneUS" role="tabpanel">
     <div class="grid">
       <div><label>Expected 2027 gross income ($) <small>self-employment</small></label>
-        <input id="usGross" type="number" placeholder="60000" inputmode="decimal"></div>
+        <input id="usGross" type="number" min="0" placeholder="60000" inputmode="decimal"></div>
       <div><label>Business expenses ($)</label>
-        <input id="usExp" type="number" placeholder="9000" inputmode="decimal"></div>
+        <input id="usExp" type="number" min="0" placeholder="9000" inputmode="decimal"></div>
       <div><label>Income tax rate (%) <small>your marginal bracket</small></label>
-        <input id="usRate" type="number" value="22" inputmode="decimal"></div>
+        <input id="usRate" type="number" min="0" value="22" inputmode="decimal"></div>
       <div><label>Already paid toward 2027 ($)</label>
-        <input id="usPaid" type="number" placeholder="0" inputmode="decimal"></div>
+        <input id="usPaid" type="number" min="0" placeholder="0" inputmode="decimal"></div>
     </div>
     <button class="calc" id="usGo">Estimate my quarterly dues</button>
 
@@ -136,17 +136,17 @@
   <section id="paneKR" role="tabpanel" hidden>
     <div class="grid">
       <div><label>총수입 — 공급가액 (원) <small>3.3% 떼이기 전 기준</small></label>
-        <input id="krGross" type="number" placeholder="24000000" inputmode="numeric"></div>
+        <input id="krGross" type="number" min="0" placeholder="24000000" inputmode="numeric"></div>
       <div><label>필요경비 (원) <small>증빙 있는 경비 합계</small></label>
-        <input id="krExp" type="number" placeholder="6000000" inputmode="numeric"></div>
+        <input id="krExp" type="number" min="0" placeholder="6000000" inputmode="numeric"></div>
       <div><label>원천징수된 3.3% 누계 (원) <small>2026년 귀속 · 2027년 지급분부터 2.2% 개정 예정(공포 전)</small></label>
-        <input id="krWithheld" type="number" placeholder="792000" inputmode="numeric"></div>
+        <input id="krWithheld" type="number" min="0" placeholder="792000" inputmode="numeric"></div>
       <div><label>기납부·중간예납 (원)</label>
-        <input id="krPrepaid" type="number" placeholder="0" inputmode="numeric"></div>
+        <input id="krPrepaid" type="number" min="0" placeholder="0" inputmode="numeric"></div>
       <div><label>소득공제 합계 (원) <small>인적·연금·보험료 등</small></label>
-        <input id="krDeduct" type="number" placeholder="1500000" inputmode="numeric"></div>
+        <input id="krDeduct" type="number" min="0" placeholder="1500000" inputmode="numeric"></div>
       <div><label>기타 소득 공제 (원) <small>없으면 0</small></label>
-        <input id="krOther" type="number" placeholder="0" inputmode="numeric"></div>
+        <input id="krOther" type="number" min="0" placeholder="0" inputmode="numeric"></div>
     </div>
     <button class="calc" id="krGo">환급 · 추가납부 예상액 계산</button>
 
@@ -218,32 +218,39 @@ function show(t){
   $("paneUS").hidden=t!=="US";$("paneKR").hidden=t!=="KR";
 }
 
+/* money and rate fields cannot be negative: clamp to 0 as typed (min=0 only stops the arrows) */
+["usGross","usExp","usRate","usPaid","krGross","krExp","krWithheld","krPrepaid","krDeduct","krOther"].forEach(id=>{
+  const el=$(id);
+  el.addEventListener("input",()=>{ if(+el.value<0) el.value="0"; });
+});
+
 /* ── US quarterly ─────────────────────────────────────────── */
 $("usGo").onclick=()=>{
-  const g=+$("usGross").value||0, e=+$("usExp").value||0,
-        r=(+$("usRate").value||0)/100, paid=+$("usPaid").value||0;
+  const g=Math.max(0,+$("usGross").value||0), e=Math.max(0,+$("usExp").value||0),
+        r=Math.max(0,+$("usRate").value||0)/100, paid=Math.max(0,+$("usPaid").value||0);
   const profit=Math.max(0,g-e);
   const se=profit*0.9235*0.153;
   const inc=profit*r;                     // simplified flat marginal on profit
-  const total=se+inc, q=total/4, left=Math.max(0,total-paid);
+  const total=se+inc, q=total/4, left=Math.max(0,total-paid), over=Math.max(0,paid-total);
+  const owes=Math.round(left)>0, ahead=Math.round(over)>0;   // whole-dollar states: float dust is not a balance
   $("usProfit").textContent=fmtUS(profit);
   $("usSE").textContent=fmtUS(se);
   $("usInc").textContent=fmtUS(inc);
   $("usTotal").textContent=fmtUS(total);
   $("usQ").textContent=fmtUS(q);
   const perQ=[q,q,q,q].map((v,i)=>Math.max(0,Math.min(v,Math.max(0,left - q*i))));
-  $("usBig").textContent=(left>0?fmtUS(left)+" remaining":fmtUS(-left)+" overpaid");
-  $("usBig").className="bignum "+(left>0?"bad":"ok");
-  $("usBigLabel").textContent=left>0?"still to pay across 2027 quarterly deadlines":"nice — you're ahead of schedule";
+  $("usBig").textContent=owes?fmtUS(left)+" remaining":ahead?fmtUS(over)+" overpaid":"$0 to pay";
+  $("usBig").className="bignum "+(owes?"bad":"ok");
+  $("usBigLabel").textContent=owes?"still to pay across 2027 quarterly deadlines":ahead?"nice — you're ahead of schedule":"nothing left to pay for 2027";
   $("usOut").style.display="block";
   const labels=["Q1 · Apr 15","Q2 · Jun 15","Q3 · Sep 15","Q4 · Jan 15 '28"];
   bar("usChart",[q,q,q,q].map((v,i)=>Math.max(0,Math.min(q,left-q*i))),labels,"per-quarter remaining","#7F8F84",fmtUS);
   const tips=[
-    left>0?`Pay ${fmtUS(q)} by each deadline to stay even — or use the safe-harbor rule.`:"You're ahead. Consider a safe-harbor buffer anyway.",
+    owes?`Pay ${fmtUS(q)} by each deadline to stay even — or use the safe-harbor rule.`:"You're ahead. Consider a safe-harbor buffer anyway.",
     "Safe harbor: pay 100% of last year's total tax (110% if last-year AGI was over $150k) and no underpayment penalty applies, even if this year's bill is bigger.",
     "Quarterly payments are for taxes on income with no withholding — freelancers typically pay them; W-2 side income may already withhold enough.",
     "Keep receipts as you go: business expenses cut both income tax AND self-employment tax — that's double value.",
-    left>0?`Set aside roughly ${fmtUS(Math.max(0,total)/ (g||1) *100)}% of each payment as it arrives.`:"Set-aside habit: 25–30% of each payment still builds a buffer for state taxes."
+    owes?`Set aside roughly ${fmtUS(Math.max(0,total)/ (g||1) *100)}% of each payment as it arrives.`:"Set-aside habit: 25–30% of each payment still builds a buffer for state taxes."
   ];
   $("usTips").innerHTML=tips.map(t=>`<li>${t}</li>`).join("");
 };
@@ -267,9 +274,9 @@ function krBracketLabel(base){
   return "—";
 }
 $("krGo").onclick=()=>{
-  const g=+$("krGross").value||0, e=+$("krExp").value||0,
-        w=+$("krWithheld").value||0, p=+$("krPrepaid").value||0,
-        d=+$("krDeduct").value||0, o=+$("krOther").value||0;
+  const g=Math.max(0,+$("krGross").value||0), e=Math.max(0,+$("krExp").value||0),
+        w=Math.max(0,+$("krWithheld").value||0), p=Math.max(0,+$("krPrepaid").value||0),
+        d=Math.max(0,+$("krDeduct").value||0), o=Math.max(0,+$("krOther").value||0);
   const income=Math.max(0,g-e);
   const base=Math.max(0,income-d-o);
   const tax=krTax(base);

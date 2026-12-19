@@ -227,6 +227,7 @@ var KEY="dd-invoice-v1";
 var st={lang:"en",size:"A4",theme:"day",items:[{d:"",q:1,r:0}]};
 try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
 if(!st.items||!st.items.length) st.items=[{d:"",q:1,r:0}];
+st.items.forEach(function(it){ it.q=Math.max(0,+it.q||0); it.r=Math.max(0,+it.r||0); });
 function save(){localStorage.setItem(KEY,JSON.stringify(st))}
 function toastS(){toast(lang==="ko"?"저장됨 · Saved":"Saved · 저장됨")}
 
@@ -246,9 +247,9 @@ function itemRow(it,i){
   var d=document.createElement("input"); d.placeholder=T().desc; d.value=it.d;
   d.addEventListener("input",function(){it.d=d.value;render();save()});
   var q=document.createElement("input"); q.type="number"; q.min="0"; q.step="any"; q.value=it.q; q.setAttribute("aria-label",T().qty);
-  q.addEventListener("input",function(){it.q=+q.value||0;render();save()});
+  q.addEventListener("input",function(){if(+q.value<0)q.value="0"; it.q=Math.max(0,+q.value||0);render();save()});
   var r=document.createElement("input"); r.type="number"; r.min="0"; r.step="any"; r.value=it.r; r.setAttribute("aria-label",T().rate);
-  r.addEventListener("input",function(){it.r=+r.value||0;render();save()});
+  r.addEventListener("input",function(){if(+r.value<0)r.value="0"; it.r=Math.max(0,+r.value||0);render();save()});
   var x=document.createElement("button"); x.className="del"; x.textContent="✕"; x.setAttribute("aria-label","delete");
   x.addEventListener("click",function(){ st.items.splice(i,1); if(!st.items.length)st.items=[{d:"",q:1,r:0}]; buildItems(); render(); save(); });
   div.appendChild(d);div.appendChild(q);div.appendChild(r);div.appendChild(x);
@@ -281,17 +282,18 @@ function render(){
   var tb=$("d_items"); tb.innerHTML="";
   var sub=0;
   st.items.forEach(function(it){
-    if(!it.d&&!it.q&&!it.r)return;
-    var amt=(+it.q||0)*(+it.r||0); sub+=amt;
+    var iq=Math.max(0,+it.q||0), ir=Math.max(0,+it.r||0);
+    if(!it.d&&!iq&&!ir)return;
+    var amt=iq*ir; sub+=amt;
     var tr=document.createElement("tr");
-    tr.innerHTML="<td>"+esc(it.d)+"</td><td class='tnum'>"+it.q+"</td><td class='tnum'>"+fmt(it.r)+"</td><td class='tnum'>"+fmt(amt)+"</td>";
+    tr.innerHTML="<td>"+esc(it.d)+"</td><td class='tnum'>"+iq+"</td><td class='tnum'>"+fmt(ir)+"</td><td class='tnum'>"+fmt(amt)+"</td>";
     tb.appendChild(tr);
   });
   if(!tb.children.length){var tr=document.createElement("tr");tr.innerHTML="<td colspan='4' style='color:#8B857A'>"+t.empty+"</td>";tb.appendChild(tr);}
-  var tax=sub*(+$("taxRate").value||0)/100, disc=+$("discount").value||0, grand=Math.max(0,sub+tax-disc);
+  var rate=Math.max(0,+$("taxRate").value||0), tax=sub*rate/100, disc=Math.max(0,+$("discount").value||0), grand=Math.max(0,sub+tax-disc);
   var h="";
   h+="<div class='totline'><span>"+t.subtotal+"</span><span class='tnum'>"+fmt(sub)+"</span></div>";
-  if(tax)h+="<div class='totline'><span>"+t.taxl+" ("+$("taxRate").value+"%)</span><span class='tnum'>"+fmt(tax)+"</span></div>";
+  if(tax)h+="<div class='totline'><span>"+t.taxl+" ("+rate+"%)</span><span class='tnum'>"+fmt(tax)+"</span></div>";
   if(disc)h+="<div class='totline'><span>"+t.discl+"</span><span class='tnum'>−"+fmt(disc)+"</span></div>";
   h+="<div class='totline grand'><span>"+t.grand+"</span><span class='tnum'>"+fmt(grand)+"</span></div>";
   $("d_totals").innerHTML=h;
@@ -303,6 +305,7 @@ function esc(s){var d=document.createElement("div");d.textContent=s||"";return d
 /* autosave all fields */
 ["docType","currency","fromName","fromDetails","toName","toDetails","invNo","invDate","dueDate","terms","taxRate","discount","notes","sig1","sig2"].forEach(function(id){
   $(id).addEventListener("input",function(){ /* fields re-filled from st on load via FORMKEY */ 
+    if((id==="taxRate"||id==="discount") && +$(id).value<0) $(id).value="0";
     var fk=JSON.parse(localStorage.getItem(KEY+"-form")||"{}"); fk[id]=$(id).value;
     localStorage.setItem(KEY+"-form",JSON.stringify(fk)); render();
   });
@@ -335,16 +338,16 @@ $("pngBtn").addEventListener("click",function(){
   x.fillText(t.th1.toUpperCase(),L,y); x.fillText(t.th2.toUpperCase(),820,y); x.fillText(t.th3.toUpperCase(),940,y); x.fillText(t.th4.toUpperCase(),1080,y);
   x.fillRect(L,y+8,R-L,2); y+=48; x.font="15px Arial";
   var sub=0;
-  st.items.forEach(function(it){ if(!it.d&&!it.q&&!it.r)return;
-    var amt=(+it.q||0)*(+it.r||0); sub+=amt;
+  st.items.forEach(function(it){ var iq=Math.max(0,+it.q||0), ir=Math.max(0,+it.r||0); if(!it.d&&!iq&&!ir)return;
+    var amt=iq*ir; sub+=amt;
     x.fillStyle="#1F1E1C"; x.fillText(it.d.slice(0,52),L,y);
-    x.fillText(String(it.q),820,y); x.fillText(fmt(it.r),940,y); x.fillText(fmt(amt),1080,y);
+    x.fillText(String(iq),820,y); x.fillText(fmt(ir),940,y); x.fillText(fmt(amt),1080,y);
     x.strokeStyle="#E6DFD3"; x.beginPath(); x.moveTo(L,y+12); x.lineTo(R,y+12); x.stroke(); y+=38;
   });
-  var tax=sub*(+$("taxRate").value||0)/100, disc=+$("discount").value||0, grand=Math.max(0,sub+tax-disc);
+  var rate=Math.max(0,+$("taxRate").value||0), tax=sub*rate/100, disc=Math.max(0,+$("discount").value||0), grand=Math.max(0,sub+tax-disc);
   y+=10; x.font="16px Arial"; x.fillStyle="#555"; x.textAlign="right";
   x.fillText(t.subtotal+"   "+fmt(sub),R,y); y+=30;
-  if(tax){x.fillText(t.taxl+" ("+$("taxRate").value+"%)   "+fmt(tax),R,y);y+=30}
+  if(tax){x.fillText(t.taxl+" ("+rate+"%)   "+fmt(tax),R,y);y+=30}
   if(disc){x.fillText(t.discl+"   −"+fmt(disc),R,y);y+=30}
   x.fillStyle="#1F1E1C"; x.font="800 24px Arial"; x.fillText(t.grand+"   "+fmt(grand),R,y); x.textAlign="left";
   y+=70; x.fillStyle="#555"; x.font="14px Arial";
@@ -363,6 +366,7 @@ $("pngBtn").addEventListener("click",function(){
     var fk=JSON.parse(localStorage.getItem(KEY+"-form")||"{}");
     Object.keys(fk).forEach(function(id){ if($(id)) $(id).value=fk[id]; });
   }catch(e){}
+  ["taxRate","discount"].forEach(function(id){ if(+$(id).value<0) $(id).value="0"; });
   if(!$("invDate").value){var d=new Date();$("invDate").value=d.toISOString().slice(0,10)}
   if(!$("invNo").value){$("invNo").value="2027-001"}
   applyLang(); buildItems(); render();
