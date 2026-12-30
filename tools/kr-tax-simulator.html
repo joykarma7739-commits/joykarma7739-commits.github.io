@@ -138,8 +138,7 @@
   .sitenav .links a{color:var(--muted);text-decoration:none;white-space:nowrap}
   .sitenav .links a:hover{color:var(--ink)}
   @media (max-width:620px){.sitenav .links a:nth-child(n+3){display:none}}
-  /* Conversion patch 2026-12-19 — buy CTA in the sticky bar. Before the Kmong approval it goes to the live
-     2027 Planner on Gumroad (Korean edition included); on approval swap href/text to: KR Tax OS → {KMONG_6호} (가격 확정 후 안내). */
+  /* Conversion patch 2026-12-19 — buy CTA in the sticky bar. Kmong approved 2026-12-22 → points at KR Tax OS 2027 (P-06 #920002, 19,000원 on Kmong). */
   .sitenav .navbuy{background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;
     font-size:12.5px;padding:8px 12px;border-radius:999px;white-space:nowrap}
   .sitenav .navbuy:hover{filter:brightness(1.1)}
@@ -164,7 +163,7 @@
     <a href="../tools/tax-estimator.html">세금 추정기</a>
     <a href="../index.html#tools">무료 도구</a>
   </div>
-  <a class="navbuy" href="https://duskanddaystudio.gumroad.com/l/2027-digital-planner" aria-label="한국어판이 포함된 2027 플래너 — Gumroad에서 $9.99">2027 플래너 · $9.99 →</a>
+  <a class="navbuy" href="https://kmong.com/gig/920002" rel="noopener" aria-label="KR Tax OS 2027 — 크몽에서 19,000원에 판매 중">KR Tax OS · 19,000원 →</a>
 </div></nav>
 <div class="wrap">
   <header>
@@ -215,7 +214,7 @@
       <label>원천징수율</label>
       <div class="seg" role="radiogroup" aria-label="원천징수율">
         <label><input type="radio" name="wh" value="0.033" checked><span>3.3% (현행)</span></label>
-        <label><input type="radio" name="wh" value="0.022"><span>2.2% (개정 예정·공포 전)</span></label>
+        <label><input type="radio" name="wh" value="0.022"><span>2.2% (2027-01-01 이후 지급분)</span></label>
       </div>
       <label class="checkbox" style="margin-top:10px">
         <input type="checkbox" id="nowh">
@@ -307,13 +306,13 @@
       <details>
         <summary>계산 근거 보기</summary>
         <div class="note">
-          종합소득세는 8단계 초과누진세율(6%·15%·24%·35%·38%·40%·42%·45%)과 누진공제로 계산하고, 지방소득세는 산출세액의 10%를 더합니다. 노란우산공제는 사업소득금액 4천만 원 이하 600만 / 4천~6천만 500만 / 6천만~1억 400만 / 1억 초과 200만 원까지 소득공제되며, 2025년 1월 1일 이후 납입분 기준입니다. 연금저축은 단독으로 600만 원, IRP와 합산하면 900만 원까지 세액공제되며, 종합소득금액 4,500만 원 이하 15%, 초과 12%가 적용됩니다. 표준세액공제는 근로소득이 없는 종합소득자 연 7만 원(개인지방소득세 7천 원은 지방세특례제한법 §97조의4⑨), 근로소득이 있는 거주자 연 13만 원(소득세법 §59조의4⑨)이며, 특별세액공제를 신청하면 적용되지 않습니다(위 선택에서 '특별공제 받음'은 0원). 원천징수 2.2%는 소득세 2%와 지방소득세 0.2%를 합한 값으로, 2027년 1월 1일 이후 지급분에 적용될 예정인 개정안(공포 전) 기준입니다.
+          종합소득세는 8단계 초과누진세율(6%·15%·24%·35%·38%·40%·42%·45%)과 누진공제로 계산하고, 지방소득세는 산출세액의 10%를 더합니다. 노란우산공제는 사업소득금액 4천만 원 이하 600만 / 4천~6천만 500만 / 6천만~1억 400만 / 1억 초과 200만 원까지 소득공제되며, 2025년 1월 1일 이후 납입분 기준입니다. 연금저축은 단독으로 600만 원, IRP와 합산하면 900만 원까지 세액공제되며, 종합소득금액 4,500만 원 이하 15%, 초과 12%가 적용됩니다. 표준세액공제는 근로소득이 없는 종합소득자 연 7만 원(개인지방소득세 7천 원은 지방세특례제한법 §97조의4⑨), 근로소득이 있는 거주자 연 13만 원(소득세법 §59조의4⑨)이며, 특별세액공제를 신청하면 적용되지 않습니다(위 선택에서 '특별공제 받음'은 0원). 원천징수 2.2%는 소득세 2%와 지방소득세 0.2%를 합한 값으로, 2026-12-22 공포된 소득세법(법률 제22151호, 2027-01-01 시행) 제129조제1항제3호에 따라 2027-01-01 이후 지급분부터 적용됩니다(부칙 제16조). 2026-12-31까지 지급분은 현행 3.3%이며, 의료보건·보험모집인·방문판매·음료배달 소득은 3.3%가 유지됩니다.
         </div>
       </details>
     </div>
 
     <p class="note">
-      이 계산기는 가정에 기반한 추정 도구이며 <strong>세무 자문이 아닙니다</strong>. 실제 결정세액은 부양가족·연금보험료·의료비·기부금 등 개별 공제와 감면, 성실신고 여부에 따라 달라집니다. 신고 전에는 홈택스 모의계산이나 세무 전문가 확인을 거치세요.
+      이 계산기는 가정에 기반한 추정 도구이며 <strong>세무·투자 자문이 아닙니다</strong>. 실제 결정세액은 부양가족·연금보험료·의료비·기부금 등 개별 공제와 감면, 성실신고 여부에 따라 달라집니다. 신고 전에는 홈택스 모의계산이나 세무 전문가 확인을 거치세요.
     </p>
   </div>
 
@@ -321,8 +320,8 @@
     <p><strong>5월 31일을 잊지 않으려면</strong> — 2027년 신고 기한 20건이 D-7·D-1 알림과 준비물 목록까지 붙어 있는 캘린더 파일을 무료로 받으세요.</p>
     <a href="../downloads/kr-freelancer-tax-2027.ics">세금 캘린더(.ics) 내려받기 →</a>
     <a href="../downloads/kr-tax-free-checklist-2027.pdf">신고 전 점검 체크리스트(A4 2장) →</a>
-    <!-- Kmong approval slot (report 3.3 #5): 승인 후 href를 {KMONG_6호}로 바꾸고 ‘가격 확정 후 안내’를 확정 가격으로 바꾼다. -->
-    <a href="../kr-tax-2027.html#kr-tax-os">이 계산을 1년 장부로 → KR Tax OS 2027 · 가격 확정 후 안내</a>
+    <!-- Kmong slot resolved 2026-12-30 (report 3.3 #5): KR Tax OS 2027 (P-06 #920002) is on sale on Kmong at 19,000원. -->
+    <a href="https://kmong.com/gig/920002" rel="noopener">이 계산을 1년 장부로 → KR Tax OS 2027 · 19,000원 · 크몽에서 받기</a>
   </div>
 </div>
 
@@ -544,7 +543,7 @@ if (typeof document !== "undefined" && document.getElementById("calc")) {
 </script>
 <footer class="pagefoot"><div class="in">
   <p><b>Dusk &amp; Day</b> — 1인 디지털 스튜디오. 이 계산기는 일반 정보이며 세무·재무 자문이 아닙니다.</p>
-  <p>KR Tax 2027 · 2027년 귀속 기준 · 원천징수 2.2%는 개정안 통과 기준(공포 전) · 개인정보를 수집하지 않으며 계산은 이 브라우저 안에서만 이루어집니다.</p>
+  <p>KR Tax 2027 · 2027년 귀속 기준 · 원천징수 2.2%는 2026-12-22 공포·2027-01-01 이후 지급분 기준 · 개인정보를 수집하지 않으며 계산은 이 브라우저 안에서만 이루어집니다.</p>
   <p>© 2027 Dusk &amp; Day Studio · <a href="../index.html">홈</a> · <a href="../kr-tax-2027.html">2027 세금 캘린더</a> · <a href="../kr-tax-blog/">세금 가이드 10편</a> · <a href="../tools/tax-estimator.html">세금 추정기</a></p>
 </div></footer>
 </body>
